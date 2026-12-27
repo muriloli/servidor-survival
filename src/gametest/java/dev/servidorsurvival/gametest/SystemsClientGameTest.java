@@ -239,7 +239,8 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 			player.gameMode.destroyBlock(heart);
 			check(player.level().getBlockState(heart).is(HeartService.BLOCK), "O coração não pode quebrar fora da guerra");
 		});
-		context.waitTicks(40);
+		context.getInput().lookAt(0, 90);
+		context.waitTicks(5);
 		screenshot("coracao");
 		open(ClanScreen::new);
 		context.waitTicks(5);

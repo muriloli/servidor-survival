@@ -5,6 +5,8 @@ import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.QuestDefinition;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,6 +16,8 @@ public final class QuestsScreen extends ModScreen {
 	private static final int PAGE_SIZE = 5;
 	private static final int ROW_HEIGHT = 30;
 	private static final int FOOTER_Y = PANEL_HEIGHT - 32;
+
+	private static final DateTimeFormatter DAY_AND_MONTH = DateTimeFormatter.ofPattern("dd/MM");
 
 	private int page;
 
@@ -59,13 +63,20 @@ public final class QuestsScreen extends ModScreen {
 			ServerPayloads.QuestEntry entry = visible.get(i);
 			int y = rowY(i);
 			config.quest(entry.questId()).ifPresent(quest -> {
-				writeFitted(graphics, text("quest_title", text("kind." + quest.kind().name().toLowerCase(Locale.ROOT)), quest.name()).getString(), PADDING, y, 180, WHITE);
+				writeFitted(graphics, text("quest_title", kind(quest, entry.period()), quest.name()).getString(), PADDING, y, 180, WHITE);
 				writeRight(graphics, text("quest_reward", quest.xp(), number(quest.money())), PANEL_WIDTH - PADDING, y, GOLD);
 				writeFitted(graphics, objective(quest).getString(), PADDING, y + 10, 236, GRAY);
 				bar(graphics, PADDING, y + 20, 180, (double) entry.progress() / quest.count(), entry.completed() ? GOLD : GREEN);
 				write(graphics, entry.completed() ? text("done") : Component.literal(entry.progress() + "/" + quest.count()), PADDING + 186, y + 19, GRAY);
 			});
 		}
+	}
+
+	/** A mesma diária pode sair em dias diferentes, então a data diferencia uma da outra. */
+	private static Component kind(QuestDefinition quest, String period) {
+		return quest.kind() == QuestDefinition.Kind.DAILY
+				? text("kind.daily", LocalDate.parse(period).format(DAY_AND_MONTH))
+				: text("kind." + quest.kind().name().toLowerCase(Locale.ROOT));
 	}
 
 	private static Component objective(QuestDefinition quest) {

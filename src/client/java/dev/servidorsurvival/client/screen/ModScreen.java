@@ -3,6 +3,7 @@ package dev.servidorsurvival.client.screen;
 import dev.servidorsurvival.client.ClientState;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.network.ServerPayloads;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -55,7 +56,7 @@ public abstract class ModScreen extends Screen {
 	private long noticeUntil;
 
 	protected ModScreen(Tab tab) {
-		super(text("tab." + tab.name().toLowerCase(Locale.ROOT)));
+		super(name(tab));
 		this.tab = tab;
 	}
 
@@ -85,21 +86,29 @@ public abstract class ModScreen extends Screen {
 	protected void init() {
 		left = (width - PANEL_WIDTH) / 2;
 		top = Math.max(0, (height - PANEL_HEIGHT) / 2);
-		int tabWidth = (PANEL_WIDTH - 2 * PADDING) / Tab.values().length;
-
-		for (Tab other : Tab.values()) {
-			Button button = button(text("tab." + other.name().toLowerCase(Locale.ROOT)), PADDING + other.ordinal() * tabWidth, 6, tabWidth - 1, () -> {
-				ModScreen screen = other.factory.get();
-				minecraft.gui.setScreen(screen);
-			});
-			button.active = other != tab;
-		}
-
+		addTabs();
 		GameConfig config = ClientState.config();
 
 		if (config != null) {
 			build(config);
 		}
+	}
+
+	/** O espaço que sobra é dividido por igual, para o nome mais longo caber. */
+	private void addTabs() {
+		int namesWidth = Arrays.stream(Tab.values()).mapToInt(other -> font.width(name(other))).sum();
+		int margin = (PANEL_WIDTH - 2 * PADDING - namesWidth) / Tab.values().length;
+		int x = PADDING;
+
+		for (Tab other : Tab.values()) {
+			int tabWidth = font.width(name(other)) + margin;
+			button(name(other), x, 6, tabWidth - 1, () -> minecraft.gui.setScreen(other.factory.get())).active = other != tab;
+			x += tabWidth;
+		}
+	}
+
+	private static Component name(Tab tab) {
+		return text("tab." + tab.name().toLowerCase(Locale.ROOT));
 	}
 
 	@Override
