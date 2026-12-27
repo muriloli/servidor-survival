@@ -1,11 +1,20 @@
 package dev.servidorsurvival;
 
+import dev.servidorsurvival.clan.ClanService;
+import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.market.MarketService;
+import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.Handshake;
 import dev.servidorsurvival.network.ModPayloads;
+import dev.servidorsurvival.network.Requests;
+import dev.servidorsurvival.player.AttributeSync;
 import dev.servidorsurvival.player.PlayerService;
+import dev.servidorsurvival.progress.ProgressService;
+import dev.servidorsurvival.quest.QuestTracker;
+import dev.servidorsurvival.season.SeasonService;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
@@ -32,13 +41,31 @@ public final class ServidorSurvival implements ModInitializer {
 	public void onInitialize() {
 		ModPayloads.register();
 		Handshake.register();
-		PlayerService.register();
+		Requests.register();
 
+		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
 			loadConfig();
 			openDatabase(server);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> closeDatabase());
+
+		PlayerService.register();
+		MarketService.register();
+		ProgressService.register();
+		QuestTracker.register();
+		HeartService.register();
+		ClanService.register();
+		SeasonService.register();
+		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
+			switch (payload.request()) {
+				case PROFILE -> PlayerService.sync(player);
+				case QUESTS -> QuestTracker.send(player);
+				case CLAN -> ClanService.send(player);
+				case CLAIM_MAILBOX -> MarketService.claimMailbox(player);
+				case RESET_SKILLS -> ProgressService.resetSkills(player);
+			}
+		});
 	}
 
 	public static Identifier id(String path) {
@@ -65,6 +92,7 @@ public final class ServidorSurvival implements ModInitializer {
 	private static void loadConfig() {
 		try {
 			config = ConfigFiles.load(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID));
+			AttributeSync.warnUnknownAttributes(config);
 		} catch (IOException e) {
 			throw new UncheckedIOException(e.getMessage(), e);
 		}

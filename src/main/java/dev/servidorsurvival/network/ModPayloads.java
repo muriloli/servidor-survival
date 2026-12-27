@@ -1,10 +1,11 @@
 package dev.servidorsurvival.network;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 1;
+	public static final int PROTOCOL_VERSION = 2;
 
 	private ModPayloads() {
 	}
@@ -13,7 +14,25 @@ public final class ModPayloads {
 		PayloadTypeRegistry.clientboundConfiguration().register(HelloPayload.TYPE, HelloPayload.CODEC);
 		PayloadTypeRegistry.serverboundConfiguration().register(HelloReplyPayload.TYPE, HelloReplyPayload.CODEC);
 
-		PayloadTypeRegistry.serverboundPlay().register(ProfileRequestPayload.TYPE, ProfileRequestPayload.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(ProfilePayload.TYPE, ProfilePayload.CODEC);
+		PayloadTypeRegistry<RegistryFriendlyByteBuf> toClient = PayloadTypeRegistry.clientboundPlay();
+		toClient.register(ServerPayloads.Config.TYPE, ServerPayloads.Config.CODEC);
+		toClient.register(ServerPayloads.Season.TYPE, ServerPayloads.Season.CODEC);
+		toClient.register(ServerPayloads.Profile.TYPE, ServerPayloads.Profile.CODEC);
+		toClient.register(ServerPayloads.Notice.TYPE, ServerPayloads.Notice.CODEC);
+		toClient.register(ServerPayloads.MarketPage.TYPE, ServerPayloads.MarketPage.CODEC);
+		toClient.register(ServerPayloads.Quests.TYPE, ServerPayloads.Quests.CODEC);
+		toClient.register(ServerPayloads.ClanInfo.TYPE, ServerPayloads.ClanInfo.CODEC);
+
+		PayloadTypeRegistry<RegistryFriendlyByteBuf> toServer = PayloadTypeRegistry.serverboundPlay();
+		toServer.register(ClientPayloads.SimpleRequest.TYPE, ClientPayloads.SimpleRequest.CODEC);
+		toServer.register(ClientPayloads.MarketSearch.TYPE, ClientPayloads.MarketSearch.CODEC);
+		toServer.register(ClientPayloads.MarketSell.TYPE, ClientPayloads.MarketSell.CODEC);
+		toServer.register(ClientPayloads.MarketOffer.TYPE, ClientPayloads.MarketOffer.CODEC);
+		toServer.register(ClientPayloads.MarketBuy.TYPE, ClientPayloads.MarketBuy.CODEC);
+		toServer.register(ClientPayloads.MarketCancel.TYPE, ClientPayloads.MarketCancel.CODEC);
+		toServer.register(ClientPayloads.BuyStatus.TYPE, ClientPayloads.BuyStatus.CODEC);
+		toServer.register(ClientPayloads.UnlockSkill.TYPE, ClientPayloads.UnlockSkill.CODEC);
+		toServer.register(ClientPayloads.ChooseClass.TYPE, ClientPayloads.ChooseClass.CODEC);
+		toServer.register(ClientPayloads.DeliverQuest.TYPE, ClientPayloads.DeliverQuest.CODEC);
 	}
 }

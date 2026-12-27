@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.servidorsurvival.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"PlayerListAccessor",
+		"ServerPlayerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
