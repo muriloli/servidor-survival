@@ -201,5 +201,14 @@
 	"servidorsurvival.screen.members": "Membros: %s de %s",
 	"servidorsurvival.screen.role.leader": "%s (líder)",
 	"servidorsurvival.screen.role.officer": "%s (oficial)",
-	"servidorsurvival.screen.role.member": "%s"
+	"servidorsurvival.screen.role.member": "%s",
+	"servidorsurvival.admin.balance": "%s agora tem %s moedas",
+	"servidorsurvival.admin.level": "%s está no nível %s",
+	"servidorsurvival.admin.reloaded": "Configuração recarregada",
+	"servidorsurvival.admin.reload_failed": "A configuração não foi trocada: %s",
+	"servidorsurvival.dimension.minecraft.overworld": "Superfície",
+	"servidorsurvival.dimension.minecraft.the_nether": "Nether",
+	"servidorsurvival.dimension.minecraft.the_end": "The End",
+	"servidorsurvival.dimension.twilightforest.twilight_forest": "Twilight Forest",
+	"servidorsurvival.dimension.servidorsurvival.warden_depths": "Profundezas do Warden"
 }

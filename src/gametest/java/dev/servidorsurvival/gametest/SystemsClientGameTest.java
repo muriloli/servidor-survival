@@ -17,6 +17,7 @@ import dev.servidorsurvival.market.MarketStore;
 import dev.servidorsurvival.market.StoredItem;
 import dev.servidorsurvival.network.ServerPayloads;
 import dev.servidorsurvival.player.PlayerRepository;
+import dev.servidorsurvival.season.WardenDepths;
 import java.sql.Statement;
 import java.time.Duration;
 import java.time.Instant;
@@ -27,17 +28,20 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
@@ -49,6 +53,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Percorre os sistemas em um cliente real, clicando nas telas. */
@@ -76,6 +81,8 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 			statusSkillsAndClassChangeTheCharacter();
 			clanAndHeart();
 			seasonLocksDimensionsAndStrengthensMonsters();
+			wardenDepthsEntranceAndReturn();
+			adminCommands();
 		}
 
 		check(context.computeOnClient(client -> ClientState.profile() == null && ClientState.config() == null), "Os dados deveriam ser esquecidos ao sair");
@@ -256,12 +263,56 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		check(server.computeOnServer(running -> player(running).level().dimension()) == Level.OVERWORLD, "O Nether deveria estar fechado na semana 1");
 		check(zombieHealth() == 20, "Na semana 1 os monstros têm vida normal");
 
-		server.runCommand("temporada semana 3");
-		context.waitFor(client -> ClientState.season() != null && ClientState.season().week() == 3);
+		changeWeek(3);
 		check(zombieHealth() > 20, "Na semana 3 os monstros deveriam ter mais vida");
 		server.runOnServer(running -> tryNether(running));
 		context.waitTicks(20);
 		check(server.computeOnServer(running -> player(running).level().dimension()) == Level.NETHER, "O Nether deveria estar aberto na semana 3");
+	}
+
+	private void wardenDepthsEntranceAndReturn() {
+		give(Items.ECHO_SHARD, 2);
+		changeWeek(2);
+		useReinforcedDeepslate();
+		check(server.computeOnServer(running -> player(running).level().dimension()) != WardenDepths.DIMENSION, "As profundezas deveriam estar fechadas na semana 2");
+		check(count(Items.ECHO_SHARD) == 2, "A entrada recusada não pode gastar o fragmento");
+
+		changeWeek(3);
+		useReinforcedDeepslate();
+		check(server.computeOnServer(running -> player(running).level().dimension()).equals(WardenDepths.DIMENSION), "A entrada deveria levar às profundezas");
+		check(count(Items.ECHO_SHARD) == 1, "A entrada deveria gastar um fragmento");
+		context.waitTicks(40);
+		context.setScreen(() -> null);
+		context.getInput().lookAt(135, 20);
+		screenshot("profundezas");
+		useReinforcedDeepslate();
+		check(server.computeOnServer(running -> player(running).level().dimension()) == Level.OVERWORLD, "A volta deveria levar ao ponto de renascimento");
+	}
+
+	private void changeWeek(int week) {
+		server.runCommand("temporada semana " + week);
+		context.waitFor(client -> ClientState.season() != null && ClientState.season().week() == week);
+	}
+
+	private void useReinforcedDeepslate() {
+		server.runOnServer(running -> {
+			ServerPlayer player = player(running);
+			BlockPos pos = player.blockPosition().below();
+			player.level().setBlockAndUpdate(pos, Blocks.REINFORCED_DEEPSLATE.defaultBlockState());
+			player.getInventory().setSelectedSlot(Math.max(0, player.getInventory().findSlotMatchingItem(new ItemStack(Items.ECHO_SHARD))));
+			UseBlockCallback.EVENT.invoker().interact(player, player.level(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+		});
+		context.waitTicks(20);
+	}
+
+	private void adminCommands() {
+		String name = server.computeOnServer(running -> player(running).getGameProfile().name());
+		sql("UPDATE players SET balance = 10, level = 1, season_xp = 0");
+		server.runCommand("survival moedas " + name + " 90");
+		server.runCommand("survival moedas " + name + " -500");
+		server.runCommand("survival xp " + name + " 110");
+		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 2);
+		server.runCommand("survival recarregar");
 	}
 
 	private static void tryNether(MinecraftServer running) {

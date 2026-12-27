@@ -44,6 +44,7 @@ public final class SeasonService {
 	}
 
 	public static void register() {
+		WardenDepths.register();
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			startedAt = ServidorSurvival.database().transaction(SeasonStore::startedAt).join().orElse(null);
 			week = SeasonStore.week(startedAt, Instant.now());
@@ -104,7 +105,7 @@ public final class SeasonService {
 		if (weekChanged) {
 			broadcast(server, Component.translatable("servidorsurvival.week_started", week));
 			ServidorSurvival.config().season().rules(week).opens().forEach(dimension ->
-					broadcast(server, Component.translatable("servidorsurvival.dimension_opened", dimension)));
+					broadcast(server, Component.translatable("servidorsurvival.dimension_opened", dimensionName(dimension))));
 		}
 
 		if (warChanged) {
@@ -115,6 +116,10 @@ public final class SeasonService {
 		if (weekChanged || warChanged) {
 			server.getPlayerList().getPlayers().forEach(player -> Requests.send(player, state()));
 		}
+	}
+
+	private static Component dimensionName(String dimension) {
+		return Component.translatableWithFallback("servidorsurvival.dimension." + dimension.replace(':', '.'), dimension);
 	}
 
 	private static boolean isWarTime() {

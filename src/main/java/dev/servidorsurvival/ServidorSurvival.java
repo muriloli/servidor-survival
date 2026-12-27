@@ -1,5 +1,6 @@
 package dev.servidorsurvival;
 
+import dev.servidorsurvival.admin.AdminCommands;
 import dev.servidorsurvival.clan.ClanService;
 import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.compat.ClaimsCompat;
@@ -49,7 +50,12 @@ public final class ServidorSurvival implements ModInitializer {
 
 		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-			loadConfig();
+			try {
+				reloadConfig();
+			} catch (IOException e) {
+				throw new UncheckedIOException(e.getMessage(), e);
+			}
+
 			openDatabase(server);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> closeDatabase());
@@ -61,6 +67,7 @@ public final class ServidorSurvival implements ModInitializer {
 		HeartService.register();
 		ClanService.register();
 		SeasonService.register();
+		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
 			switch (payload.request()) {
 				case PROFILE -> PlayerService.sync(player);
@@ -93,13 +100,11 @@ public final class ServidorSurvival implements ModInitializer {
 		return config;
 	}
 
-	private static void loadConfig() {
-		try {
-			config = ConfigFiles.load(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID));
-			AttributeSync.warnUnknownAttributes(config);
-		} catch (IOException e) {
-			throw new UncheckedIOException(e.getMessage(), e);
-		}
+	/** Se algum arquivo estiver errado, a configuração anterior continua valendo. */
+	public static void reloadConfig() throws IOException {
+		GameConfig loaded = ConfigFiles.load(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID));
+		AttributeSync.warnUnknownAttributes(loaded);
+		config = loaded;
 	}
 
 	// Fica na pasta do mundo para que o mesmo backup guarde itens e dinheiro do mesmo momento.
