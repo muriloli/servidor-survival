@@ -1,7 +1,9 @@
 package dev.servidorsurvival.config;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /** Todos os números do jogo. O servidor lê dos arquivos e envia ao cliente, que só usa para exibir. */
 public record GameConfig(Economy economy, Progression progression, Statuses statuses, Skills skills, Classes classes, Quests quests, ClanRules clans, SeasonRules season,
@@ -71,6 +73,17 @@ public record GameConfig(Economy economy, Progression progression, Statuses stat
 
 	public Optional<ClassDefinition> classById(String id) {
 		return classes.classes().stream().filter(type -> type.id().equals(id)).findFirst();
+	}
+
+	/** Soma de uma vantagem nas habilidades e na classe do jogador. */
+	public double perk(String classId, Collection<String> skills, String perk) {
+		return effects(classId, skills).filter(effect -> perk.equals(effect.perk())).mapToDouble(Effect::amount).sum();
+	}
+
+	private Stream<Effect> effects(String classId, Collection<String> skills) {
+		return Stream.concat(
+				skills.stream().flatMap(id -> skill(id).stream()).flatMap(node -> node.effects().stream()),
+				classById(classId).stream().flatMap(type -> type.effects().stream()));
 	}
 
 	public Optional<QuestDefinition> quest(String id) {

@@ -3,6 +3,7 @@ package dev.servidorsurvival.client.screen;
 import dev.servidorsurvival.client.ClientState;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.network.ServerPayloads;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -73,6 +74,10 @@ public abstract class ModScreen extends Screen {
 
 	protected abstract void draw(GuiGraphicsExtractor graphics, GameConfig config, int mouseX, int mouseY);
 
+	protected int panelHeight() {
+		return PANEL_HEIGHT;
+	}
+
 	public void dataChanged() {
 		rebuildWidgets();
 	}
@@ -85,7 +90,7 @@ public abstract class ModScreen extends Screen {
 	@Override
 	protected void init() {
 		left = (width - PANEL_WIDTH) / 2;
-		top = Math.max(0, (height - PANEL_HEIGHT) / 2);
+		top = Math.max(0, (height - panelHeight()) / 2);
 		addTabs();
 		GameConfig config = ClientState.config();
 
@@ -130,9 +135,13 @@ public abstract class ModScreen extends Screen {
 
 		draw(graphics, config, mouseX, mouseY);
 
-		if (notice != null && Util.getMillis() < noticeUntil) {
-			graphics.centeredText(font, notice.message(), left + PANEL_WIDTH / 2, top + PANEL_HEIGHT - 12, notice.success() ? GREEN : RED);
+		if (noticeVisible()) {
+			graphics.centeredText(font, notice.message(), left + PANEL_WIDTH / 2, top + panelHeight() - 12, notice.success() ? GREEN : RED);
 		}
+	}
+
+	protected boolean noticeVisible() {
+		return notice != null && Util.getMillis() < noticeUntil;
 	}
 
 	@Override
@@ -185,6 +194,13 @@ public abstract class ModScreen extends Screen {
 
 	protected static Component money(long amount) {
 		return text("money", number(amount));
+	}
+
+	/** Taxa que o jogador paga, já com os descontos das habilidades e da classe. */
+	protected static String fee(GameConfig config, int percent, String perk) {
+		ServerPayloads.Profile profile = ClientState.profile();
+		double discount = profile == null ? 0 : config.perk(profile.classId(), profile.skills(), perk);
+		return BigDecimal.valueOf(Math.max(0, percent - discount)).stripTrailingZeros().toPlainString().replace('.', ',');
 	}
 
 	protected static Component timeLeft(long seconds) {

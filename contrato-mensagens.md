@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 3 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 4 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.

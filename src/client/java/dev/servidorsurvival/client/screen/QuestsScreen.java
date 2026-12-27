@@ -5,6 +5,7 @@ import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.QuestDefinition;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
+import dev.servidorsurvival.quest.TargetNames;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;

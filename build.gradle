@@ -50,6 +50,7 @@ dependencies {
 	include "org.xerial:sqlite-jdbc:${project.sqlite_version}"
 
 	compileOnly "maven.modrinth:gF3BGWvG:${project.claims_version_id}"
+	compileOnly "maven.modrinth:aZj58GfX:${project.login_version_id}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")

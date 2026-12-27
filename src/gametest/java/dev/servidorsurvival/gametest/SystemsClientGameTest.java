@@ -35,6 +35,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -242,7 +243,11 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 		open(SkillsScreen::new);
 		context.waitTicks(5);
-		click("Golpe firme");
+		screenshot("arvore_antes");
+		dragFromSkill("golpe_firme");
+		clickSkill("maos_rapidas");
+		check(context.computeOnClient(client -> ClientState.profile().skills().isEmpty()), "Arrastar ou clicar em habilidade trancada não deveria aprender nada");
+		clickSkill("golpe_firme");
 		waitForProfile(profile -> profile.skills().contains("golpe_firme"));
 
 		open(ClassScreen::new);
@@ -254,6 +259,12 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		open(SkillsScreen::new);
 		context.waitTicks(5);
 		screenshot("arvore");
+		hoverSkill("alcance", 7);
+		screenshot("arvore_de_perto");
+		open(SkillsScreen::new);
+		context.waitTicks(5);
+		hoverSkill("senhor_da_guerra", 0);
+		screenshot("arvore_mestre");
 		check(server.computeOnServer(running -> player(running).getAttributeValue(Attributes.ARMOR)) == 1, "A classe guerreiro deveria dar 1 de armadura");
 
 		float before = maxHealth();
@@ -420,6 +431,37 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		clickFirst(button -> button.getMessage().getString().equals(label));
 	}
 
+	private void clickSkill(String skill) {
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SkillsScreen) client.gui.screen()).positionOf(skill).orElseThrow();
+			clickAt(client.gui.screen(), position.x(), position.y());
+			client.gui.screen().mouseReleased(click(position.x(), position.y()));
+		});
+		context.waitTicks(5);
+	}
+
+	private void hoverSkill(String skill, int zoom) {
+		ScreenPosition position = context.computeOnClient(client -> {
+			SkillsScreen screen = (SkillsScreen) client.gui.screen();
+			ScreenPosition before = screen.positionOf(skill).orElseThrow();
+			screen.mouseScrolled(before.x(), before.y(), 0, zoom);
+			return screen.positionOf(skill).orElseThrow();
+		});
+		double scale = context.computeOnClient(client -> (double) client.getWindow().getGuiScale());
+		context.getInput().setCursorPos(position.x() * scale, position.y() * scale);
+		context.waitTicks(2);
+	}
+
+	private void dragFromSkill(String skill) {
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SkillsScreen) client.gui.screen()).positionOf(skill).orElseThrow();
+			clickAt(client.gui.screen(), position.x(), position.y());
+			client.gui.screen().mouseDragged(click(position.x() + 6, position.y() + 6), 6, 6);
+			client.gui.screen().mouseReleased(click(position.x() + 6, position.y() + 6));
+		});
+		context.waitTicks(5);
+	}
+
 	private void clickFirst(Predicate<Button> matches) {
 		context.waitFor(client -> client.gui.screen() != null && find(client.gui.screen(), matches) != null);
 		context.runOnClient(client -> {
@@ -435,7 +477,11 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 	}
 
 	private static void clickAt(Screen screen, double x, double y) {
-		screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0)), false);
+		screen.mouseClicked(click(x, y), false);
+	}
+
+	private static MouseButtonEvent click(double x, double y) {
+		return new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0));
 	}
 
 	private void screenshot(String name) {

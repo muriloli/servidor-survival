@@ -132,6 +132,18 @@ public final class MarketStore {
 		return new ListingPage(listings, validPage, pageCount);
 	}
 
+	public static List<Listing> newest(Connection connection, int limit, Instant now) throws SQLException {
+		List<Listing> listings = new ArrayList<>();
+
+		try (PreparedStatement statement = connection.prepareStatement(SELECT + "WHERE l.status = 'ACTIVE' AND l.expires_at > ? ORDER BY l.id DESC LIMIT ?")) {
+			statement.setLong(1, now.toEpochMilli());
+			statement.setInt(2, limit);
+			readAll(statement, listings);
+		}
+
+		return listings;
+	}
+
 	public static Listing active(Connection connection, long listingId, Instant now) throws SQLException {
 		List<Listing> found = new ArrayList<>();
 

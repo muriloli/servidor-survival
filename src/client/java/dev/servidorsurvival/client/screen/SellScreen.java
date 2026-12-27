@@ -1,6 +1,7 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.config.Effect;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.Progression;
 import dev.servidorsurvival.network.ClientPayloads;
@@ -97,7 +98,7 @@ public final class SellScreen extends ModScreen {
 				writeFitted(graphics, wanted.getHoverName().getString(), FORM_X + 20, CONTENT_TOP + 122, PANEL_WIDTH - PADDING - FORM_X - 20, WHITE);
 			}
 		} else {
-			write(graphics, text("fee", String.valueOf(config.economy().marketFeePercent()).replace(".0", "")), FORM_X, CONTENT_TOP + 88, GRAY);
+			write(graphics, text("fee", fee(config, config.economy().marketFeePercent(), Effect.PERK_MARKET_FEE)), FORM_X, CONTENT_TOP + 88, GRAY);
 		}
 
 		ServerPayloads.Profile profile = ClientState.profile();

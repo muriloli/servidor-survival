@@ -1,6 +1,7 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.config.Effect;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
@@ -77,7 +78,7 @@ public final class ContractsScreen extends ModScreen {
 		publish.active = !wanted.isEmpty() && parse(count) > 0 && parse(reward) > 0;
 
 		if (wanted.isEmpty()) {
-			write(graphics, text("contract_help", config.contracts().feePercent()), PADDING, CONTENT_TOP + 22, GRAY);
+			write(graphics, text("contract_help", fee(config, config.contracts().feePercent(), Effect.PERK_CONTRACT_FEE)), PADDING, CONTENT_TOP + 22, GRAY);
 		} else {
 			graphics.item(wanted, left + PADDING, top + CONTENT_TOP + 18);
 			writeFitted(graphics, wanted.getHoverName().getString(), PADDING + 20, CONTENT_TOP + 22, 280, WHITE);

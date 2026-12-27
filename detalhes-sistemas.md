@@ -53,7 +53,7 @@ Propostas discutidas na fase de ideias. Os pedidos já definidos estão em `idei
 - Jogador solo tem terreno menor e sem coração: 25 áreas, contra 40 a 100 por membro de clã, conforme o nível do coração.
 
 ## Mapa no navegador
-- Com login, mostrando só o próprio território.
+- Com login, mostrando só o próprio território, o do clã e os chunks em volta. Feito: ver `sistemas.md`.
 - Alerta de invasor por torre de vigia, comprada e melhorada, com alcance limitado.
 
 ## Temporada de 6 semanas
@@ -75,8 +75,8 @@ Rascunho anterior às dimensões Warden e Twilight. Precisa ser refeito para inc
 | Economia e mercado | Quests e recompensas |
 | Clãs, coração, território e guerra | Dificuldade semanal e bloqueio de dimensões |
 | Níveis, classes, habilidades e status | HUD e efeitos visuais e sonoros |
-| Comunicação entre cliente e servidor | Página do mapa no navegador |
-| API em tempo real e login do mapa | Modpack e resource pack |
+| Comunicação entre cliente e servidor | Site no navegador |
+| API em tempo real e login do site | Modpack e resource pack |
 | VPS, deploy, segurança e backup | Eventos, preços e balanceamento |
 
 Trabalho em repositório privado no GitHub, com branches e revisão por pull request.

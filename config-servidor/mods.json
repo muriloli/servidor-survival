@@ -2,6 +2,11 @@
 	"minecraft": "26.2",
 	"fabricLoader": "0.20.1",
 	"fabricInstalador": "2.0.1",
+	"idioma": {
+		"arquivo": "pt_br.json",
+		"url": "https://resources.download.minecraft.net/a2/a2645506dc76749e0065065b31bb2a4720a2acee",
+		"sha512": "b655dd9e5fbbac4df3fd40f74f730cc94a6e47a36555cd0ccb7b2550e24e451b821324aaf2e08e7226ed4f8221508cc2765ef5fb5cf4e6d64a2374a24121ad62"
+	},
 	"mods": [
 		{
 			"nome": "archers",

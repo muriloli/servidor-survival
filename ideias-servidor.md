@@ -101,5 +101,4 @@ O que já foi feito está em `sistemas.md`.
 
 ### Outros
 - Rebirth.
-- Conteúdo da árvore de habilidades.
 - Lista final de classes.

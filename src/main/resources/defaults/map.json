@@ -1,0 +1,15 @@
+{
+	"enabled": true,
+	"address": "127.0.0.1",
+	"port": 8100,
+	"publicUrl": "http://127.0.0.1:8100",
+	"linkMinutes": 5,
+	"sessionHours": 24,
+	"surroundingChunks": 8,
+	"files": "bluemap/web",
+	"dimensions": {
+		"world": "minecraft:overworld",
+		"world_the_nether": "minecraft:the_nether",
+		"world_the_end": "minecraft:the_end"
+	}
+}

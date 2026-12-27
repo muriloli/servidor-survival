@@ -140,7 +140,8 @@ public final class MarketService {
 			PlayerProfile seller = PlayerRepository.get(connection, player.getUUID());
 			ProgressStore.requireUnlock(config, seller, Progression.MARKET_SELL);
 			int limit = config.economy().maxListingsPerPlayer() + (int) seller.perk(config, Effect.PERK_MARKET_LISTINGS);
-			return publication.insert(connection, item, limit, now, now.plus(Duration.ofHours(config.economy().listingHours())));
+			long hours = config.economy().listingHours() + (long) seller.perk(config, Effect.PERK_LISTING_HOURS);
+			return publication.insert(connection, item, limit, now, now.plus(Duration.ofHours(hours)));
 		}, id -> {
 			Deliveries.save(player);
 			Requests.succeed(player, "listing_created", removed.getHoverName());

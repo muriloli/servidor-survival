@@ -19,7 +19,7 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | EasyAuth | 3.5.3 | Aceita nome sem conta, exige conta para nome original, `/login` funciona |
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
-| BlueMap | 5.30 | Mapa das três dimensões em http://127.0.0.1:8100 |
+| BlueMap | 5.30 | Desenha o mapa das três dimensões. Quem entrega é o nosso mod, com login |
 
 Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
 
@@ -42,7 +42,7 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/openpartiesandclaims-server.toml` | `maxPlayerClaims = 25` | Limite de quem joga solo. O coração do clã soma o resto |
 | `config/openpartiesandclaims-server.toml` | `break$servidorsurvival:clan_heart` em `forcedBlockProtectionExceptionList` | Permite atacar o coração dentro de um terreno protegido |
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
-| `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
+| `config/bluemap/webserver.conf` | `enabled: false` | Ele mostra o mundo inteiro sem login. O nosso mod usa a mesma porta |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
 ## Teste com o nosso mod
@@ -51,9 +51,14 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Terreno protegido contra outro jogador e liberado para o colega de clã.
 - Coração destruído durante a guerra dentro de um terreno protegido, com 50% do cofre para o atacante.
 - Limite de terreno: sobe ao colocar e evoluir o coração, vale para o colega de clã e cai ao sair do clã, recolher o coração ou perdê-lo na guerra, mesmo com o dono desligado.
+- Mapa: antes do login no jogo não há link, cada jogador recebe o próprio terreno e os chunks livres em volta, sem o terreno do vizinho. O do clã aparece ao entrar e some ao sair.
+- Mapa no Brave: ele altera as cores que a página lê, e a câmera subia 256 blocos. Corrigido e testado com cores alteradas.
+- Site: dois jogadores entraram com a senha do jogo, cada um viu a própria conta, e senha errada, nome inexistente e formulário de outro site foram recusados. Nenhuma senha apareceu no log.
+- Loja no site: anúncios, trocas, encantamentos, contratos e preço médio conferidos, com fonte e ícones do jogo e do Archers. Sem login, nem os ícones são entregues.
 - Dois jogadores comprando o mesmo anúncio ao mesmo tempo: uma cobrança e um só recebe o item.
 - Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
 - Teleporte de clã: chega ao colega depois de 5 s e é recusado ao mover, em combate, em recarga e em dimensão fechada.
+- Árvore de 112 habilidades: os 151 bônus de atributo chegam ao personagem com o valor certo, inclusive os de magia e de arco, e os totais batem nas seis classes. Escalador sobe um bloco sem pular, e Prazo longo leva o anúncio de 72 h para 96 h.
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores
