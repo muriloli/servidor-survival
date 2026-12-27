@@ -1,13 +1,18 @@
 package dev.servidorsurvival;
 
+import dev.servidorsurvival.config.ConfigFiles;
+import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.database.Database;
 import dev.servidorsurvival.network.Handshake;
 import dev.servidorsurvival.network.ModPayloads;
 import dev.servidorsurvival.player.PlayerService;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
@@ -21,6 +26,7 @@ public final class ServidorSurvival implements ModInitializer {
 	private static final String DATABASE_FILE = MOD_ID + ".db";
 
 	private static Database database;
+	private static GameConfig config;
 
 	@Override
 	public void onInitialize() {
@@ -28,7 +34,10 @@ public final class ServidorSurvival implements ModInitializer {
 		Handshake.register();
 		PlayerService.register();
 
-		ServerLifecycleEvents.SERVER_STARTING.register(ServidorSurvival::openDatabase);
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+			loadConfig();
+			openDatabase(server);
+		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> closeDatabase());
 	}
 
@@ -43,6 +52,22 @@ public final class ServidorSurvival implements ModInitializer {
 		}
 
 		return database;
+	}
+
+	public static GameConfig config() {
+		if (config == null) {
+			throw new IllegalStateException("A configuração só existe com o servidor ligado");
+		}
+
+		return config;
+	}
+
+	private static void loadConfig() {
+		try {
+			config = ConfigFiles.load(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e.getMessage(), e);
+		}
 	}
 
 	// Fica na pasta do mundo para que o mesmo backup guarde itens e dinheiro do mesmo momento.

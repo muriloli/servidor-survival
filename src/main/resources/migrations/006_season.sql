@@ -1,0 +1,4 @@
+CREATE TABLE season (
+	id INTEGER PRIMARY KEY CHECK (id = 1),
+	started_at INTEGER NOT NULL
+) STRICT;

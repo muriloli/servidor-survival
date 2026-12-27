@@ -28,7 +28,7 @@ public final class PlayerService {
 		String name = player.getGameProfile().name();
 
 		ServidorSurvival.database().transaction(connection -> {
-			PlayerRepository.recordJoin(connection, uuid, name, Instant.now());
+			PlayerRepository.recordJoin(connection, uuid, name, ServidorSurvival.config().economy().startingBalance(), Instant.now());
 			return null;
 		}).exceptionally(error -> {
 			ServidorSurvival.LOGGER.error("Falha ao registrar a entrada de {}", name, error);

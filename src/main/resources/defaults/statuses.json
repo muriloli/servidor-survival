@@ -1,0 +1,9 @@
+{
+	"statuses": [
+		{"id": "vida", "name": "Vida", "description": "+2% de vida máxima por nível", "maxLevel": 10, "baseCost": 200, "costMultiplier": 1.6, "effect": {"attribute": "minecraft:max_health", "operation": "add_multiplied_base", "amount": 0.02}},
+		{"id": "forca", "name": "Força", "description": "+2% de dano corpo a corpo por nível", "maxLevel": 10, "baseCost": 200, "costMultiplier": 1.6, "effect": {"attribute": "minecraft:attack_damage", "operation": "add_multiplied_base", "amount": 0.02}},
+		{"id": "velocidade", "name": "Velocidade", "description": "+1% de velocidade por nível", "maxLevel": 10, "baseCost": 200, "costMultiplier": 1.6, "effect": {"attribute": "minecraft:movement_speed", "operation": "add_multiplied_base", "amount": 0.01}},
+		{"id": "mineracao", "name": "Mineração", "description": "+2% de velocidade para quebrar blocos por nível", "maxLevel": 10, "baseCost": 200, "costMultiplier": 1.6, "effect": {"attribute": "minecraft:block_break_speed", "operation": "add_multiplied_base", "amount": 0.02}},
+		{"id": "sorte", "name": "Sorte", "description": "+0,2 de sorte por nível", "maxLevel": 10, "baseCost": 200, "costMultiplier": 1.6, "effect": {"attribute": "minecraft:luck", "operation": "add_value", "amount": 0.2}}
+	]
+}
