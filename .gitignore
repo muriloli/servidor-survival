@@ -1,0 +1,26 @@
+# Servidor local, mundos e bancos
+servidor-local/
+run/
+*.db
+*.db-wal
+*.db-shm
+
+# Gradle e Java
+.gradle/
+build/
+bin/
+out/
+hs_err_*.log
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Configuração pessoal e segredos
+.claude/settings.local.json
+.env

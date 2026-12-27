@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "minecraft-modding": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@adhisang/minecraft-modding-mcp@9.1.0"],
+      "env": {
+        "PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.10002-hotspot\\bin;${PATH}"
+      }
+    }
+  }
+}

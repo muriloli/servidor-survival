@@ -1,0 +1,60 @@
+# Teste dos mods prontos (27/12/2026)
+
+Servidor local em `servidor-local/` (fora do Git), com Minecraft 26.2, Fabric Loader 0.20.1 e Java 25.
+Para ligar: `.\iniciar-servidor.ps1`. Para desligar: `stop` no console.
+
+## Resultado
+Os mods abaixo sobem juntos no servidor, sem conflito e sem erro causado por eles. Partida em 10 a 12 s.
+Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta original.
+
+| Mod | Versão | Conferido |
+|---|---|---|
+| Fabric API | 0.161.2 | Carrega |
+| Wizards | 3.1.3.003 | Item equipado no jogador, com bônus de magia |
+| Paladins & Priests | 3.1.3.003 | Item equipado no jogador |
+| Rogues & Warriors | 3.1.3.003 | Item equipado em um mob |
+| Archers | 3.1.3.003 | Item equipado em um mob |
+| Better Combat | 3.2.2 | Carrega no servidor e no cliente, falta testar em combate |
+| Simple Voice Chat | 2.6.28 (beta) | Jogador conecta à voz, falta testar o áudio |
+| EasyAuth | 3.5.3 | Aceita nome sem conta, exige conta para nome original, `/login` funciona |
+| LuckPerms | 5.5.85 | Responde aos comandos |
+| Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
+| BlueMap | 5.30 | Mapa das três dimensões em http://127.0.0.1:8100 |
+
+Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
+
+## Falta testar
+- The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
+- Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz, `/register` pelo chat, telas dos mods e proteção do terreno contra outro jogador.
+- Importar o `.mrpack` no Modrinth App.
+- Memória com jogadores. Sem ninguém online, o processo usou 2,4 GB.
+
+## Configurações alteradas
+| Arquivo | Ajuste | Motivo |
+|---|---|---|
+| `server.properties` | `online-mode=true` | O EasyAuth precisa disso para reconhecer contas originais. Quem não tem conta entra mesmo assim |
+| `server.properties` | `server-ip=127.0.0.1` | Só este PC acessa |
+| `config/EasyAuth/extended.conf` | `prevent-offline-players-with-online-usernames=true` | Impede entrar sem conta usando o nome de uma conta original |
+| `config/EasyAuth/extended.conf` | `allowed-custom-packets=["voicechat:request_secret"]` | Sem isso, o EasyAuth descarta o pedido de voz feito antes do login e a voz não conecta |
+| `config/openpartiesandclaims-server.toml` | `permissionSystem = "luck_perms"` e `primaryPartySystem = "default"` | O padrão aponta para mods que não usamos |
+| `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
+| `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
+| `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
+
+## Modpack de teste do cliente
+`modpack/servidor-survival-teste-0.1.0.mrpack`: 19 mods (31,5 MB), só com links do Modrinth. EasyAuth, LuckPerms e BlueMap ficam só no servidor.
+
+1. Ligar o servidor com `.\iniciar-servidor.ps1`.
+2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
+3. Em Multijogador, conectar em `127.0.0.1`.
+4. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
+5. Para virar administrador, digitar `op SeuNome` no console do servidor.
+
+O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
+
+## Atenção
+- Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
+- Quem não tem conta precisa usar um nome que não pertença a uma conta original.
+- O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.
+- Os itens `aeternium` de Paladins e Rogues só existem com o mod BetterEnd.
+- Wizards, Paladins, Rogues, Archers, Runes, Better Combat e Simple Voice Chat têm todos os direitos reservados. No modpack, apontar para o download oficial em vez de copiar os arquivos.

@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "fabric-skills": {
+      "source": {
+        "source": "github",
+        "repo": "vvs1off/fabric-skills",
+        "ref": "v0.1.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "fabric-skills@fabric-skills": true
+  }
+}

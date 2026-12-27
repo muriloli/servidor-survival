@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "servidorsurvival-gametest",
+	"version": "1.0.0",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.servidorsurvival.gametest.ProfileClientGameTest"]
+	},
+	"depends": {
+		"servidorsurvival": "*"
+	}
+}
