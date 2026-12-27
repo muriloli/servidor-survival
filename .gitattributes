@@ -2,4 +2,4 @@
 /gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
-*.mrpack binary
+*.ps1 text eol=crlf
