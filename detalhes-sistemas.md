@@ -1,6 +1,6 @@
 # Detalhes dos sistemas
 
-Propostas discutidas na fase de ideias. Os pedidos já definidos estão em `ideias-servidor.md`.
+Propostas discutidas na fase de ideias. Os pedidos já definidos estão em `ideias-servidor.md`. O que já funciona, com estes números como padrão, está em `sistemas.md`.
 
 ## Níveis e XP
 - Máximo 70, 1 ponto de habilidade por nível, 69 no total.

@@ -25,24 +25,36 @@ Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1
 
 ## Falta testar
 - The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
-- Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz, `/register` pelo chat, telas dos mods e proteção do terreno contra outro jogador.
+- Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz e telas dos outros mods.
 - Importar o `.mrpack` no Modrinth App.
 - Memória com jogadores. Sem ninguém online, o processo usou 2,4 GB.
 
 ## Configurações alteradas
+Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps1`.
+
 | Arquivo | Ajuste | Motivo |
 |---|---|---|
 | `server.properties` | `online-mode=true` | O EasyAuth precisa disso para reconhecer contas originais. Quem não tem conta entra mesmo assim |
 | `server.properties` | `server-ip=127.0.0.1` | Só este PC acessa |
 | `config/EasyAuth/extended.conf` | `prevent-offline-players-with-online-usernames=true` | Impede entrar sem conta usando o nome de uma conta original |
 | `config/EasyAuth/extended.conf` | `allowed-custom-packets=["voicechat:request_secret"]` | Sem isso, o EasyAuth descarta o pedido de voz feito antes do login e a voz não conecta |
-| `config/openpartiesandclaims-server.toml` | `permissionSystem = "luck_perms"` e `primaryPartySystem = "default"` | O padrão aponta para mods que não usamos |
+| `config/openpartiesandclaims-server.toml` | `permissionSystem = "luck_perms"` e `primaryPartySystem = "servidorsurvival"` | Usa as permissões do LuckPerms e os clãs do nosso mod |
+| `config/openpartiesandclaims-server.toml` | `break$servidorsurvival:clan_heart` em `forcedBlockProtectionExceptionList` | Permite atacar o coração dentro de um terreno protegido |
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
 | `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
-## Modpack de teste do cliente
-`modpack/servidor-survival-teste-0.1.0.mrpack`: 19 mods (31,5 MB), só com links do Modrinth. EasyAuth, LuckPerms e BlueMap ficam só no servidor.
+## Teste com o nosso mod
+Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo passou:
+- Antes do `/login`, o servidor não entrega o perfil do jogador.
+- Terreno protegido contra outro jogador e liberado para o colega de clã.
+- Coração destruído durante a guerra dentro de um terreno protegido, com 50% do cofre para o atacante.
+- Dois jogadores comprando o mesmo anúncio ao mesmo tempo: uma cobrança e um só recebe o item.
+- Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
+- Backup restaurado em outra pasta, com o servidor ligando normalmente.
+
+## Modpack dos jogadores
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 19 mods por link oficial e o nosso jar. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
@@ -54,7 +66,7 @@ O Twilight Forest não pode ser incluído por link, porque o formato não aceita
 
 ## Atenção
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
-- Quem não tem conta precisa usar um nome que não pertença a uma conta original.
+- Quem não tem conta precisa usar um nome que não pertença a uma conta original. Se pertencer, o jogo só mostra "Disconnected" ou sessão inválida.
 - O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.
 - Os itens `aeternium` de Paladins e Rogues só existem com o mod BetterEnd.
 - Wizards, Paladins, Rogues, Archers, Runes, Better Combat e Simple Voice Chat têm todos os direitos reservados. No modpack, apontar para o download oficial em vez de copiar os arquivos.

@@ -1,5 +1,7 @@
 # Servidor survival: ideias e decisões
 
+O que já foi feito está em `sistemas.md`.
+
 ## Pedidos definidos
 - Versão do Minecraft: 26.2, a mesma no servidor, no mod e no modpack.
 - Servidor Fabric (substitui o Paper), com mods prontos, um mod próprio e Simple Voice Chat.

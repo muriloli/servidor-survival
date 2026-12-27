@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 1 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 2 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -12,28 +12,49 @@ O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do
 7. Mudou, criou ou removeu mensagem: aumentar `PROTOCOL_VERSION` e atualizar este arquivo.
 
 ## Mensagens
-| Id | Direção | Fase | Campos | Uso |
-|---|---|---|---|---|
-| `hello` | Servidor para cliente | Antes de entrar | `protocolVersion` (int) | Pergunta a versão do contrato |
-| `hello_reply` | Cliente para servidor | Antes de entrar | `protocolVersion` (int) | Responde. Versão diferente é barrada com aviso |
-| `profile_request` | Cliente para servidor | No jogo | nenhum | Pede o próprio perfil. Até 5 por segundo, o excesso é ignorado |
-| `profile` | Servidor para cliente | No jogo | `balance` (long) | Estado atual do perfil |
+Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o cliente responde (`HelloReplyPayload`). Quem não tem o mod ou tem outra versão é barrado, com aviso para instalar o modpack.
 
-Quem não tem o mod é barrado antes de entrar, com o aviso para instalar o modpack.
+### Cliente para servidor (`ClientPayloads`)
+| Mensagem | Campos | Uso |
+|---|---|---|
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas e redistribuir habilidades |
+| `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
+| `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
+| `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |
+| `MarketBuy`, `MarketCancel` | `listingId` | Comprar ou cancelar um anúncio |
+| `BuyStatus` | `statusId` | Comprar um nível de status |
+| `UnlockSkill` | `skillId` | Liberar uma habilidade |
+| `ChooseClass` | `classId` | Escolher a classe |
+| `DeliverQuest` | `questId`, `period` | Entregar os itens que a quest pede |
+
+O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente manda só o número do anúncio.
+
+### Servidor para cliente (`ServerPayloads`)
+| Mensagem | Campos | Uso |
+|---|---|---|
+| `Config` | `json` | Configuração em vigor, para as telas mostrarem nomes e preços |
+| `Season` | `week`, `started`, `warOpen` | Estado da temporada |
+| `Profile` | `balance`, `level`, `seasonXp`, `totalXp`, `classId`, `statuses`, `skills` | Perfil do jogador |
+| `Notice` | `success`, `message` | Resultado de um pedido |
+| `MarketPage` | `entries`, `page`, `pageCount`, `mailboxCount` | Anúncios e quantidade de entregas |
+| `Quests` | `entries` | Quests e progresso |
+| `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
+
+Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
 
 ## Para as telas
-- `ClientProfile.request()` pede o perfil e `ClientProfile.latest()` devolve a última cópia, vazia até a resposta chegar.
-- Pedir ao abrir a tela, não ao entrar no mundo: o EasyAuth descarta mensagens de mods enviadas antes do `/login`.
+- `ClientState` guarda a última cópia de cada mensagem. Estender `ModScreen` para ter as abas e os avisos.
+- Pedir os dados ao abrir a tela, não ao entrar no mundo: o EasyAuth descarta mensagens de mods enviadas antes do `/login`.
 
 ## Para criar uma mensagem
 1. Criar o `record` com `TYPE` e `CODEC` em `network`.
 2. Registrar em `ModPayloads.register()`.
-3. Tratar no servidor pelo `ServerPlayNetworking` e no cliente pelo `ClientPlayNetworking`.
+3. Tratar no servidor com `Requests.on` e `Requests.execute`, que já aplicam o limite e respondem as recusas. No cliente, em `ClientState`.
 4. Incluir no `PayloadCodecTest`.
 
 ## Banco de dados
 - SQLite, em `servidorsurvival.db` dentro da pasta do mundo. O backup precisa levar o mundo e o banco juntos, com o servidor desligado.
 - Todo acesso passa por `Database.transaction(...)`: ou grava tudo, ou não grava nada. As transações rodam uma por vez, fora da thread do servidor.
-- Dentro da transação, usar só o banco. Para mexer em jogador ou mundo depois, voltar à thread do servidor, como em `PlayerService.sendProfile`.
+- Dentro da transação, usar só o banco. Para mexer em jogador ou mundo depois, usar `Requests.execute` ou `ServerTasks.transaction`, que devolvem o resultado na thread do servidor e terminam antes de ele desligar.
 - Mudança de tabela: novo arquivo em `src/main/resources/migrations` e nova linha no fim da lista em `Migrations`. Nunca editar uma migração já usada.
 - Dinheiro é número inteiro, e o banco recusa saldo negativo.
