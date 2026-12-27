@@ -9,6 +9,7 @@ import dev.servidorsurvival.config.Progression;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.network.ServerPayloads;
+import dev.servidorsurvival.network.ServerTasks;
 import dev.servidorsurvival.player.PlayerProfile;
 import dev.servidorsurvival.player.PlayerRepository;
 import dev.servidorsurvival.player.PlayerService;
@@ -207,7 +208,7 @@ public final class MarketService {
 	}
 
 	private static void expire(MinecraftServer server) {
-		ServidorSurvival.database().transaction(connection -> MarketStore.expire(connection, Instant.now())).whenCompleteAsync((sellers, error) -> {
+		ServerTasks.transaction(connection -> MarketStore.expire(connection, Instant.now()), (sellers, error) -> {
 			if (error != null) {
 				ServidorSurvival.LOGGER.error("Falha ao encerrar anúncios vencidos", error);
 				return;
@@ -220,7 +221,7 @@ public final class MarketService {
 					Requests.succeed(seller, "listing_expired");
 				}
 			}
-		}, server);
+		});
 	}
 
 	private static int feeBasisPoints(GameConfig config, PlayerProfile seller) {

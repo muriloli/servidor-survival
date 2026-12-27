@@ -4,7 +4,6 @@ import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.database.SqlWork;
 import java.time.Duration;
-import java.util.concurrent.CompletionException;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -40,22 +39,21 @@ public final class Requests {
 
 	/** {@code onFailure} desfaz o que já saiu do inventário quando a transação não foi gravada. */
 	public static <T> void execute(ServerPlayer player, SqlWork<T> work, Consumer<T> onSuccess, Runnable onFailure) {
-		ServidorSurvival.database().transaction(work).whenCompleteAsync((result, error) -> {
+		ServerTasks.transaction(work, (result, error) -> {
 			if (error == null) {
 				onSuccess.accept(result);
 				return;
 			}
 
 			onFailure.run();
-			Throwable cause = error instanceof CompletionException ? error.getCause() : error;
 
-			if (cause instanceof Refusal refusal) {
+			if (error instanceof Refusal refusal) {
 				refuse(player, refusal);
 			} else {
-				ServidorSurvival.LOGGER.error("Falha em um pedido de {}", player.getGameProfile().name(), cause);
+				ServidorSurvival.LOGGER.error("Falha em um pedido de {}", player.getGameProfile().name(), error);
 				notify(player, false, Component.translatable("servidorsurvival.refusal.internal"));
 			}
-		}, player.level().getServer());
+		});
 	}
 
 	public static void refuse(ServerPlayer player, Refusal refusal) {

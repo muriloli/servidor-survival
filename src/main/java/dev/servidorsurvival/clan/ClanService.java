@@ -40,6 +40,7 @@ public final class ClanService {
 	}
 
 	public static void register() {
+		ClanDirectory.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> dispatcher.register(Commands.literal("cla")
 				.then(Commands.literal("criar").then(Commands.argument("sigla", StringArgumentType.word())
 						.then(Commands.argument("nome", StringArgumentType.greedyString()).executes(ClanService::create))))
@@ -240,7 +241,10 @@ public final class ClanService {
 	}
 
 	private static <T> int run(ServerPlayer player, SqlWork<T> work, Consumer<T> onSuccess) {
-		Requests.execute(player, work, onSuccess);
+		Requests.execute(player, work, result -> {
+			ClanDirectory.reload();
+			onSuccess.accept(result);
+		});
 		return 1;
 	}
 

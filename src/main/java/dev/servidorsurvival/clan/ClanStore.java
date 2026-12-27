@@ -275,6 +275,18 @@ public final class ClanStore {
 		}
 	}
 
+	public static List<Clan> all(Connection connection) throws SQLException {
+		List<Clan> clans = new ArrayList<>();
+
+		try (PreparedStatement statement = connection.prepareStatement("SELECT id FROM clans"); ResultSet result = statement.executeQuery()) {
+			while (result.next()) {
+				clans.add(get(connection, result.getLong(1)));
+			}
+		}
+
+		return clans;
+	}
+
 	public static List<String> invites(Connection connection, UUID player) throws SQLException {
 		List<String> tags = new ArrayList<>();
 

@@ -6,6 +6,7 @@ import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.config.SeasonRules;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.network.ServerPayloads;
+import dev.servidorsurvival.network.ServerTasks;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZonedDateTime;
@@ -107,7 +108,7 @@ public final class SeasonService {
 		}
 
 		if (warChanged) {
-			HeartService.warChanged(warOpen);
+			HeartService.warChanged(server, warOpen);
 			broadcast(server, Component.translatable(warOpen ? "servidorsurvival.war_opened" : "servidorsurvival.war_closed"));
 		}
 
@@ -139,10 +140,10 @@ public final class SeasonService {
 	private static int setWeek(CommandSourceStack source, int number) {
 		Instant start = Instant.now().minus(Duration.ofDays(7L * (number - 1)));
 
-		ServidorSurvival.database().transaction(connection -> {
+		ServerTasks.transaction(connection -> {
 			SeasonStore.start(connection, start);
 			return null;
-		}).whenCompleteAsync((done, error) -> {
+		}, (done, error) -> {
 			if (error != null) {
 				ServidorSurvival.LOGGER.error("Falha ao mudar a semana da temporada", error);
 				source.sendFailure(Component.translatable("servidorsurvival.refusal.internal"));
@@ -152,7 +153,7 @@ public final class SeasonService {
 			startedAt = start;
 			update(source.getServer());
 			show(source);
-		}, source.getServer());
+		});
 		return number;
 	}
 

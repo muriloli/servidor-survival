@@ -108,11 +108,12 @@ public final class HeartService {
 		}
 	}
 
-	public static void warChanged(boolean open) {
+	public static void warChanged(MinecraftServer server, boolean open) {
 		if (!open) {
 			return;
 		}
 
+		HEARTS.keySet().forEach(position -> restoreBlock(server, position));
 		ServidorSurvival.database().transaction(connection -> {
 			ClanStore.healHearts(connection, ServidorSurvival.config().clans());
 			return null;
@@ -120,6 +121,15 @@ public final class HeartService {
 			ServidorSurvival.LOGGER.error("Falha ao recuperar os corações", error);
 			return null;
 		});
+	}
+
+	/** Um coração sem bloco não poderia ser atacado, então ele volta ao lugar antes de cada guerra. */
+	private static void restoreBlock(MinecraftServer server, GlobalPos position) {
+		ServerLevel level = server.getLevel(position.dimension());
+
+		if (level != null && !level.getBlockState(position.pos()).is(BLOCK)) {
+			level.setBlockAndUpdate(position.pos(), BLOCK.defaultBlockState());
+		}
 	}
 
 	private static void attack(ServerPlayer player, long clanId, BlockPos pos) {
@@ -146,6 +156,7 @@ public final class HeartService {
 			level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 4, 1);
 			server.getPlayerList().broadcastSystemMessage(Component.translatable("servidorsurvival.heart_destroyed",
 					hit.clan().name(), player.getDisplayName(), hit.loot()), false);
+			ClanDirectory.reload();
 			ClanService.refresh(server, hit.clan());
 			ClanService.send(player);
 		});

@@ -2,6 +2,7 @@ package dev.servidorsurvival;
 
 import dev.servidorsurvival.clan.ClanService;
 import dev.servidorsurvival.clan.HeartService;
+import dev.servidorsurvival.compat.ClaimsCompat;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.database.Database;
@@ -10,6 +11,7 @@ import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.Handshake;
 import dev.servidorsurvival.network.ModPayloads;
 import dev.servidorsurvival.network.Requests;
+import dev.servidorsurvival.network.ServerTasks;
 import dev.servidorsurvival.player.AttributeSync;
 import dev.servidorsurvival.player.PlayerService;
 import dev.servidorsurvival.progress.ProgressService;
@@ -42,6 +44,8 @@ public final class ServidorSurvival implements ModInitializer {
 		ModPayloads.register();
 		Handshake.register();
 		Requests.register();
+		ServerTasks.register();
+		ClaimsCompat.register();
 
 		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
