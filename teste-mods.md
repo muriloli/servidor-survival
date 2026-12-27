@@ -27,6 +27,8 @@ Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1
 - The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
 - Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz e telas dos outros mods.
 - Importar o `.mrpack` no Modrinth App.
+- Abrir o jogo com os mods visuais e de som que já estão no modpack: Fancy World Animations 1.3.15, Rustling Leaves 2.9.4, Rainbow's Foliage 2.2 (com Polytone 26.2-6.11.1), Jacaranda 1.2.0 (beta) e Sounds 2.8.0 (com MRU 1.0.48 e YACL 3.9.12).
+- Immersive Sounds 0.2, no servidor e no cliente: o arquivo é de janeiro de 2025, então conferir se carrega e se os sons tocam.
 - Memória com jogadores. Sem ninguém online, o processo usou 2,4 GB.
 
 ## Configurações alteradas
@@ -57,13 +59,14 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 19 mods por link oficial e o nosso jar. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 27 mods e um pacote de recursos por link oficial, mais o nosso jar. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais e o Sounds só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
-3. Em Multijogador, conectar em `127.0.0.1`.
-4. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
-5. Para virar administrador, digitar `op SeuNome` no console do servidor.
+3. Em Opções > Pacotes de recursos, ativar o Rainbow's Foliage.
+4. Em Multijogador, conectar em `127.0.0.1`.
+5. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
+6. Para virar administrador, digitar `op SeuNome` no console do servidor.
 
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 
