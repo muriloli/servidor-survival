@@ -4,6 +4,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 
 ## Para os jogadores
 - Tecla **G** abre as telas: Perfil, Status, Habilidades, Classe, Mercado, Quests e Clã.
+- Nível e moedas aparecem sempre à direita da hotbar.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.

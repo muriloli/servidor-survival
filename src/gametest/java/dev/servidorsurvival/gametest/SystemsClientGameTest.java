@@ -370,6 +370,8 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		server.runCommand("survival moedas " + name + " -500");
 		server.runCommand("survival xp " + name + " 110");
 		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 2);
+		context.setScreen(() -> null);
+		screenshot("hotbar");
 		server.runCommand("survival recarregar");
 	}
 

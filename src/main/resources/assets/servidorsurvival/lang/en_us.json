@@ -114,6 +114,7 @@
 	"servidorsurvival.screen.tab.market": "Mercado",
 	"servidorsurvival.screen.tab.quests": "Quests",
 	"servidorsurvival.screen.tab.clan": "Clã",
+	"servidorsurvival.screen.hud_level": "Nível %s",
 	"servidorsurvival.screen.level": "Nível %s de %s",
 	"servidorsurvival.screen.xp": "%s / %s XP",
 	"servidorsurvival.screen.max_level": "Nível máximo",
