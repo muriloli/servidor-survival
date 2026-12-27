@@ -6,6 +6,7 @@ import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.compat.ClaimsCompat;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
+import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
 import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.network.ClientPayloads;
@@ -67,6 +68,7 @@ public final class ServidorSurvival implements ModInitializer {
 		HeartService.register();
 		ClanService.register();
 		SeasonService.register();
+		ContractService.register();
 		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
 			switch (payload.request()) {

@@ -41,6 +41,12 @@ class PayloadCodecTest {
 		assertRoundTrip(ClientPayloads.UnlockSkill.CODEC, new ClientPayloads.UnlockSkill("folego"));
 		assertRoundTrip(ClientPayloads.ChooseClass.CODEC, new ClientPayloads.ChooseClass("mago"));
 		assertRoundTrip(ClientPayloads.DeliverQuest.CODEC, new ClientPayloads.DeliverQuest("d_trigo", "2026-12-27"));
+		assertRoundTrip(ClientPayloads.ContractSearch.CODEC, new ClientPayloads.ContractSearch(true, 2));
+		assertRoundTrip(ClientPayloads.ContractCreate.CODEC, new ClientPayloads.ContractCreate(DIAMOND, 128, 900));
+		assertRoundTrip(ClientPayloads.ContractFulfill.CODEC, new ClientPayloads.ContractFulfill(9));
+		assertRoundTrip(ClientPayloads.ContractCancel.CODEC, new ClientPayloads.ContractCancel(9));
+		assertRoundTrip(ServerPayloads.ContractPage.CODEC, new ServerPayloads.ContractPage(
+				List.of(new ServerPayloads.ContractEntry(9, "Ana", true, DIAMOND, 128, 900, 60)), 0, 1));
 	}
 
 	@Test

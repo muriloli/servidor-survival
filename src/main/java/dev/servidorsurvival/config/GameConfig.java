@@ -4,7 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 /** Todos os números do jogo. O servidor lê dos arquivos e envia ao cliente, que só usa para exibir. */
-public record GameConfig(Economy economy, Progression progression, Statuses statuses, Skills skills, Classes classes, Quests quests, ClanRules clans, SeasonRules season) {
+public record GameConfig(Economy economy, Progression progression, Statuses statuses, Skills skills, Classes classes, Quests quests, ClanRules clans, SeasonRules season,
+		TeleportRules teleport, ContractRules contracts) {
 	public record Statuses(List<StatusDefinition> statuses) {
 		public Statuses {
 			statuses = Checks.copy(statuses);

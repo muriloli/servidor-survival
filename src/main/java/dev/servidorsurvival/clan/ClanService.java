@@ -41,11 +41,14 @@ public final class ClanService {
 
 	public static void register() {
 		ClanDirectory.register();
+		ClanTeleport.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> dispatcher.register(Commands.literal("cla")
 				.then(Commands.literal("criar").then(Commands.argument("sigla", StringArgumentType.word())
 						.then(Commands.argument("nome", StringArgumentType.greedyString()).executes(ClanService::create))))
 				.then(Commands.literal("convidar").then(playerName().executes(ClanService::invite)))
 				.then(Commands.literal("aceitar").then(Commands.argument("sigla", StringArgumentType.word()).executes(ClanService::accept)))
+				.then(Commands.literal("tp").then(playerName().executes(command -> withPlayer(command, player ->
+						ClanTeleport.start(player, StringArgumentType.getString(command, "jogador"))))))
 				.then(Commands.literal("sair").executes(ClanService::leave))
 				.then(Commands.literal("expulsar").then(playerName().executes(ClanService::kick)))
 				.then(Commands.literal("oficial").then(playerName().executes(ClanService::toggleOfficer)))

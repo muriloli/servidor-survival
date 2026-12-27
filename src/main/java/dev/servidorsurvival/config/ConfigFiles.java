@@ -25,7 +25,9 @@ public final class ConfigFiles {
 				read(directory, "classes.json", GameConfig.Classes.class),
 				read(directory, "quests.json", GameConfig.Quests.class),
 				read(directory, "clans.json", ClanRules.class),
-				read(directory, "season.json", SeasonRules.class));
+				read(directory, "season.json", SeasonRules.class),
+				read(directory, "teleport.json", TeleportRules.class),
+				read(directory, "contracts.json", ContractRules.class));
 	}
 
 	public static String toJson(GameConfig config) {

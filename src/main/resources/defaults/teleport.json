@@ -1,0 +1,5 @@
+{
+	"standStillSeconds": 5,
+	"cooldownMinutes": 10,
+	"combatSeconds": 15
+}

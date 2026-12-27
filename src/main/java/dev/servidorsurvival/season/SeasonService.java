@@ -79,19 +79,23 @@ public final class SeasonService {
 
 	/** Administradores passam, para poder preparar e consertar as dimensões. */
 	public static boolean blocksEntry(ServerPlayer player, ServerLevel destination) {
-		if (destination.dimension().equals(player.level().dimension())) {
-			return false;
-		}
-
-		int opens = ServidorSurvival.config().season().opensInWeek(destination.dimension().identifier().toString());
-
-		if (opens <= week || Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack())) {
+		if (!isClosedFor(player, destination)) {
 			return false;
 		}
 
 		player.setPortalCooldown();
-		player.sendOverlayMessage(Component.translatable("servidorsurvival.dimension_locked", opens));
+		player.sendOverlayMessage(Component.translatable("servidorsurvival.dimension_locked", opensInWeek(destination)));
 		return true;
+	}
+
+	/** Igual a {@link #blocksEntry}, sem avisar o jogador. */
+	public static boolean isClosedFor(ServerPlayer player, ServerLevel destination) {
+		return !destination.dimension().equals(player.level().dimension()) && opensInWeek(destination) > week
+				&& !Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack());
+	}
+
+	private static int opensInWeek(ServerLevel level) {
+		return ServidorSurvival.config().season().opensInWeek(level.dimension().identifier().toString());
 	}
 
 	private static void update(MinecraftServer server) {

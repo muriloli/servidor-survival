@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 2 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 3 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -26,6 +26,9 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 | `UnlockSkill` | `skillId` | Liberar uma habilidade |
 | `ChooseClass` | `classId` | Escolher a classe |
 | `DeliverQuest` | `questId`, `period` | Entregar os itens que a quest pede |
+| `ContractSearch` | `onlyOwn`, `page` | Página de contratos |
+| `ContractCreate` | `item`, `count`, `reward` | Publicar um contrato |
+| `ContractFulfill`, `ContractCancel` | `contractId` | Entregar os itens ou cancelar |
 
 O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente manda só o número do anúncio.
 
@@ -39,6 +42,7 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `MarketPage` | `entries`, `page`, `pageCount`, `mailboxCount` | Anúncios e quantidade de entregas |
 | `Quests` | `entries` | Quests e progresso |
 | `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
+| `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
 
 Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
 

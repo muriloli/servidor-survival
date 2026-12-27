@@ -149,7 +149,7 @@ public final class MarketStore {
 	}
 
 	// A taxa arredonda para cima, senão vender em lotes de poucas moedas escaparia dela.
-	static long afterFee(long price, int feeBasisPoints) {
+	public static long afterFee(long price, int feeBasisPoints) {
 		return price - Math.ceilDiv(price * feeBasisPoints, 10_000L);
 	}
 

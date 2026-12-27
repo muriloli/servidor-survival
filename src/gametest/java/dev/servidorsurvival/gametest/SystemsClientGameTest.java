@@ -6,12 +6,14 @@ import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.client.ClientState;
 import dev.servidorsurvival.client.screen.ClanScreen;
 import dev.servidorsurvival.client.screen.ClassScreen;
+import dev.servidorsurvival.client.screen.ContractsScreen;
 import dev.servidorsurvival.client.screen.MarketScreen;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.client.screen.QuestsScreen;
 import dev.servidorsurvival.client.screen.SellScreen;
 import dev.servidorsurvival.client.screen.SkillsScreen;
 import dev.servidorsurvival.client.screen.StatusScreen;
+import dev.servidorsurvival.contract.ContractStore;
 import dev.servidorsurvival.market.ItemStorage;
 import dev.servidorsurvival.market.Mailbox;
 import dev.servidorsurvival.market.MarketService;
@@ -80,6 +82,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 			sellingBelowTheLevelReturnsTheItem();
 			buyingThroughTheScreen();
 			sellingThroughTheScreen();
+			contractsThroughTheScreen();
 			statusSkillsAndClassChangeTheCharacter();
 			clanAndHeart();
 			seasonLocksDimensionsAndStrengthensMonsters();
@@ -186,6 +189,46 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.waitFor(client -> ClientState.market().entries().isEmpty());
 		context.waitTicks(10);
 		check(count(Items.DIAMOND) == 3, "Cancelar deveria devolver os diamantes");
+	}
+
+	private void contractsThroughTheScreen() {
+		long before = server.computeOnServer(running -> balance(player(running).getUUID()));
+		open(ContractsScreen::new);
+		context.waitTicks(5);
+		type(0, "Diamond");
+		type(1, "80");
+		type(2, "50");
+		click("Publicar");
+		context.waitFor(client -> ClientState.contracts().entries().size() == 1);
+		waitForProfile(profile -> profile.balance() == before - 50);
+		screenshot("contratos");
+		click("Cancelar");
+		click("Confirmar?");
+		context.waitFor(client -> ClientState.contracts().entries().isEmpty());
+		waitForProfile(profile -> profile.balance() == before);
+
+		sql("UPDATE players SET balance = 1000, level = 5 WHERE uuid = '" + SELLER + "'");
+		server.runOnServer(running -> ServidorSurvival.database().transaction(connection -> ContractStore.create(connection,
+				ServidorSurvival.config().contracts(), SELLER, "minecraft:gold_ingot", 80, 200, Instant.now())).join());
+		give(Items.GOLD_INGOT, 64);
+		open(ContractsScreen::new);
+		click("Entregar");
+		click("Confirmar?");
+		context.waitFor(client -> !ClientState.notice().success());
+		check(count(Items.GOLD_INGOT) == 64, "Entrega incompleta não pode gastar os itens");
+
+		give(Items.GOLD_INGOT, 20);
+		click("Entregar");
+		click("Confirmar?");
+		waitForProfile(profile -> profile.balance() == before + 190);
+		check(count(Items.GOLD_INGOT) == 4, "A entrega deveria gastar só o que o contrato pede");
+		server.runOnServer(running -> {
+			player(running).getInventory().clearOrCountMatchingItems(stack -> stack.is(Items.GOLD_INGOT), -1, player(running).inventoryMenu.getCraftSlots());
+			int delivered = ServidorSurvival.database().transaction(connection -> Mailbox.take(connection, SELLER, 36)).join().stream()
+					.filter(item -> item.itemId().equals("minecraft:gold_ingot")).mapToInt(StoredItem::count).sum();
+			check(delivered == 80, "Os itens deveriam ir para as entregas do autor, mas chegaram " + delivered);
+		});
+		context.setScreen(() -> null);
 	}
 
 	private void statusSkillsAndClassChangeTheCharacter() {

@@ -55,6 +55,17 @@ public final class Deliveries {
 		});
 	}
 
+	/** Divide uma quantidade em pilhas que cabem no inventário. */
+	public static List<ItemStack> split(ItemStack item, int amount) {
+		List<ItemStack> stacks = new ArrayList<>();
+
+		for (int left = amount; left > 0; left -= item.getMaxStackSize()) {
+			stacks.add(item.copyWithCount(Math.min(left, item.getMaxStackSize())));
+		}
+
+		return stacks;
+	}
+
 	/** Devolve um item que saiu do inventário para um pedido que falhou. */
 	public static void giveBack(ServerPlayer player, ItemStack stack) {
 		ServerPlayer receiver = receiver(player);
