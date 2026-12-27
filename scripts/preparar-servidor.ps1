@@ -1,0 +1,41 @@
+﻿# Monta ou atualiza a pasta servidor-local com os mods do manifesto e o mod compilado.
+# Configurações que já existem só são trocadas com -AtualizarConfiguracoes.
+param([switch]$AtualizarConfiguracoes)
+
+. "$PSScriptRoot\comum.ps1"
+Assert-ServidorDesligado
+$jar = Get-JarDoMod
+
+$mods = Join-Path $Servidor 'mods'
+New-Item -ItemType Directory -Force $mods | Out-Null
+
+$inicializador = Join-Path $Servidor 'fabric-server.jar'
+if (-not (Test-Path $inicializador)) {
+    Invoke-WebRequest "https://meta.fabricmc.net/v2/versions/loader/$($Manifesto.minecraft)/$($Manifesto.fabricLoader)/$($Manifesto.fabricInstalador)/server/jar" -OutFile $inicializador -UseBasicParsing
+}
+
+foreach ($mod in $Manifesto.mods) {
+    Save-Arquivo $mod.url (Join-Path $mods $mod.arquivo) $mod.sha512
+}
+
+Get-ChildItem $mods -Filter 'servidor-survival-*.jar' | Remove-Item
+Copy-Item $jar.FullName $mods
+
+$origem = Join-Path $Raiz 'config-servidor'
+foreach ($arquivo in Get-ChildItem $origem -Recurse -File | Where-Object Name -ne 'mods.json') {
+    $destino = Join-Path $Servidor $arquivo.FullName.Substring($origem.Length + 1)
+    if ($AtualizarConfiguracoes -or -not (Test-Path $destino)) {
+        New-Item -ItemType Directory -Force (Split-Path $destino) | Out-Null
+        Copy-Item $arquivo.FullName $destino
+    }
+}
+
+$extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $Manifesto.mods.arquivo -and $_.Name -ne $jar.Name }
+if ($extras) { Write-Warning "Mods fora do manifesto: $($extras.Name -join ', ')" }
+
+$eula = Join-Path $Servidor 'eula.txt'
+if (-not (Test-Path $eula) -or -not (Select-String -Path $eula -Pattern '^eula=true' -Quiet)) {
+    Write-Warning 'Leia https://aka.ms/MinecraftEULA e, se concordar, escreva eula=true em servidor-local\eula.txt.'
+}
+
+Write-Output "Servidor pronto com $($Manifesto.mods.Count + 1) mods. Para ligar: .\iniciar-servidor.ps1"

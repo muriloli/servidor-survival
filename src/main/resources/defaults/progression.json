@@ -1,0 +1,16 @@
+{
+	"maxLevel": 70,
+	"baseXp": 100,
+	"xpPerLevel": 10,
+	"skillResetCost": 2000,
+	"unlocks": {
+		"market_sell": 5,
+		"class": 10,
+		"clan_create": 25
+	},
+	"statusTiers": [
+		{ "level": 1, "maxStatusLevel": 4 },
+		{ "level": 20, "maxStatusLevel": 7 },
+		{ "level": 55, "maxStatusLevel": 10 }
+	]
+}

@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-client-gametest": ["dev.servidorsurvival.gametest.ProfileClientGameTest"]
+		"fabric-client-gametest": ["dev.servidorsurvival.gametest.SystemsClientGameTest"]
 	},
 	"depends": {
 		"servidorsurvival": "*"

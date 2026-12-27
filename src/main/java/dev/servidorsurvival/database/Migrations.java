@@ -13,7 +13,12 @@ import java.util.List;
 final class Migrations {
 	// A posição na lista é a versão do banco: só acrescentar no fim, nunca editar ou reordenar as já lançadas.
 	private static final List<String> FILES = List.of(
-			"001_players.sql"
+			"001_players.sql",
+			"002_progress.sql",
+			"003_market.sql",
+			"004_quests.sql",
+			"005_clans.sql",
+			"006_season.sql"
 	);
 
 	private Migrations() {

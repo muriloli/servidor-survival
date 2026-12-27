@@ -113,7 +113,7 @@ class DatabaseTest {
 
 	private static void createPlayer(Database database, long balance) {
 		database.transaction(connection -> {
-			PlayerRepository.recordJoin(connection, PLAYER, "Teste", Instant.EPOCH);
+			PlayerRepository.recordJoin(connection, PLAYER, "Teste", 0, Instant.EPOCH);
 			return execute(connection, "UPDATE players SET balance = " + balance);
 		}).join();
 	}

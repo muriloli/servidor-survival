@@ -1,10 +1,11 @@
 # Servidor survival de Minecraft
 
-Servidor survival para amigos, com economia, classes, clãs e temporadas. A base do mod está pronta, ainda sem sistemas de jogo.
+Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercado, quests, níveis, classes, clãs, coração e temporada funcionam e estão testados.
 
 ## Leia primeiro
 - `ideias-servidor.md`: pedidos definidos, propostas a validar, mods prontos e ideias futuras.
 - `detalhes-sistemas.md`: números, tabelas e divisão de trabalho. São propostas, não decisões fechadas.
+- `sistemas.md`: o que já funciona, comandos de administração, configuração, backup e limites conhecidos.
 - `contrato-mensagens.md`: regras de rede e de banco. Ler antes de criar mensagem, tela ou tabela.
 - `teste-mods.md`: mods testados juntos, versões e configurações.
 
@@ -25,14 +26,21 @@ Servidor survival para amigos, com economia, classes, clãs e temporadas. A base
 
 ## Comandos
 - `.\gradle.ps1 build`: compila, roda os testes e gera o jar em `build/libs`.
-- `.\gradle.ps1 runClientGameTest`: abre um cliente real e testa a troca de mensagens.
+- `.\gradle.ps1 runClientGameTest`: abre um cliente real e testa os sistemas pelas telas.
+- `.\scripts\preparar-servidor.ps1`: monta ou atualiza `servidor-local` com os mods do manifesto e o jar compilado.
+- `.\scripts\gerar-modpack.ps1`: gera o modpack dos jogadores em `build/modpack`.
+- `.\scripts\backup.ps1`: copia mundo, banco, logins e configurações para `backups`.
 - `.\iniciar-servidor.ps1`: liga o servidor local com os mods prontos.
 
 ## Regras
+- Resposta do banco que mexe em jogador ou mundo passa por `ServerTasks`, nunca por `server.execute`, que perde a tarefa ao desligar.
+- `server.properties` de `servidor-local` contém um segredo gerado: versionar só o que está em `config-servidor`.
 - Conferir nomes de classes e métodos na versão 26.2. Tutoriais antigos usam nomes diferentes.
 - Não colocar no repositório o código do jogo, mundos, backups ou senhas.
 - Não copiar código nem recursos de mods sem conferir a licença.
 
 ## Próximos passos
-1. Primeira entrega: comprar um item no mercado, incluindo dois jogadores comprando o mesmo item ao mesmo tempo.
-2. Testar o Twilight Forest com os outros mods.
+1. Jogar com os amigos e ajustar os números nos arquivos de configuração.
+2. Decidir se o coração pode ficar cercado de blocos dentro de um terreno protegido.
+3. Testar o Twilight Forest com os outros mods. Ele precisa ser baixado à mão.
+4. Escolher o próximo sistema entre as ideias de `ideias-servidor.md`.

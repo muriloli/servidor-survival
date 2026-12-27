@@ -1,20 +1,53 @@
 package dev.servidorsurvival.network;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import dev.servidorsurvival.clan.Clan;
+import dev.servidorsurvival.market.MarketSort;
 import io.netty.buffer.Unpooled;
+import io.netty.handler.codec.DecoderException;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import org.junit.jupiter.api.Test;
 
 class PayloadCodecTest {
+	private static final Identifier DIAMOND = Identifier.withDefaultNamespace("diamond");
+
 	@Test
 	void payloadsSurviveTheRoundTrip() {
 		assertRoundTrip(HelloPayload.CODEC, new HelloPayload(1));
 		assertRoundTrip(HelloReplyPayload.CODEC, new HelloReplyPayload(Integer.MAX_VALUE));
-		assertRoundTrip(ProfileRequestPayload.CODEC, new ProfileRequestPayload());
-		assertRoundTrip(ProfilePayload.CODEC, new ProfilePayload(Long.MAX_VALUE));
+		assertRoundTrip(ServerPayloads.Config.CODEC, new ServerPayloads.Config("{\"nome\": \"ação\"}"));
+		assertRoundTrip(ServerPayloads.Season.CODEC, new ServerPayloads.Season(3, true, false));
+		assertRoundTrip(ServerPayloads.Profile.CODEC, new ServerPayloads.Profile(Long.MAX_VALUE, 70, 1, 2, "mago", Map.of("vida", 3), Set.of("folego")));
+		assertRoundTrip(ServerPayloads.Quests.CODEC, new ServerPayloads.Quests(List.of(new ServerPayloads.QuestEntry("h_01", "story", 4, false))));
+		assertRoundTrip(ServerPayloads.ClanInfo.CODEC, new ServerPayloads.ClanInfo(Optional.empty(), List.of("LOB")));
+		assertRoundTrip(ServerPayloads.ClanInfo.CODEC, new ServerPayloads.ClanInfo(Optional.of(new ServerPayloads.ClanView("Lobos", "LOB", 10, 1, 0,
+				Clan.Role.LEADER, List.of(new ServerPayloads.ClanMember("Ana", Clan.Role.LEADER)))), List.of()));
+		assertRoundTrip(ClientPayloads.SimpleRequest.CODEC, new ClientPayloads.SimpleRequest(ClientPayloads.Simple.RESET_SKILLS));
+		assertRoundTrip(ClientPayloads.MarketSearch.CODEC, new ClientPayloads.MarketSearch(List.of(DIAMOND), true, MarketSort.ENDING, 2));
+		assertRoundTrip(ClientPayloads.MarketSell.CODEC, new ClientPayloads.MarketSell(4, DIAMOND, 64, 1_000_000_000L));
+		assertRoundTrip(ClientPayloads.MarketOffer.CODEC, new ClientPayloads.MarketOffer(4, DIAMOND, 64, DIAMOND, 3));
+		assertRoundTrip(ClientPayloads.MarketBuy.CODEC, new ClientPayloads.MarketBuy(9));
+		assertRoundTrip(ClientPayloads.MarketCancel.CODEC, new ClientPayloads.MarketCancel(9));
+		assertRoundTrip(ClientPayloads.BuyStatus.CODEC, new ClientPayloads.BuyStatus("vida"));
+		assertRoundTrip(ClientPayloads.UnlockSkill.CODEC, new ClientPayloads.UnlockSkill("folego"));
+		assertRoundTrip(ClientPayloads.ChooseClass.CODEC, new ClientPayloads.ChooseClass("mago"));
+		assertRoundTrip(ClientPayloads.DeliverQuest.CODEC, new ClientPayloads.DeliverQuest("d_trigo", "2026-12-27"));
+	}
+
+	@Test
+	void refusesInvalidEnumValues() {
+		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), RegistryAccess.EMPTY);
+		buffer.writeVarInt(99);
+		assertThrows(DecoderException.class, () -> ClientPayloads.SimpleRequest.CODEC.decode(buffer));
 	}
 
 	private static <T> void assertRoundTrip(StreamCodec<? super RegistryFriendlyByteBuf, T> codec, T payload) {

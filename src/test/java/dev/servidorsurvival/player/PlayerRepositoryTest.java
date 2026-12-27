@@ -3,44 +3,41 @@ package dev.servidorsurvival.player;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dev.servidorsurvival.database.Database;
-import java.nio.file.Path;
+import dev.servidorsurvival.DatabaseFixture;
+import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
-class PlayerRepositoryTest {
-	private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-000000000001");
-
-	@TempDir
-	private Path directory;
-
+class PlayerRepositoryTest extends DatabaseFixture {
 	@Test
-	void joiningAgainUpdatesTheNameAndKeepsTheBalance() throws SQLException {
-		try (Database database = Database.open(directory.resolve("teste.db"))) {
-			Optional<PlayerProfile> profile = database.transaction(connection -> {
-				PlayerRepository.recordJoin(connection, PLAYER, "Antigo", Instant.ofEpochMilli(1));
+	void joiningAgainUpdatesTheNameAndKeepsTheBalance() {
+		sql("UPDATE players SET balance = 55");
+		run(connection -> {
+			PlayerRepository.recordJoin(connection, ANA, "AnaNova", 1000, NOW);
+			return null;
+		});
 
-				try (Statement statement = connection.createStatement()) {
-					statement.executeUpdate("UPDATE players SET balance = 55");
-				}
-
-				PlayerRepository.recordJoin(connection, PLAYER, "Novo", Instant.ofEpochMilli(2));
-				return PlayerRepository.find(connection, PLAYER);
-			}).join();
-
-			assertEquals(Optional.of(new PlayerProfile(PLAYER, "Novo", 55)), profile);
-		}
+		assertEquals("AnaNova", profile(ANA).name());
+		assertEquals(55, profile(ANA).balance());
+		assertEquals(Optional.of(ANA), run(connection -> PlayerRepository.findByName(connection, "ananova")));
 	}
 
 	@Test
-	void unknownPlayerHasNoProfile() throws SQLException {
-		try (Database database = Database.open(directory.resolve("teste.db"))) {
-			assertTrue(database.transaction(connection -> PlayerRepository.find(connection, PLAYER)).join().isEmpty());
+	void unknownPlayerHasNoProfile() {
+		assertTrue(run(connection -> PlayerRepository.find(connection, new UUID(9, 9))).isEmpty());
+	}
+
+	@Test
+	void anotherProgramCanWriteBetweenTransactions() throws SQLException {
+		try (Connection other = DriverManager.getConnection("jdbc:sqlite:" + directory.resolve("teste.db")); Statement statement = other.createStatement()) {
+			statement.execute("PRAGMA busy_timeout = 0");
+			statement.executeUpdate("UPDATE players SET balance = 7");
 		}
+
+		assertEquals(7, profile(ANA).balance());
 	}
 }

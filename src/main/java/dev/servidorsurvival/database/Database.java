@@ -39,6 +39,7 @@ public final class Database implements AutoCloseable {
 		try {
 			connection.setAutoCommit(false);
 			Migrations.apply(connection);
+			connection.setAutoCommit(true);
 			return new Database(connection);
 		} catch (SQLException | RuntimeException e) {
 			connection.close();
@@ -51,12 +52,15 @@ public final class Database implements AutoCloseable {
 		return CompletableFuture.supplyAsync(() -> run(work), executor);
 	}
 
+	// O driver abre outra transação logo depois de commit(), o que seguraria a trava de escrita
+	// entre um pedido e outro. Voltar ao modo automático confirma e solta a trava.
 	private <T> T run(SqlWork<T> work) {
 		boolean committed = false;
 
 		try {
+			connection.setAutoCommit(false);
 			T result = work.run(connection);
-			connection.commit();
+			connection.setAutoCommit(true);
 			committed = true;
 			return result;
 		} catch (SQLException e) {
@@ -70,7 +74,10 @@ public final class Database implements AutoCloseable {
 
 	private void rollback() {
 		try {
-			connection.rollback();
+			if (!connection.getAutoCommit()) {
+				connection.rollback();
+				connection.setAutoCommit(true);
+			}
 		} catch (SQLException e) {
 			throw new CompletionException(e);
 		}

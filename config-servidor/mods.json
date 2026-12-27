@@ -1,0 +1,227 @@
+{
+	"minecraft": "26.2",
+	"fabricLoader": "0.20.1",
+	"fabricInstalador": "2.0.1",
+	"mods": [
+		{
+			"nome": "archers",
+			"versao": "3.1.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "archers-fabric-3.1.3.003+26.2.jar",
+			"tamanho": 963965,
+			"url": "https://cdn.modrinth.com/data/QgooUXAJ/versions/YeNcwLgu/archers-fabric-3.1.3.003%2B26.2.jar",
+			"sha1": "f33e2ceddb27b34a52b30a1e3b83772386e21acb",
+			"sha512": "9a7968fc8cf90ec7e50ae5f612cbb55061d1ca8e9ba0d5744ffc610547e681d7297c7c2cc01254639cfc2a3ff77f60f8ef1c346bfd408ad43f20fb100341b972"
+		},
+		{
+			"nome": "armor-model-api",
+			"versao": "1.1.2+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "armor_model_api-fabric-1.1.2+26.2.jar",
+			"tamanho": 100413,
+			"url": "https://cdn.modrinth.com/data/onz2NN2n/versions/v25Jo0f4/armor_model_api-fabric-1.1.2%2B26.2.jar",
+			"sha1": "6013654db02bfc61e9b2b506ec7e8ffba522b094",
+			"sha512": "c2b0d1080a55003d68649bfd8fc3f8f3cd99a1d48e8efc0750ae9d1d11c1d97fc18d3c5338dc1be19fa49296bb4998c3f5470d5ec73cbcb448f769f7ad56595f"
+		},
+		{
+			"nome": "better-combat",
+			"versao": "3.2.2+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "bettercombat-fabric-3.2.2+26.2.jar",
+			"tamanho": 930628,
+			"url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/enlZuzkJ/bettercombat-fabric-3.2.2%2B26.2.jar",
+			"sha1": "acd115d5a92ceee785f4d08d39d0a0374754e7e5",
+			"sha512": "057f7bbf52d87dc6ee41a8cf9d5a5634aafcff8b6fd94e4f797fb54c1926f90f027aede9800cc1ea0200d1c3e8a8e5da9f1368fb650ead2ef94ebf3336af61b7"
+		},
+		{
+			"nome": "bluemap",
+			"versao": "5.30-fabric",
+			"lado": "servidor",
+			"arquivo": "bluemap-5.30-fabric.jar",
+			"tamanho": 7155795,
+			"url": "https://cdn.modrinth.com/data/swbUV1cr/versions/a0AceKdM/bluemap-5.30-fabric.jar",
+			"sha1": "f7895f869ac9bc2a8ffa943a8d0b817deb65dc31",
+			"sha512": "f50dfd146e5ee74300cf3170ab6868e407cdcbe6804ca499680e749a966e34fe859e90f72e49efd8549c9dcb632df8506380e3746d5a00cfabd0c06a12e5271e"
+		},
+		{
+			"nome": "bundle-api",
+			"versao": "4.0.0+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "bundle-api-fabric-4.0.0+26.2.jar",
+			"tamanho": 109887,
+			"url": "https://cdn.modrinth.com/data/n8QN6Z1a/versions/8aMCMFS1/bundle-api-fabric-4.0.0%2B26.2.jar",
+			"sha1": "c1271e9dff2a66f6bbf5157e1e0e10514b6c4446",
+			"sha512": "21cba0463a97c65c9d54b4d120acb04cb283bf8a23561af469565c9a57796279b4ffe580277599d72497ce00e3e5b55e6948cc762992a3f1366a773438632c5a"
+		},
+		{
+			"nome": "cloth-config",
+			"versao": "26.2.171+fabric",
+			"lado": "ambos",
+			"arquivo": "cloth-config-26.2.171.jar",
+			"tamanho": 1136028,
+			"url": "https://cdn.modrinth.com/data/9s6osm5g/versions/22sdCgYy/cloth-config-26.2.171.jar",
+			"sha1": "e9783ed95ab0b152b3aa3df8751c102e664f8573",
+			"sha512": "b6c9b7dcf5775887d8416c7741372967a48bbad526ededd147e1814153893f8d9265d451023f543540719b6768a8c9d5ffba57abaccffb6fa12832a9bc5f9eb3"
+		},
+		{
+			"nome": "easyauth",
+			"versao": "3.5.3",
+			"lado": "servidor",
+			"arquivo": "easyauth-mc26.2-3.5.3.jar",
+			"tamanho": 24230773,
+			"url": "https://cdn.modrinth.com/data/aZj58GfX/versions/du2qMOih/easyauth-mc26.2-3.5.3.jar",
+			"sha1": "17cf37ab5fac59174463e781bbf7e7292fe6677d",
+			"sha512": "ea68e36de2b217e1f2146c7191d4849f856719fae916d046a769d20b4fd1ddb8274da9975466a60fe16fc63c4ced899a3f014d6a1b430b47f50045abe6c218b8"
+		},
+		{
+			"nome": "fabric-api",
+			"versao": "0.161.2+26.2",
+			"lado": "ambos",
+			"arquivo": "fabric-api-0.161.2+26.2.jar",
+			"tamanho": 2574552,
+			"url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/DObWGuFb/fabric-api-0.161.2%2B26.2.jar",
+			"sha1": "8f9e9b7263127296ff1c607b3944138599ce9919",
+			"sha512": "65591eb493e3061a1b1a626ccd97af6f40cf7d5884eea1a7ec98200b026028090ab9b922ad1f4287a1e4ada213979f928467dc474ad70e655c1a48ef462f8271"
+		},
+		{
+			"nome": "forge-config-api-port",
+			"versao": "26.2.1",
+			"lado": "ambos",
+			"arquivo": "ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar",
+			"tamanho": 609550,
+			"url": "https://cdn.modrinth.com/data/ohNO6lps/versions/rSd3GiG8/ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar",
+			"sha1": "a4083de0d8e0c19b993d21f7a576216efb5ceb23",
+			"sha512": "948b8d83de61a11aad2fc0bb0744a8b4848c9b2f0663c9aa015389d9560b3fa78518e609c44ec90278de0e159a92ebd721ccbdebb453aa455c353e5cd19413bf"
+		},
+		{
+			"nome": "luckperms",
+			"versao": "v5.5.85-fabric",
+			"lado": "servidor",
+			"arquivo": "LuckPerms-Fabric-5.5.85.jar",
+			"tamanho": 1634800,
+			"url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/DzQPkkXY/LuckPerms-Fabric-5.5.85.jar",
+			"sha1": "b3398b22215bcec18813a5cf764b3a8c153fe8ba",
+			"sha512": "37de9e16272b6bbf82f422ddf012fa810d32c617c5621919157b662b4edfe956a870c5bc3ca4b05f32c90d7135f0ac2580ea16cd7c481c26a04778f639c3f89c"
+		},
+		{
+			"nome": "open-parties-and-claims",
+			"versao": "fabric-26.2-0.34.1",
+			"lado": "ambos",
+			"arquivo": "open-parties-and-claims-fabric-26.2-0.34.1.jar",
+			"tamanho": 2122389,
+			"url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/Yv9Gh1Sx/open-parties-and-claims-fabric-26.2-0.34.1.jar",
+			"sha1": "852eb1c463cc5c3b08f6615242c0c9101be103b3",
+			"sha512": "d73dec0b72f7ddacf260386ad36ad9721ef23493ff0ad61593aba013e2e00cde50febae89e19c900009cc505e7a9f7b9b26ad8d8b62173efd0f3744feed943d5"
+		},
+		{
+			"nome": "paladins-and-priests",
+			"versao": "3.1.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "paladins-fabric-3.1.3.003+26.2.jar",
+			"tamanho": 3138662,
+			"url": "https://cdn.modrinth.com/data/FxXkHaLe/versions/efOiZaIv/paladins-fabric-3.1.3.003%2B26.2.jar",
+			"sha1": "1ea01519868ee3ea8b1037d4992e0e7b09ac23b1",
+			"sha512": "237dc9e2cbcb28c4a1b02a73a14afd5b062ec23dce486b18d3f391d3cbc2cc9e760cff226efef1a267b6cc5f4b2c1ced3276c3912a1bd3e8d78e36eb540f8dca"
+		},
+		{
+			"nome": "player-animation-library",
+			"versao": "1.3.1+mc.26.x",
+			"lado": "ambos",
+			"arquivo": "PlayerAnimationLibMerged-1.3.1+mc.26.x.jar",
+			"tamanho": 1496932,
+			"url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/akwsPdPB/PlayerAnimationLibMerged-1.3.1%2Bmc.26.x.jar",
+			"sha1": "0b00a694ab8a6cc75a917ea2e269cefb99ebd5d9",
+			"sha512": "ef07a223087c2c2669a98544414700b3b6f13cc808520dda518ab26edc78bdc78874cbedfabd8382e3e51ea3e0dcad25183ad9b46a4fcf5d0d7a78d08a2cba62"
+		},
+		{
+			"nome": "ranged-weapon-api",
+			"versao": "4.0.0+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "ranged_weapon_api-fabric-4.0.0+26.2.jar",
+			"tamanho": 157327,
+			"url": "https://cdn.modrinth.com/data/AqaIIO6D/versions/pAKK9B14/ranged_weapon_api-fabric-4.0.0%2B26.2.jar",
+			"sha1": "b232234a29b9eecc5c2a1e7b4681db4f74db7406",
+			"sha512": "a9a7be96366a1156804971083849b8d6a3cb4420f9d16c168eebf0f9934e347612f8fb1412f16e5ecfcb58caa2ac71f8be049e4ec698c2fde28b4bfcac589487"
+		},
+		{
+			"nome": "rogues-and-warriors",
+			"versao": "3.1.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "rogues-fabric-3.1.3.003+26.2.jar",
+			"tamanho": 1808868,
+			"url": "https://cdn.modrinth.com/data/3MKqoGuP/versions/rlNs4IpI/rogues-fabric-3.1.3.003%2B26.2.jar",
+			"sha1": "376ca75ab0e03f195398ee245b4090d218f9b01d",
+			"sha512": "e4fb7e9db8d0c31a5e50d5f0401b13d7c3ec4f203f512f68fbf8bbe262dcd9b2736203239dc6c07f50cc3ff30659bad80699323c5b7358f396742a7438d2339f"
+		},
+		{
+			"nome": "runes",
+			"versao": "1.3.2+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "runes-fabric-1.3.2+26.2.jar",
+			"tamanho": 385813,
+			"url": "https://cdn.modrinth.com/data/lP9Yrr1E/versions/rrNHR0aU/runes-fabric-1.3.2%2B26.2.jar",
+			"sha1": "36857a90e1cf83a20fff456909818d7b49e56ed1",
+			"sha512": "5d620d92d322e6037d6a6b53a4d38c8a080144f0ecf59c981d4999f9d7a3e8d7296f3bc104b237f2a4a1dc1ccb327162b32fea73629eb97869d398f9d3afc1e6"
+		},
+		{
+			"nome": "simple-voice-chat",
+			"versao": "fabric-2.6.28+26.2",
+			"lado": "ambos",
+			"arquivo": "voicechat-fabric-2.6.28+26.2.jar",
+			"tamanho": 5595456,
+			"url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/N9zgYMIP/voicechat-fabric-2.6.28%2B26.2.jar",
+			"sha1": "88b19e48512781d9dd5a58ff6e349acfa9cf9cf3",
+			"sha512": "1e29a2374ff2d74d63521d00836f743413049969e6a002592f82bb1d4f88cb6938bd4b5bdca4e7cff028a86e22aaf28ffea6eb52bfee8556c721d41b7b922fd3"
+		},
+		{
+			"nome": "spell-engine",
+			"versao": "1.10.9+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "spell_engine-fabric-1.10.9+26.2.jar",
+			"tamanho": 4758073,
+			"url": "https://cdn.modrinth.com/data/XvoWJaA2/versions/QBsRwj9A/spell_engine-fabric-1.10.9%2B26.2.jar",
+			"sha1": "d004b43373ceaa0e656c80067a8c43e37c7b9a06",
+			"sha512": "9210a8348b89cbb999d81aa96b1bafaacc287dc5a820ce75d9a33a162bf9ed0f7ddc5a408ce11147f6dfdc6f4ede46f9a027c43bc44fccb8e3d61db862a48f92"
+		},
+		{
+			"nome": "spell-power",
+			"versao": "1.6.2+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "spell_power-fabric-1.6.2+26.2.jar",
+			"tamanho": 226491,
+			"url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/hZSvBdgk/spell_power-fabric-1.6.2%2B26.2.jar",
+			"sha1": "a4a6fb18b2434f2c3f97ca9c73831a2af5741759",
+			"sha512": "2ca6520778940efa948a66e2630c564dfa67dae666546cf32c9ec5bc5889081dab20bba3d453846b7fff11606b3cf9b0ef1e3a4014b51049bb8049ef27f75c0b"
+		},
+		{
+			"nome": "structure-pool-api",
+			"versao": "1.3.0+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "structure_pool_api-fabric-1.3.0+26.2.jar",
+			"tamanho": 127265,
+			"url": "https://cdn.modrinth.com/data/LrYZi08Q/versions/JO33Bce1/structure_pool_api-fabric-1.3.0%2B26.2.jar",
+			"sha1": "50d892c80d8db056e09578cf755a6fa9ad745fa1",
+			"sha512": "4eba6df1eba2736e60241ce57a3ccb4ba3e20d7bef71e7fffe0b20e1f2411bcdf4edeade13a6e6c9a8765f8d969964cc7f1ce8644e5ac5facc1187d6e1183cc5"
+		},
+		{
+			"nome": "trinkets-updated",
+			"versao": "4.1.1+26.2",
+			"lado": "ambos",
+			"arquivo": "trinkets-4.1.1+26.2.jar",
+			"tamanho": 663529,
+			"url": "https://cdn.modrinth.com/data/XaT8sLP6/versions/YH8OYfzQ/trinkets-4.1.1%2B26.2.jar",
+			"sha1": "c4b11fabec2ab352c65a92b0b6ccf9a189375455",
+			"sha512": "ece794fcfa4360727a991bac6e2973e8cb26c15156d806f6a28c166869084e28d4a3870d11b409b09f406a7b5623aefb7a09285cc1eb94a862d5f2c4c7b9d63f"
+		},
+		{
+			"nome": "wizards",
+			"versao": "3.1.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "wizards-fabric-3.1.3.003+26.2.jar",
+			"tamanho": 4569857,
+			"url": "https://cdn.modrinth.com/data/NkGaQMDA/versions/P9kBKtsV/wizards-fabric-3.1.3.003%2B26.2.jar",
+			"sha1": "0923793a45b6a24a50794c333764713bb01d1a26",
+			"sha512": "8e4dc5d383b032ee5487e774203e1c9030ee7e8ed2cf3ded12db76abf291862aa97f40c170975a78e7ca516a541dee51b15e9559273012483ee1b5a1d0498d5f"
+		}
+	]
+}

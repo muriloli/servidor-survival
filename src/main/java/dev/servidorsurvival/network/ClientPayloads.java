@@ -1,0 +1,156 @@
+package dev.servidorsurvival.network;
+
+import dev.servidorsurvival.market.MarketSort;
+import java.util.List;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+/** Pedidos do cliente para o servidor. São só intenções: o servidor confere tudo de novo. */
+public final class ClientPayloads {
+	public static final int MAX_SEARCH_ITEMS = 256;
+
+	private ClientPayloads() {
+	}
+
+	/** Pedidos sem campos, porque o dono é sempre quem enviou. */
+	public enum Simple {
+		PROFILE, QUESTS, CLAN, CLAIM_MAILBOX, RESET_SKILLS
+	}
+
+	public record SimpleRequest(Simple request) implements CustomPacketPayload {
+		public static final Type<SimpleRequest> TYPE = Codecs.type("simple_request");
+		public static final StreamCodec<RegistryFriendlyByteBuf, SimpleRequest> CODEC = StreamCodec.composite(
+				Codecs.enumCodec(Simple.class), SimpleRequest::request,
+				SimpleRequest::new);
+
+		@Override
+		public Type<SimpleRequest> type() {
+			return TYPE;
+		}
+	}
+
+	/** O nome digitado vira ids no cliente, que conhece o idioma do jogador. */
+	public record MarketSearch(List<Identifier> items, boolean onlyOwn, MarketSort sort, int page) implements CustomPacketPayload {
+		public static final Type<MarketSearch> TYPE = Codecs.type("market_search");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarketSearch> CODEC = StreamCodec.composite(
+				Identifier.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_SEARCH_ITEMS)), MarketSearch::items,
+				ByteBufCodecs.BOOL, MarketSearch::onlyOwn,
+				Codecs.enumCodec(MarketSort.class), MarketSearch::sort,
+				ByteBufCodecs.VAR_INT, MarketSearch::page,
+				MarketSearch::new);
+
+		@Override
+		public Type<MarketSearch> type() {
+			return TYPE;
+		}
+	}
+
+	/** {@code item} serve só para recusar se o espaço mudou desde que a tela foi desenhada. */
+	public record MarketSell(int slot, Identifier item, int count, long price) implements CustomPacketPayload {
+		public static final Type<MarketSell> TYPE = Codecs.type("market_sell");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarketSell> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, MarketSell::slot,
+				Identifier.STREAM_CODEC, MarketSell::item,
+				ByteBufCodecs.VAR_INT, MarketSell::count,
+				ByteBufCodecs.VAR_LONG, MarketSell::price,
+				MarketSell::new);
+
+		@Override
+		public Type<MarketSell> type() {
+			return TYPE;
+		}
+	}
+
+	public record MarketOffer(int slot, Identifier item, int count, Identifier wantedItem, int wantedCount) implements CustomPacketPayload {
+		public static final Type<MarketOffer> TYPE = Codecs.type("market_offer");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarketOffer> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, MarketOffer::slot,
+				Identifier.STREAM_CODEC, MarketOffer::item,
+				ByteBufCodecs.VAR_INT, MarketOffer::count,
+				Identifier.STREAM_CODEC, MarketOffer::wantedItem,
+				ByteBufCodecs.VAR_INT, MarketOffer::wantedCount,
+				MarketOffer::new);
+
+		@Override
+		public Type<MarketOffer> type() {
+			return TYPE;
+		}
+	}
+
+	public record MarketBuy(long listingId) implements CustomPacketPayload {
+		public static final Type<MarketBuy> TYPE = Codecs.type("market_buy");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarketBuy> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_LONG, MarketBuy::listingId,
+				MarketBuy::new);
+
+		@Override
+		public Type<MarketBuy> type() {
+			return TYPE;
+		}
+	}
+
+	public record MarketCancel(long listingId) implements CustomPacketPayload {
+		public static final Type<MarketCancel> TYPE = Codecs.type("market_cancel");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MarketCancel> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_LONG, MarketCancel::listingId,
+				MarketCancel::new);
+
+		@Override
+		public Type<MarketCancel> type() {
+			return TYPE;
+		}
+	}
+
+	public record BuyStatus(String statusId) implements CustomPacketPayload {
+		public static final Type<BuyStatus> TYPE = Codecs.type("buy_status");
+		public static final StreamCodec<RegistryFriendlyByteBuf, BuyStatus> CODEC = StreamCodec.composite(
+				Codecs.SHORT_TEXT, BuyStatus::statusId,
+				BuyStatus::new);
+
+		@Override
+		public Type<BuyStatus> type() {
+			return TYPE;
+		}
+	}
+
+	public record UnlockSkill(String skillId) implements CustomPacketPayload {
+		public static final Type<UnlockSkill> TYPE = Codecs.type("unlock_skill");
+		public static final StreamCodec<RegistryFriendlyByteBuf, UnlockSkill> CODEC = StreamCodec.composite(
+				Codecs.SHORT_TEXT, UnlockSkill::skillId,
+				UnlockSkill::new);
+
+		@Override
+		public Type<UnlockSkill> type() {
+			return TYPE;
+		}
+	}
+
+	public record ChooseClass(String classId) implements CustomPacketPayload {
+		public static final Type<ChooseClass> TYPE = Codecs.type("choose_class");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ChooseClass> CODEC = StreamCodec.composite(
+				Codecs.SHORT_TEXT, ChooseClass::classId,
+				ChooseClass::new);
+
+		@Override
+		public Type<ChooseClass> type() {
+			return TYPE;
+		}
+	}
+
+	/** Entrega do inventário tudo o que a quest ainda precisa. */
+	public record DeliverQuest(String questId, String period) implements CustomPacketPayload {
+		public static final Type<DeliverQuest> TYPE = Codecs.type("deliver_quest");
+		public static final StreamCodec<RegistryFriendlyByteBuf, DeliverQuest> CODEC = StreamCodec.composite(
+				Codecs.SHORT_TEXT, DeliverQuest::questId,
+				Codecs.SHORT_TEXT, DeliverQuest::period,
+				DeliverQuest::new);
+
+		@Override
+		public Type<DeliverQuest> type() {
+			return TYPE;
+		}
+	}
+}

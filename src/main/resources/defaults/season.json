@@ -1,0 +1,11 @@
+{
+	"timeZone": "America/Sao_Paulo",
+	"weeks": [
+		{"week": 1, "opens": ["minecraft:overworld"], "mobHealthPercent": 0, "mobDamagePercent": 0},
+		{"week": 2, "opens": ["minecraft:the_nether"], "mobHealthPercent": 15, "mobDamagePercent": 10},
+		{"week": 3, "opens": ["servidorsurvival:warden_depths"], "mobHealthPercent": 30, "mobDamagePercent": 20},
+		{"week": 4, "opens": ["twilightforest:twilight_forest"], "mobHealthPercent": 45, "mobDamagePercent": 30},
+		{"week": 5, "opens": ["minecraft:the_end"], "mobHealthPercent": 60, "mobDamagePercent": 40},
+		{"week": 6, "opens": [], "mobHealthPercent": 80, "mobDamagePercent": 55}
+	]
+}

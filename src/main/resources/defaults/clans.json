@@ -1,0 +1,9 @@
+{
+	"createCost": 5000,
+	"maxMembers": 10,
+	"xpSharePercent": 20,
+	"xpActiveHours": 24,
+	"xpWaitHours": 48,
+	"heart": {"baseHealth": 100, "healthPerLevel": 50, "maxLevel": 5, "upgradeBaseCost": 5000, "lootPercent": 50, "damagePerHit": 1},
+	"war": {"days": ["SATURDAY", "SUNDAY"], "startHour": 19, "endHour": 22, "minWeek": 3}
+}

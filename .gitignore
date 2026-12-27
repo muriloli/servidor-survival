@@ -1,5 +1,6 @@
 # Servidor local, mundos e bancos
 servidor-local/
+backups/
 run/
 *.db
 *.db-wal

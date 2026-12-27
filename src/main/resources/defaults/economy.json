@@ -1,0 +1,7 @@
+{
+	"startingBalance": 100,
+	"marketFeePercent": 5,
+	"listingHours": 72,
+	"maxListingsPerPlayer": 10,
+	"maxPrice": 1000000000
+}
