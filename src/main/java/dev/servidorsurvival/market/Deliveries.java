@@ -1,5 +1,6 @@
 package dev.servidorsurvival.market;
 
+import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.mixin.PlayerListAccessor;
 import dev.servidorsurvival.network.Requests;
@@ -8,9 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.IntConsumer;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /** Leva itens das entregas pendentes ao inventário e guarda de volta o que não couber. */
 public final class Deliveries {
@@ -23,16 +24,22 @@ public final class Deliveries {
 	public static void claim(ServerPlayer player, IntConsumer onDone) {
 		UUID owner = player.getUUID();
 
+		if (receiver(player) == null) {
+			Requests.refuse(player, new Refusal("delivery_while_dead"));
+			return;
+		}
+
 		Requests.execute(player, connection -> Mailbox.take(connection, owner, BATCH), items -> {
+			ServerPlayer receiver = receiver(player);
 			List<StoredItem> leftovers = new ArrayList<>();
 
 			for (StoredItem item : items) {
-				ItemStack stack = player.hasDisconnected() ? null : ItemStorage.load(item, player.registryAccess()).orElse(null);
+				ItemStack stack = receiver == null ? null : ItemStorage.load(item, receiver.registryAccess()).orElse(null);
 
 				if (stack == null) {
 					leftovers.add(item);
-				} else if (!player.getInventory().add(stack) || !stack.isEmpty()) {
-					leftovers.add(ItemStorage.store(stack, player.registryAccess()));
+				} else if (!receiver.getInventory().add(stack) || !stack.isEmpty()) {
+					leftovers.add(ItemStorage.store(stack, receiver.registryAccess()));
 				}
 			}
 
@@ -50,7 +57,9 @@ public final class Deliveries {
 
 	/** Devolve um item que saiu do inventário para um pedido que falhou. */
 	public static void giveBack(ServerPlayer player, ItemStack stack) {
-		if (!player.hasDisconnected() && player.getInventory().add(stack) && stack.isEmpty()) {
+		ServerPlayer receiver = receiver(player);
+
+		if (receiver != null && receiver.getInventory().add(stack) && stack.isEmpty()) {
 			return;
 		}
 
@@ -68,10 +77,22 @@ public final class Deliveries {
 
 	// O banco grava na hora e o jogador só de tempos em tempos: sem isto, uma queda duplicaria ou perderia o item.
 	public static void save(ServerPlayer player) {
-		MinecraftServer server = player.level().getServer();
+		ServerPlayer current = current(player);
 
-		if (!player.hasDisconnected()) {
-			((PlayerListAccessor) server.getPlayerList()).servidorsurvival$save(player);
+		if (current != null) {
+			((PlayerListAccessor) current.level().getServer().getPlayerList()).servidorsurvival$save(current);
 		}
+	}
+
+	/** Quem morreu não recebe: aquele inventário é descartado ao renascer. */
+	private static @Nullable ServerPlayer receiver(ServerPlayer player) {
+		ServerPlayer current = current(player);
+		return current == null || current.isDeadOrDying() ? null : current;
+	}
+
+	/** Renascer cria outro {@link ServerPlayer}, então o do pedido pode já não valer. */
+	private static @Nullable ServerPlayer current(ServerPlayer player) {
+		ServerPlayer current = player.level().getServer().getPlayerList().getPlayer(player.getUUID());
+		return current == null || current.hasDisconnected() ? null : current;
 	}
 }

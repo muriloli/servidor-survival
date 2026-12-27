@@ -202,6 +202,8 @@
 	"servidorsurvival.screen.role.leader": "%s (líder)",
 	"servidorsurvival.screen.role.officer": "%s (oficial)",
 	"servidorsurvival.screen.role.member": "%s",
+	"servidorsurvival.refusal.vault_during_war": "O cofre fica trancado durante a guerra",
+	"servidorsurvival.refusal.delivery_while_dead": "Renasça para receber os itens das entregas",
 	"servidorsurvival.admin.balance": "%s agora tem %s moedas",
 	"servidorsurvival.admin.level": "%s está no nível %s",
 	"servidorsurvival.admin.reloaded": "Configuração recarregada",

@@ -13,6 +13,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Mercado**: venda por moedas ou troca por item, taxa de 5%, prazo de 72 h. Item vencido, cancelado ou sem espaço no inventário vai para as entregas.
 - **XP**: só vem de quests. Matar, minerar e entregar itens são objetivos.
 - **Clã**: 20% do XP da quest vai para os outros membros ativos.
+- **Cofre**: durante a guerra só aceita depósitos, para não ser esvaziado antes de o coração cair.
 - **Coração**: só pode ser atacado no horário de guerra, sábado e domingo das 19h às 22h, a partir da semana 3. Se cair, o clã acaba e o atacante leva 50% do cofre. O coração pode ser quebrado mesmo dentro de um terreno protegido.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
 

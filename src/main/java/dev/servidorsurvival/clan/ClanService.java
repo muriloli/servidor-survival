@@ -214,6 +214,11 @@ public final class ClanService {
 			ServerPlayer player = command.getSource().getPlayerOrException();
 			long amount = LongArgumentType.getLong(command, "valor");
 
+			if (!deposit && SeasonService.isWarOpen()) {
+				Requests.refuse(player, new Refusal("vault_during_war"));
+				return 0;
+			}
+
 			return run(player, connection -> {
 				if (deposit) {
 					ClanStore.deposit(connection, player.getUUID(), amount, Instant.now());

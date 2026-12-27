@@ -13,6 +13,8 @@ import dev.servidorsurvival.client.screen.SellScreen;
 import dev.servidorsurvival.client.screen.SkillsScreen;
 import dev.servidorsurvival.client.screen.StatusScreen;
 import dev.servidorsurvival.market.ItemStorage;
+import dev.servidorsurvival.market.Mailbox;
+import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.market.MarketStore;
 import dev.servidorsurvival.market.StoredItem;
 import dev.servidorsurvival.network.ServerPayloads;
@@ -212,13 +214,26 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		check(server.computeOnServer(running -> player(running).getAttributeValue(Attributes.ARMOR)) == 1, "A classe guerreiro deveria dar 1 de armadura");
 
 		float before = maxHealth();
-		server.runOnServer(running -> player(running).kill(player(running).level()));
+		server.runOnServer(running -> {
+			ServerPlayer player = player(running);
+			StoredItem emeralds = ItemStorage.store(new ItemStack(Items.EMERALD, 5), player.registryAccess());
+			ServidorSurvival.database().transaction(connection -> {
+				Mailbox.add(connection, player.getUUID(), emeralds, "test", Instant.now());
+				return null;
+			}).join();
+			player.kill(player.level());
+			MarketService.claimMailbox(player);
+		});
 		context.waitTicks(5);
 		context.runOnClient(client -> client.player.respawn());
 		context.waitFor(client -> client.player != null && client.player.isAlive());
 		context.waitTicks(20);
 		context.setScreen(() -> null);
 		check(maxHealth() == before, "Os bônus deveriam continuar depois de morrer");
+		check(count(Items.EMERALD) == 0, "Quem está morto não recebe entregas");
+		server.runOnServer(running -> MarketService.claimMailbox(player(running)));
+		context.waitTicks(10);
+		check(count(Items.EMERALD) == 5, "A entrega deveria continuar guardada depois de morrer");
 	}
 
 	private void clanAndHeart() {
