@@ -61,14 +61,30 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Árvore de 112 habilidades: os 151 bônus de atributo chegam ao personagem com o valor certo, inclusive os de magia e de arco, e os totais batem nas seis classes. Escalador sobe um bloco sem pular, e Prazo longo leva o anúncio de 72 h para 96 h.
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
+## Teste dos mods visuais e de som
+Servidor e cliente separados, montados a partir do `.mrpack`, com todos os mods. O jogo abre, entra no servidor e não trava.
+
+| Mod | Resultado |
+|---|---|
+| Fancy World Animations 1.3.15 | Porta e portão abrem com animação, e a lanterna balança |
+| Rainbow's Foliage 2.2, com Polytone | Folhas novas em carvalho, bétula, pinheiro e cerejeira |
+| Rustling Leaves 2.9.4 | Folhas e pétalas caem e ficam no chão |
+| Jacaranda 1.2.0 (beta) | Contorno e brilho na espada e no peitoral encantados, junto com o golpe do Better Combat |
+| Sounds 2.8.0 | Sons próprios ao trocar de item na hotbar e ao mexer no inventário |
+| Immersive Sounds 0.2 | **Não funciona e ficou fora do modpack.** Usa `time query daytime`, que não existe na 26.2, e nenhum som toca. O erro também impede o jogo de carregar a tag `minecraft:tick`, usada por outros datapacks |
+
+- O nosso perfil abre com R. A tecla era G, que o Open Parties and Claims também usa por padrão: abria a tela de grupo dele. Quem já abriu o jogo com a versão antiga continua com G até trocar em Opções > Controles.
+- Falta conferir com uma pessoa jogando: volume e qualidade dos sons, e o desempenho em partida longa.
+
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 19 mods por link oficial e o nosso jar. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 26 mods e um pacote de recursos por link oficial, mais o nosso jar. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais e o Sounds só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
-3. Em Multijogador, conectar em `127.0.0.1`.
-4. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
-5. Para virar administrador, digitar `op SeuNome` no console do servidor.
+3. Em Opções > Pacotes de recursos, ativar o Rainbow's Foliage.
+4. Em Multijogador, conectar em `127.0.0.1`.
+5. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
+6. Para virar administrador, digitar `op SeuNome` no console do servidor.
 
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 

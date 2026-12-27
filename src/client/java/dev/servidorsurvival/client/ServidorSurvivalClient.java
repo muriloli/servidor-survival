@@ -21,7 +21,7 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		ClientState.register();
 		ProfileHud.register();
 
-		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_G,
+		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R,
 				KeyMapping.Category.register(ServidorSurvival.id("main"))));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (open.consumeClick()) {

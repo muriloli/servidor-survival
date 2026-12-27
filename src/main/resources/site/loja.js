@@ -44,7 +44,7 @@ function comparison(offer) {
 function show(item, body, tab) {
 	$('detalhe-item').replaceChildren(slot(item.itemId, item.item, item.count), el('div', {}, el('h2', {}, `${number(item.count)}x ${item.item}`), body));
 	$('detalhe-passos').replaceChildren(
-		el('li', {}, 'Entre no servidor e aperte ', el('kbd', {}, 'G'), ' para abrir o menu.'),
+		el('li', {}, 'Entre no servidor e aperte ', el('kbd', {}, 'R'), ' para abrir o menu.'),
 		el('li', {}, `Abra a aba Mercado${tab}.`),
 		el('li', {}, `Procure por ${item.item}.`));
 	$('detalhe').showModal();
