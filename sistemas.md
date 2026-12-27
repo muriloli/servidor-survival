@@ -4,7 +4,10 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 
 ## Para os jogadores
 - Tecla **G** abre as telas: Perfil, Status, Habilidades, Classe, Mercado, Quests e Clã.
+- Nível e moedas aparecem sempre à direita da hotbar.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
+- Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
+- Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.
 - Terreno: `/oclaims claim`. Membros do mesmo clã têm acesso ao terreno um do outro.
 - Temporada: `/temporada` mostra a semana e a dificuldade.
 - Profundezas do Warden: usar um fragmento de eco na ardósia reforçada de uma cidade ancestral. Dentro da dimensão, tocar na ardósia reforçada leva de volta, sem custo.
@@ -15,6 +18,8 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Clã**: 20% do XP da quest vai para os outros membros ativos.
 - **Cofre**: durante a guerra só aceita depósitos, para não ser esvaziado antes de o coração cair.
 - **Coração**: só pode ser atacado no horário de guerra, sábado e domingo das 19h às 22h, a partir da semana 3. Se cair, o clã acaba e o atacante leva 50% do cofre. O coração pode ser quebrado mesmo dentro de um terreno protegido.
+- **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
+- **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
 
 ## Administração
@@ -38,6 +43,8 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `economy.json` | Saldo inicial, taxa, prazo e limites do mercado |
 | `quests.json` | Quests e quantas aparecem por dia e semana |
 | `clans.json` | Custo, membros, divisão de XP, coração e horário de guerra |
+| `contracts.json` | Nível mínimo, taxa, prazo e limites dos contratos |
+| `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
 | `season.json` | Dimensões e força dos monstros em cada semana |
 
 ## Instalação e backup
@@ -60,4 +67,4 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 - Com um só atacante, o coração de nível 1 leva cerca de 5 minutos para cair (100 golpes, um a cada 3 s).
 
 ## Ainda não feito
-Mapa com login e torre de vigia, boss mundial, masmorras, relíquias, recompensa por cabeça, contratos entre jogadores, teleporte de clã, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.
+Mapa com login e torre de vigia, boss mundial, masmorras, relíquias, recompensa por cabeça, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.

@@ -171,10 +171,6 @@ public final class MarketScreen extends ModScreen {
 		dataChanged();
 	}
 
-	private static Component timeLeft(long seconds) {
-		return seconds >= 3600 ? text("hours", seconds / 3600) : text("minutes", Math.max(1, seconds / 60));
-	}
-
 	private static int rowY(int index) {
 		return ROWS_TOP + index * ROW_HEIGHT;
 	}

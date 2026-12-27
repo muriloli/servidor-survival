@@ -13,6 +13,7 @@ import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Mensagens do servidor para o cliente, só para exibição. */
@@ -161,6 +162,32 @@ public final class ServerPayloads {
 
 		@Override
 		public Type<ClanInfo> type() {
+			return TYPE;
+		}
+	}
+
+	public record ContractEntry(long id, String author, boolean own, Identifier item, int count, long reward, long secondsLeft) {
+		static final StreamCodec<RegistryFriendlyByteBuf, ContractEntry> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_LONG, ContractEntry::id,
+				Codecs.SHORT_TEXT, ContractEntry::author,
+				ByteBufCodecs.BOOL, ContractEntry::own,
+				Identifier.STREAM_CODEC, ContractEntry::item,
+				ByteBufCodecs.VAR_INT, ContractEntry::count,
+				ByteBufCodecs.VAR_LONG, ContractEntry::reward,
+				ByteBufCodecs.VAR_LONG, ContractEntry::secondsLeft,
+				ContractEntry::new);
+	}
+
+	public record ContractPage(List<ContractEntry> entries, int page, int pageCount) implements CustomPacketPayload {
+		public static final Type<ContractPage> TYPE = Codecs.type("contract_page");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ContractPage> CODEC = StreamCodec.composite(
+				ContractEntry.CODEC.apply(ByteBufCodecs.list()), ContractPage::entries,
+				ByteBufCodecs.VAR_INT, ContractPage::page,
+				ByteBufCodecs.VAR_INT, ContractPage::pageCount,
+				ContractPage::new);
+
+		@Override
+		public Type<ContractPage> type() {
 			return TYPE;
 		}
 	}

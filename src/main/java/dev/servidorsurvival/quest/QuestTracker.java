@@ -251,17 +251,11 @@ public final class QuestTracker {
 
 		advance(player, List.of(new Step(tracked, amount)), () -> {
 			refresh(player);
-			returnItems(player, wanted, amount);
+			Deliveries.split(wanted, amount).forEach(stack -> Deliveries.giveBack(player, stack));
 		});
 		Deliveries.save(player);
 		Requests.succeed(player, "delivered", amount, wanted.getHoverName());
 		send(player);
-	}
-
-	private static void returnItems(ServerPlayer player, ItemStack item, int amount) {
-		for (int left = amount; left > 0; left -= item.getMaxStackSize()) {
-			Deliveries.giveBack(player, item.copyWithCount(Math.min(left, item.getMaxStackSize())));
-		}
 	}
 
 	private static boolean matchesEntity(String target, LivingEntity entity) {

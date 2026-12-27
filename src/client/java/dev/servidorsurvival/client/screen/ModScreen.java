@@ -187,6 +187,10 @@ public abstract class ModScreen extends Screen {
 		return text("money", number(amount));
 	}
 
+	protected static Component timeLeft(long seconds) {
+		return seconds >= 3600 ? text("hours", seconds / 3600) : text("minutes", Math.max(1, seconds / 60));
+	}
+
 	protected static String number(long amount) {
 		return String.format(Locale.of("pt", "BR"), "%,d", amount);
 	}

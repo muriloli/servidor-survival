@@ -5,7 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 2;
+	public static final int PROTOCOL_VERSION = 3;
 
 	private ModPayloads() {
 	}
@@ -22,6 +22,7 @@ public final class ModPayloads {
 		toClient.register(ServerPayloads.MarketPage.TYPE, ServerPayloads.MarketPage.CODEC);
 		toClient.register(ServerPayloads.Quests.TYPE, ServerPayloads.Quests.CODEC);
 		toClient.register(ServerPayloads.ClanInfo.TYPE, ServerPayloads.ClanInfo.CODEC);
+		toClient.register(ServerPayloads.ContractPage.TYPE, ServerPayloads.ContractPage.CODEC);
 
 		PayloadTypeRegistry<RegistryFriendlyByteBuf> toServer = PayloadTypeRegistry.serverboundPlay();
 		toServer.register(ClientPayloads.SimpleRequest.TYPE, ClientPayloads.SimpleRequest.CODEC);
@@ -34,5 +35,9 @@ public final class ModPayloads {
 		toServer.register(ClientPayloads.UnlockSkill.TYPE, ClientPayloads.UnlockSkill.CODEC);
 		toServer.register(ClientPayloads.ChooseClass.TYPE, ClientPayloads.ChooseClass.CODEC);
 		toServer.register(ClientPayloads.DeliverQuest.TYPE, ClientPayloads.DeliverQuest.CODEC);
+		toServer.register(ClientPayloads.ContractSearch.TYPE, ClientPayloads.ContractSearch.CODEC);
+		toServer.register(ClientPayloads.ContractCreate.TYPE, ClientPayloads.ContractCreate.CODEC);
+		toServer.register(ClientPayloads.ContractFulfill.TYPE, ClientPayloads.ContractFulfill.CODEC);
+		toServer.register(ClientPayloads.ContractCancel.TYPE, ClientPayloads.ContractCancel.CODEC);
 	}
 }

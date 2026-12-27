@@ -153,4 +153,55 @@ public final class ClientPayloads {
 			return TYPE;
 		}
 	}
+
+	public record ContractSearch(boolean onlyOwn, int page) implements CustomPacketPayload {
+		public static final Type<ContractSearch> TYPE = Codecs.type("contract_search");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ContractSearch> CODEC = StreamCodec.composite(
+				ByteBufCodecs.BOOL, ContractSearch::onlyOwn,
+				ByteBufCodecs.VAR_INT, ContractSearch::page,
+				ContractSearch::new);
+
+		@Override
+		public Type<ContractSearch> type() {
+			return TYPE;
+		}
+	}
+
+	public record ContractCreate(Identifier item, int count, long reward) implements CustomPacketPayload {
+		public static final Type<ContractCreate> TYPE = Codecs.type("contract_create");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ContractCreate> CODEC = StreamCodec.composite(
+				Identifier.STREAM_CODEC, ContractCreate::item,
+				ByteBufCodecs.VAR_INT, ContractCreate::count,
+				ByteBufCodecs.VAR_LONG, ContractCreate::reward,
+				ContractCreate::new);
+
+		@Override
+		public Type<ContractCreate> type() {
+			return TYPE;
+		}
+	}
+
+	public record ContractFulfill(long contractId) implements CustomPacketPayload {
+		public static final Type<ContractFulfill> TYPE = Codecs.type("contract_fulfill");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ContractFulfill> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_LONG, ContractFulfill::contractId,
+				ContractFulfill::new);
+
+		@Override
+		public Type<ContractFulfill> type() {
+			return TYPE;
+		}
+	}
+
+	public record ContractCancel(long contractId) implements CustomPacketPayload {
+		public static final Type<ContractCancel> TYPE = Codecs.type("contract_cancel");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ContractCancel> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_LONG, ContractCancel::contractId,
+				ContractCancel::new);
+
+		@Override
+		public Type<ContractCancel> type() {
+			return TYPE;
+		}
+	}
 }

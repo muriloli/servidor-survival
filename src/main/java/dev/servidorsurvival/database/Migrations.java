@@ -18,7 +18,8 @@ final class Migrations {
 			"003_market.sql",
 			"004_quests.sql",
 			"005_clans.sql",
-			"006_season.sql"
+			"006_season.sql",
+			"007_contracts.sql"
 	);
 
 	private Migrations() {

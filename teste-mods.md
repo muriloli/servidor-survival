@@ -51,6 +51,7 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Coração destruído durante a guerra dentro de um terreno protegido, com 50% do cofre para o atacante.
 - Dois jogadores comprando o mesmo anúncio ao mesmo tempo: uma cobrança e um só recebe o item.
 - Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
+- Teleporte de clã: chega ao colega depois de 5 s e é recusado ao mover, em combate, em recarga e em dimensão fechada.
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores

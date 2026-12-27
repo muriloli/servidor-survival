@@ -47,6 +47,7 @@ public final class QuestsScreen extends ModScreen {
 
 		button(Component.literal("<"), PADDING, FOOTER_Y, 16, () -> turn(-1)).active = page > 0;
 		button(Component.literal(">"), PADDING + 74, FOOTER_Y, 16, () -> turn(1)).active = page + 1 < pageCount(entries);
+		button(text("contracts"), PANEL_WIDTH - PADDING - 80, FOOTER_Y, 80, () -> minecraft.gui.setScreen(new ContractsScreen()));
 	}
 
 	@Override
