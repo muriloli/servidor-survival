@@ -94,7 +94,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 	}
 
 	private void opensWithTheKey() {
-		context.getInput().pressKey(InputConstants.KEY_G);
+		context.getInput().pressKey(InputConstants.KEY_R);
 		context.waitForScreen(ProfileScreen.class);
 		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 1);
 		screenshot("perfil");

@@ -104,16 +104,6 @@
 			"sha512": "45a690fc58028368ca74d82ad63799492948a52debb11fc96061d521784114abd67e0737b42cecb6501769d9b9bd8a571b6fdb651c086be1e77efb1f52b27ec3"
 		},
 		{
-			"nome": "immersive-sound",
-			"versao": "0.2+mod",
-			"lado": "ambos",
-			"arquivo": "immersive-sound-0.2.jar",
-			"tamanho": 1749760,
-			"url": "https://cdn.modrinth.com/data/nt5t82dO/versions/npXgTSHC/immersive-sound-0.2.jar",
-			"sha1": "4ee3b3b9f716b819c82a6b688134cdf8729f807b",
-			"sha512": "cd9da9d6fd5ff5d310d4997cf6c0e6a96550f0f325beb86fa3c533ebff715daae2000975a47e9b4aaec98a27f0e4082ed07d259f631d7db7767d47783b727dae"
-		},
-		{
 			"nome": "jacaranda",
 			"versao": "1.2.0",
 			"lado": "cliente",
