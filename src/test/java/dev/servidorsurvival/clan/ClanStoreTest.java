@@ -108,6 +108,22 @@ class ClanStoreTest extends DatabaseFixture {
 		assertTrue(run(connection -> ClanStore.of(connection, ANA)).isEmpty());
 	}
 
+	@Test
+	void onlyAHeartInTheWorldGivesLand() {
+		create(ANA, "Lobos", "LOB");
+		assertEquals(0, clan(ANA).claimBonus(config.clans()));
+
+		run(connection -> ClanStore.placeHeart(connection, config.clans(), ANA, "minecraft:overworld", 1, 64, 1));
+		assertEquals(15, clan(ANA).claimBonus(config.clans()));
+
+		execute(connection -> ClanStore.deposit(connection, ANA, 5000, NOW));
+		run(connection -> ClanStore.upgradeHeart(connection, config.clans(), ANA));
+		assertEquals(30, clan(ANA).claimBonus(config.clans()));
+
+		run(connection -> ClanStore.removeHeart(connection, ANA));
+		assertEquals(0, clan(ANA).claimBonus(config.clans()));
+	}
+
 	private ClanStore.HeartHit hit(long target) {
 		return run(connection -> ClanStore.hitHeart(connection, config.clans(), BIA, target, NOW));
 	}

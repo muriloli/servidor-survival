@@ -106,11 +106,14 @@ public final class ClanScreen extends ModScreen {
 		write(graphics, clan.heartHealth() > 0
 				? text("heart", clan.heartLevel(), clan.heartHealth(), config.clans().heart().maxHealth(clan.heartLevel()))
 				: text("heart_missing", clan.heartLevel()), PADDING, CONTENT_TOP + 24, GRAY);
-		write(graphics, text("members", clan.members().size(), config.clans().maxMembers()), PADDING, CONTENT_TOP + 42, WHITE);
+		write(graphics, clan.heartHealth() > 0
+				? text("clan_land", config.clans().heart().claimBonus(clan.heartLevel()))
+				: text("clan_land_missing"), PADDING, CONTENT_TOP + 34, GRAY);
+		write(graphics, text("members", clan.members().size(), config.clans().maxMembers()), PADDING, CONTENT_TOP + 48, WHITE);
 
 		for (int i = 0; i < Math.min(clan.members().size(), MAX_MEMBERS_SHOWN); i++) {
 			ServerPayloads.ClanMember member = clan.members().get(i);
-			writeFitted(graphics, text("role." + member.role().name().toLowerCase(Locale.ROOT), member.name()).getString(), PADDING, CONTENT_TOP + 54 + i * 10, 156, GRAY);
+			writeFitted(graphics, text("role." + member.role().name().toLowerCase(Locale.ROOT), member.name()).getString(), PADDING, CONTENT_TOP + 60 + i * 10, 156, GRAY);
 		}
 	}
 

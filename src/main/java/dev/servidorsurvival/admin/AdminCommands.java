@@ -6,6 +6,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.ServidorSurvival;
+import dev.servidorsurvival.clan.ClanDirectory;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.database.SqlWork;
 import dev.servidorsurvival.economy.Wallet;
@@ -97,6 +98,7 @@ public final class AdminCommands {
 			QuestTracker.refresh(player);
 		}
 
+		ClanDirectory.reload();
 		source.sendSuccess(() -> Component.translatable("servidorsurvival.admin.reloaded"), true);
 		return 1;
 	}

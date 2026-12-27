@@ -50,7 +50,7 @@ Propostas discutidas na fase de ideias. Os pedidos já definidos estão em `idei
 ## Clãs
 - O coração define o território e sobe de nível com dinheiro.
 - Se cair, o clã acaba e o atacante leva parte do cofre. Os itens pessoais ficam com os donos.
-- Jogador solo tem terreno menor e sem coração.
+- Jogador solo tem terreno menor e sem coração: 25 áreas, contra 40 a 100 por membro de clã, conforme o nível do coração.
 
 ## Mapa no navegador
 - Com login, mostrando só o próprio território.
