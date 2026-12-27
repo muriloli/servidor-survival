@@ -31,6 +31,7 @@ public final class ClaimsCompat {
 		private static void run() {
 			OPACServerAddonRegister.EVENT.register((server, permissions, parties, claims) ->
 					parties.register(ServidorSurvival.MOD_ID, new ClanPartySystem()));
+			ClaimLimits.register();
 		}
 	}
 

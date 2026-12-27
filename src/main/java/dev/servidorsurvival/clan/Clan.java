@@ -1,5 +1,6 @@
 package dev.servidorsurvival.clan;
 
+import dev.servidorsurvival.config.ClanRules;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -22,5 +23,9 @@ public record Clan(long id, String name, String tag, long vault, int heartLevel,
 
 	public Optional<Member> member(UUID uuid) {
 		return members.stream().filter(member -> member.uuid().equals(uuid)).findFirst();
+	}
+
+	public int claimBonus(ClanRules rules) {
+		return heart == null ? 0 : rules.heart().claimBonus(heartLevel);
 	}
 }

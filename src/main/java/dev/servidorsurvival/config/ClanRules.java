@@ -5,10 +5,11 @@ import java.time.ZonedDateTime;
 import java.util.List;
 
 public record ClanRules(long createCost, int maxMembers, int xpSharePercent, int xpActiveHours, int xpWaitHours, Heart heart, War war) {
-	public record Heart(int baseHealth, int healthPerLevel, int maxLevel, long upgradeBaseCost, int lootPercent, int damagePerHit) {
+	public record Heart(int baseHealth, int healthPerLevel, int maxLevel, long upgradeBaseCost, int lootPercent, int damagePerHit, int claimsPerLevel) {
 		public Heart {
 			Checks.require(baseHealth > 0 && healthPerLevel >= 0 && maxLevel > 0 && damagePerHit > 0, "clans.json: valores do coração inválidos");
 			Checks.require(lootPercent >= 0 && lootPercent <= 100, "clans.json: lootPercent deve ficar entre 0 e 100");
+			Checks.require(claimsPerLevel >= 0, "clans.json: claimsPerLevel não pode ser negativo");
 		}
 
 		public int maxHealth(int level) {
@@ -17,6 +18,11 @@ public record ClanRules(long createCost, int maxMembers, int xpSharePercent, int
 
 		public long upgradeCost(int currentLevel) {
 			return upgradeBaseCost * currentLevel;
+		}
+
+		/** Áreas de terreno a mais para cada membro, enquanto o coração estiver no mundo. */
+		public int claimBonus(int level) {
+			return claimsPerLevel * level;
 		}
 	}
 

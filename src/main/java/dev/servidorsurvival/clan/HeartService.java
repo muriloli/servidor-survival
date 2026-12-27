@@ -74,6 +74,7 @@ public final class HeartService {
 			HEARTS.put(GlobalPos.of(level.dimension(), pos), clan.id());
 			level.setBlockAndUpdate(pos, BLOCK.defaultBlockState());
 			player.teleportTo(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
+			ClanDirectory.reload();
 			Requests.succeed(player, "heart_placed");
 			ClanService.refresh(player.level().getServer(), clan);
 		});
@@ -87,6 +88,7 @@ public final class HeartService {
 
 		Requests.execute(player, connection -> ClanStore.removeHeart(connection, player.getUUID()), clan -> {
 			clearBlock(player.level().getServer(), clan);
+			ClanDirectory.reload();
 			Requests.succeed(player, "heart_removed");
 			ClanService.refresh(player.level().getServer(), clan);
 		});

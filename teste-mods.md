@@ -39,6 +39,7 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/EasyAuth/extended.conf` | `prevent-offline-players-with-online-usernames=true` | Impede entrar sem conta usando o nome de uma conta original |
 | `config/EasyAuth/extended.conf` | `allowed-custom-packets=["voicechat:request_secret"]` | Sem isso, o EasyAuth descarta o pedido de voz feito antes do login e a voz não conecta |
 | `config/openpartiesandclaims-server.toml` | `permissionSystem = "luck_perms"` e `primaryPartySystem = "servidorsurvival"` | Usa as permissões do LuckPerms e os clãs do nosso mod |
+| `config/openpartiesandclaims-server.toml` | `maxPlayerClaims = 25` | Limite de quem joga solo. O coração do clã soma o resto |
 | `config/openpartiesandclaims-server.toml` | `break$servidorsurvival:clan_heart` em `forcedBlockProtectionExceptionList` | Permite atacar o coração dentro de um terreno protegido |
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
 | `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
@@ -49,6 +50,7 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Antes do `/login`, o servidor não entrega o perfil do jogador.
 - Terreno protegido contra outro jogador e liberado para o colega de clã.
 - Coração destruído durante a guerra dentro de um terreno protegido, com 50% do cofre para o atacante.
+- Limite de terreno: sobe ao colocar e evoluir o coração, vale para o colega de clã e cai ao sair do clã, recolher o coração ou perdê-lo na guerra, mesmo com o dono desligado.
 - Dois jogadores comprando o mesmo anúncio ao mesmo tempo: uma cobrança e um só recebe o item.
 - Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
 - Teleporte de clã: chega ao colega depois de 5 s e é recusado ao mover, em combate, em recarga e em dimensão fechada.
