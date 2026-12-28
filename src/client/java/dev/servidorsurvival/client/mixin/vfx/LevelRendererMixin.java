@@ -4,9 +4,12 @@ import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import com.shinyflvres.immersivevfx.client.VfxColoredLight;
 import com.shinyflvres.immersivevfx.client.VfxShadows;
+import com.shinyflvres.immersivevfx.fabric.FabricHooks;
+import com.shinyflvres.immersivevfx.sky.VfxClouds;
 import com.shinyflvres.immersivevfx.sky.VfxSky;
 import com.shinyflvres.immersivevfx.sky.VfxSkyLut;
 import dev.servidorsurvival.client.vfx.ChangedSections;
+import dev.servidorsurvival.client.vfx.OpaqueScene;
 import dev.servidorsurvival.client.vfx.SodiumShadows;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
@@ -41,6 +44,24 @@ abstract class LevelRendererMixin {
 		VfxColoredLight.get().prepareFrame(state.cameraRenderState);
 		shadows.beforeMainPass((LevelRenderer) (Object) this, state, features);
 		SodiumShadows.finish();
+	}
+
+	@Inject(method = "lambda$addSkyPass$0", at = @At("RETURN"))
+	private void servidorsurvival$afterSky(CallbackInfo info) {
+		FabricHooks.afterSky();
+	}
+
+	/** Neste ponto tudo o que é opaco já foi desenhado e a água ainda não. */
+	@Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeTranslucent()V"))
+	private void servidorsurvival$captureOpaque(CallbackInfo info) {
+		OpaqueScene.capture(levelRenderState);
+	}
+
+	/** O mod apaga as nuvens do jogo, e a 26.2 pula a etapa inteira delas. As dele entram antes, depois da água. */
+	@Inject(method = "lambda$addMainPass$0", at = @At("RETURN"))
+	private void servidorsurvival$drawClouds(CallbackInfo info) {
+		VfxClouds.get().renderBeforeOit(levelRenderState);
 	}
 
 	@Inject(method = "render", at = @At("RETURN"))

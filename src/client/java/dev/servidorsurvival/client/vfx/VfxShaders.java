@@ -27,6 +27,11 @@ public final class VfxShaders {
 	private VfxShaders() {
 	}
 
+	/** Os nossos que aproveitam a luz do ImmersiveVFX também passam pela tradução. */
+	public static boolean isForNewerGame(Identifier id, String source) {
+		return id.getNamespace().equals("immersivevfx") || source.contains("#include <immersivevfx:");
+	}
+
 	public static String translate(Identifier id, String source) {
 		boolean shadowMap = id.getPath().contains("shadow_caster");
 		String translated = VERSION.matcher(join(source, shadowMap)).replaceAll("");
@@ -60,7 +65,23 @@ public final class VfxShaders {
 			return "";
 		}
 
-		return join(read(Identifier.parse(name).withPrefix("shaders/include/")), shadowMap);
+		String source = join(read(Identifier.parse(name).withPrefix("shaders/include/")), shadowMap);
+
+		return switch (name) {
+			case "immersivevfx:vfx_shadow.glsl" -> clearWater(source);
+			case "immersivevfx:vfx_fog.glsl" -> shortHaze(source);
+			default -> source;
+		};
+	}
+
+	/** Deixa ver o fundo de cima da superfície. No original a água rasa já nasce 60% opaca. */
+	private static String clearWater(String source) {
+		return source.replace("0.98 * (0.6 + 0.4 * waterFog)", "0.98 * (0.28 + 0.72 * waterFog)").replace("length(floorPos)) * 0.075)", "length(floorPos)) * 0.05)");
+	}
+
+	/** A névoa do ar foi medida para o terreno próximo. Sem limite, ela cobre por inteiro o do Distant Horizons. */
+	private static String shortHaze(String source) {
+		return source.replace("dist * VFX_FOG_PARAMS.w", "min(dist, renderDistance) * VFX_FOG_PARAMS.w");
 	}
 
 	/** Na 26.2 estas funções moram dentro do shader do terreno. */

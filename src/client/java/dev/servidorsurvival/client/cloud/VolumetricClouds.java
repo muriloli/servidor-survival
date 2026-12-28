@@ -21,6 +21,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.client.compat.DistantHorizonsClouds;
 import dev.servidorsurvival.client.mixin.ClientLevelAccessor;
+import dev.servidorsurvival.vfx.VfxAdapter;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Optional;
@@ -49,6 +50,8 @@ import org.jspecify.annotations.Nullable;
  * O teto de chuva só tem o miolo, porque não tem contorno.
  */
 public final class VolumetricClouds {
+	/** Guardadas até o visual ser refeito: por enquanto o céu é do ImmersiveVFX. O clima continua valendo para a chuva. */
+	private static final boolean ENABLED = Boolean.getBoolean("servidorsurvival.nuvens");
 	private static final int MAX_CLOUDS = 640;
 	private static final int INSTANCE_SIZE = 32;
 	private static final int UNIFORMS_SIZE = new Std140SizeCalculator().putVec4().putVec4().putVec4().putVec4().putVec4().putVec4().get();
@@ -113,12 +116,26 @@ public final class VolumetricClouds {
 	}
 
 	public static void register() {
-		loading = CompletableFuture.supplyAsync(CloudModels::load);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			SKY.tick(client);
-			DistantHorizonsClouds.setHidden(gpu != null && client.options.getCloudStatus() == CloudStatus.FANCY);
+			DistantHorizonsClouds.setHidden(replacesClouds());
 		});
+
+		if (ENABLED) {
+			loading = CompletableFuture.supplyAsync(CloudModels::load);
+		}
+
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> CloudCommand.register(dispatcher));
+	}
+
+	/** Se as nuvens do céu são as nossas ou as do ImmersiveVFX, e não as do jogo. */
+	public static boolean replacesClouds() {
+		CloudStatus status = Minecraft.getInstance().options.getCloudStatus();
+		return ENABLED ? status == CloudStatus.FANCY : VfxAdapter.active() && status != CloudStatus.OFF;
+	}
+
+	private static boolean isShown() {
+		return ENABLED && Minecraft.getInstance().options.getCloudStatus() == CloudStatus.FANCY;
 	}
 
 	/** Mostra o céu de um clima sem mudar o clima do mundo. Nulo volta ao normal. */
@@ -151,7 +168,7 @@ public final class VolumetricClouds {
 
 	/** Puxa a cor do céu ou do horizonte para a do clima. Com o céu fechado, vira a cor média das nuvens, para elas sumirem no horizonte. */
 	public static int tintSky(int color, Camera camera, float partialTicks) {
-		if (Minecraft.getInstance().options.getCloudStatus() != CloudStatus.FANCY) {
+		if (!isShown()) {
 			return color;
 		}
 
@@ -165,7 +182,7 @@ public final class VolumetricClouds {
 
 	/** O brilho do nascer e do pôr do sol some atrás do teto de chuva. */
 	public static int fadeSunset(int color, float partialTicks) {
-		return Minecraft.getInstance().options.getCloudStatus() == CloudStatus.FANCY
+		return isShown()
 				? ARGB.multiplyAlpha(color, 1 - Math.min(SKY.look(partialTicks).ceiling(), 1)) : color;
 	}
 

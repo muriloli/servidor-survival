@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class ShaderCacheMixin {
 	@ModifyReturnValue(method = "getShaderSource", at = @At("RETURN"))
 	private @Nullable String servidorsurvival$translate(@Nullable String source, Identifier id, ShaderType type) {
-		return source != null && id.getNamespace().equals("immersivevfx") ? VfxShaders.translate(id, source) : source;
+		return source != null && VfxShaders.isForNewerGame(id, source) ? VfxShaders.translate(id, source) : source;
 	}
 }

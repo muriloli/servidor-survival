@@ -5,6 +5,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AmbientDirectorMixin",
+		"CloudRendererMixin",
+		"DistantHorizonsFogMixin",
+		"DistantHorizonsLightMixin",
 		"LevelRendererMixin",
 		"RenderPassMixin",
 		"RenderSectionMixin",
@@ -15,7 +18,8 @@
 		"SodiumUniformsAccessor",
 		"SodiumWorldRendererAccessor",
 		"VfxClientMixin",
-		"VfxSkyMixin"
+		"VfxCloudsAccessor",
+		"VfxLodLightMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

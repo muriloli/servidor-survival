@@ -12,7 +12,15 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class VfxMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public boolean shouldApplyMixin(String target, String mixin) {
-		return VfxAdapter.active() && (!target.startsWith("net.caffeinemc.") || FabricLoader.getInstance().isModLoaded("sodium"));
+		return VfxAdapter.active() && isTargetInstalled(target);
+	}
+
+	private static boolean isTargetInstalled(String target) {
+		if (target.startsWith("net.caffeinemc.")) {
+			return FabricLoader.getInstance().isModLoaded("sodium");
+		}
+
+		return !target.startsWith("com.seibel.") || FabricLoader.getInstance().isModLoaded("distanthorizons");
 	}
 
 	@Override

@@ -29,6 +29,11 @@ fabricApi {
 	}
 }
 
+// As nossas nuvens estão guardadas, mas o teste delas continua valendo.
+loom.runs.named('clientGameTest') {
+	vmArg '-Dservidorsurvival.nuvens=true'
+}
+
 repositories {
 	exclusiveContent {
 		forRepository {
@@ -82,7 +87,7 @@ tasks.withType(JavaCompile).configureEach {
 
 def assinaturas = file('src/assinaturas/java')
 
-// Só as assinaturas do ImmersiveVFX e do Sodium que o nosso código chama. Nada daqui vai para o jar.
+// Só as assinaturas do ImmersiveVFX, do Sodium e do Distant Horizons que o nosso código chama. Nada daqui vai para o jar.
 compileClientJava {
 	inputs.dir assinaturas
 	options.sourcepath = files(assinaturas)
