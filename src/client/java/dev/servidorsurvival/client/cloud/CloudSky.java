@@ -1,6 +1,7 @@
 package dev.servidorsurvival.client.cloud;
 
 import java.util.Arrays;
+import java.util.function.ToDoubleFunction;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -95,6 +96,16 @@ final class CloudSky {
 		}
 
 		return CloudLook.blend(LOOKS, blended);
+	}
+
+	float blend(ToDoubleFunction<CloudWeather> value) {
+		double total = 0;
+
+		for (int i = 0; i < weights.length; i++) {
+			total += weights[i] * value.applyAsDouble(WEATHERS[i]);
+		}
+
+		return (float) total;
 	}
 
 	/** O clima que mais pesa no céu agora. */

@@ -50,6 +50,9 @@ dependencies {
 	include "org.xerial:sqlite-jdbc:${project.sqlite_version}"
 
 	compileOnly "maven.modrinth:gF3BGWvG:${project.claims_version_id}"
+	clientCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
+	gametestCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
+	localRuntime "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
@@ -75,6 +78,15 @@ java {
 tasks.withType(JavaCompile).configureEach {
 	options.release = 25
 	options.encoding = 'UTF-8'
+}
+
+def assinaturas = file('src/assinaturas/java')
+
+// Só as assinaturas do ImmersiveVFX e do Sodium que o nosso código chama. Nada daqui vai para o jar.
+compileClientJava {
+	inputs.dir assinaturas
+	options.sourcepath = files(assinaturas)
+	options.compilerArgs << '-implicit:none'
 }
 
 def testDirectory = layout.buildDirectory.dir('run/test').get().asFile

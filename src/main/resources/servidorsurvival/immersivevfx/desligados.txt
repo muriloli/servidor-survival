@@ -1,0 +1,16 @@
+# Mixins do ImmersiveVFX que não encaixam na 26.2. Com #, só os métodos listados saem.
+FrontendRenderPassMixin
+PipelineCacheAccessor
+GameRendererMixin
+ItemFeatureRendererMixin
+PreparedFrameMixin
+RenderSystemPipelineMixin
+ShaderManagerConfigsMixin
+SkyRendererMixin
+SkyRendererHooksMixin
+ScreenEffectRendererMixin
+RenderSystemAccessor
+RenderPipelineAccessor
+RenderPipelineBuilderAccessor
+LevelRendererHooksMixin#afterOpaqueBlocks
+LevelRendererMixin#skyPassUnderWater,sectionCompiled,renderShadows,splitTranslucent,captureAfterFeatures,captureBeforeParticles,skipLateClouds,weather,endTranslucent,captureBeforeOit,filterView,finishShadows

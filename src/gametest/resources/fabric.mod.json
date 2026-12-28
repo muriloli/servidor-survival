@@ -6,7 +6,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"dev.servidorsurvival.gametest.SystemsClientGameTest",
-			"dev.servidorsurvival.gametest.CloudsClientGameTest"
+			"dev.servidorsurvival.gametest.CloudsClientGameTest",
+			"dev.servidorsurvival.gametest.RainClientGameTest"
 		]
 	},
 	"depends": {

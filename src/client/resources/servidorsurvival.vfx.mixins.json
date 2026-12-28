@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "dev.servidorsurvival.client.mixin.vfx",
+	"plugin": "dev.servidorsurvival.client.vfx.VfxMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AmbientDirectorMixin",
+		"LevelRendererMixin",
+		"RenderPassMixin",
+		"RenderSectionMixin",
+		"ShaderCacheMixin",
+		"SodiumChunkRendererMixin",
+		"SodiumRegionsMixin",
+		"SodiumShaderMixin",
+		"SodiumUniformsAccessor",
+		"SodiumWorldRendererAccessor",
+		"VfxClientMixin",
+		"VfxSkyMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

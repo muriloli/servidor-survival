@@ -35,7 +35,28 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Cores e quantidade**: ficam em `CloudWeather.java`. Tamanho, altura, vento e distância entre nuvens, em `CloudField.java`. As ondas do teto de chuva, em `clouds.vsh`.
 - **Modelos**: são 42 de tempo bom, 8 baixos de chuva e a placa do teto, feitos por `python scripts/nuvens/gerar.py` (precisa de numpy, scipy e numba), que grava `clouds.bin.gz`.
 - **Peso medido** em 1920 x 1080 com uma RX 6750 XT, por quadro: cerca de 0,6 ms em todos os climas. As originais gastam 0,1 ms.
-- **Outros mods**: testado com Sodium 0.9.4 e Distant Horizons 3.5.0. Enquanto as nossas nuvens estão ligadas, o mod desliga as do Distant Horizons, que apareceriam por cima.
+- **Outros mods**: testado com Sodium 0.9.4 e Distant Horizons 3.5.0. Enquanto as nossas nuvens estão ligadas, o mod desliga as do Distant Horizons, que apareceriam por cima, e impede que ele desligue a opção Nuvens do jogador.
+
+## Chuva, neve e areia
+- **De onde vem**: as partículas são do mod Particle Rain 4.0.5 (licença MIT), que roda só no cliente. Sem ele, a chuva volta a ser a original, e o resto funciona igual.
+- **Vento**: a chuva, a neve e a poeira seguem para oeste, como as nuvens, com rajadas. Quanto mais forte o clima, mais deitada cai a chuva.
+- **Força**: a quantidade e o tipo das gotas seguem os climas das nuvens, com a mesma transição. `/nuvens` também muda a chuva, se estiver chovendo.
+- **Cor**: as gotas usam a parte clara das nuvens, e a poeira do deserto, a cor do horizonte.
+- **Onde ajustar**: vento, rajada, quantidade e poeira de cada clima ficam em `Rain.java`. As figuras são feitas por `python scripts/chuva/gerar.py` (precisa de numpy e Pillow). O resto fica no menu do próprio mod, em `/particlerain`.
+- **Peso medido** em 1920 x 1080 com uma RX 6750 XT, na tempestade: o quadro inteiro levou 1,4 ms na placa de vídeo, contra 2,0 ms com a chuva original. No processador, cada tick levou cerca de 3 ms, contra 1,3 ms.
+- **Atualizar o Particle Rain**: rodar `runClientGameTest`. Se um encaixe mudar de nome, o jogo abre mesmo assim, só com um aviso no log, e o teste acusa a falta do vento.
+
+## Sombras e efeitos do ImmersiveVFX
+- **O que é**: mod opcional, só no cliente, que põe sombra do terreno, raios de luz entre as folhas, névoa e espuma na praia. A versão 2.4.0 foi feita para o Minecraft 26.3, e o nosso mod a traduz na memória para a 26.2 quando o jogo abre, em cerca de meio segundo. O arquivo dele não é alterado.
+- **Como instalar**: pôr `ImmersiveVFX-2.4.0-fabric.jar`, baixado da página oficial no CurseForge, na pasta `mods`. O modpack já leva `config/fabric_loader_dependencies.json`, sem o qual o Fabric recusa o mod por causa da versão. Todos os direitos são reservados: não distribuir o arquivo nem uma cópia modificada.
+- **Outras versões**: a tradução só vale para a 2.4.0 na 26.2. Com outra versão, o nosso mod não mexe em nada e avisa no log.
+- **Nuvens e chuva**: continuam as nossas, com qualquer configuração dele. As nuvens dele não aparecem.
+- **Raios de luz**: só de dia. A partir do pôr do sol não nascem novos, e às 13000 os que sobraram são apagados. O mod original também cria raios de lua, que foram retirados.
+- **Distant Horizons**: funcionam juntos. A neblina do jogo continua desligada, como o Distant Horizons pede.
+- **Peso da sombra medido** em 1920 x 1080 com uma RX 6750 XT e Sodium, por quadro: 2,2 ms sem sombra, 4,4 ms no modo simples com menos amostras e 6,7 ms no modo realçado.
+- **O que não funciona na 26.2**: sombra de jogadores e mobs, reflexos, brilho, aurora, névoa ao longe e contorno de itens encantados. À noite, a sombra deixa o terreno bem escuro.
+- **Onde fica**: a tradução está em `VfxAdapter.java` e `VfxTranslator.java`. As trocas ficam em `trocas.txt`, e o que foi desligado, em `desligados.txt`. O que a 26.2 não tem está em `client/vfx`. `src/assinaturas` só serve para compilar e não vai para o jar.
+- **Atualizar o Fabric Loader ou o Sodium**: abrir o jogo com o ImmersiveVFX antes de distribuir. A tradução usa uma parte interna do Fabric, e as sombras usam partes internas do Sodium.
 
 ## Administração
 | Comando | Efeito |

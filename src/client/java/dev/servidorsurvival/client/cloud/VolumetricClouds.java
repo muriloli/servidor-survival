@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.ToDoubleFunction;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Camera;
@@ -131,6 +132,21 @@ public final class VolumetricClouds {
 
 	public static CloudWeather weather() {
 		return SKY.strongest();
+	}
+
+	/** A média de um valor de cada clima, pelo peso de cada um no céu agora. */
+	public static float blend(ToDoubleFunction<CloudWeather> value) {
+		return SKY.blend(value);
+	}
+
+	/** A cor da parte clara das nuvens, sem a hora do dia. */
+	public static Vector3f lightColor() {
+		return new Vector3f(SKY.look(1).light());
+	}
+
+	/** A cor média das nuvens, a mesma do horizonte com o céu fechado, sem a hora do dia. */
+	public static Vector3f middleColor() {
+		return new Vector3f(SKY.look(1).middle());
 	}
 
 	/** Puxa a cor do céu ou do horizonte para a do clima. Com o céu fechado, vira a cor média das nuvens, para elas sumirem no horizonte. */

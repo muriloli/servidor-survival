@@ -11,9 +11,14 @@
 		"main": ["dev.servidorsurvival.ServidorSurvival"],
 		"client": ["dev.servidorsurvival.client.ServidorSurvivalClient"]
 	},
+	"languageAdapters": {
+		"servidorsurvival": "dev.servidorsurvival.vfx.VfxAdapter"
+	},
 	"mixins": [
 		"servidorsurvival.mixins.json",
-		{ "config": "servidorsurvival.client.mixins.json", "environment": "client" }
+		{ "config": "servidorsurvival.client.mixins.json", "environment": "client" },
+		{ "config": "servidorsurvival.compat.mixins.json", "environment": "client" },
+		{ "config": "servidorsurvival.vfx.mixins.json", "environment": "client" }
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

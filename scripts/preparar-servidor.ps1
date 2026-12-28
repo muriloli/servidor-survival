@@ -14,7 +14,8 @@ if (-not (Test-Path $inicializador)) {
     Invoke-WebRequest "https://meta.fabricmc.net/v2/versions/loader/$($Manifesto.minecraft)/$($Manifesto.fabricLoader)/$($Manifesto.fabricInstalador)/server/jar" -OutFile $inicializador -UseBasicParsing
 }
 
-foreach ($mod in $Manifesto.mods) {
+$modsDoServidor = $Manifesto.mods | Where-Object lado -ne 'cliente'
+foreach ($mod in $modsDoServidor) {
     Save-Arquivo $mod.url (Join-Path $mods $mod.arquivo) $mod.sha512
 }
 
@@ -30,7 +31,7 @@ foreach ($arquivo in Get-ChildItem $origem -Recurse -File | Where-Object Name -n
     }
 }
 
-$extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $Manifesto.mods.arquivo -and $_.Name -ne $jar.Name }
+$extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $modsDoServidor.arquivo -and $_.Name -ne $jar.Name }
 if ($extras) { Write-Warning "Mods fora do manifesto: $($extras.Name -join ', ')" }
 
 $eula = Join-Path $Servidor 'eula.txt'
@@ -38,4 +39,4 @@ if (-not (Test-Path $eula) -or -not (Select-String -Path $eula -Pattern '^eula=t
     Write-Warning 'Leia https://aka.ms/MinecraftEULA e, se concordar, escreva eula=true em servidor-local\eula.txt.'
 }
 
-Write-Output "Servidor pronto com $($Manifesto.mods.Count + 1) mods. Para ligar: .\iniciar-servidor.ps1"
+Write-Output "Servidor pronto com $($modsDoServidor.Count + 1) mods. Para ligar: .\iniciar-servidor.ps1"
