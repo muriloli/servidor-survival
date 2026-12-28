@@ -1,0 +1,44 @@
+{
+  "school": "spell_power:healing",
+  "range": 20.0,
+  "tier": 1,
+  "group": "servidorsurvival",
+  "active": {
+    "cast": {
+      "duration": 2.0,
+      "haste_affected": false,
+      "movement_speed": 0.2,
+      "animation": {
+        "id": "servidorsurvival:holy_judgement_charge"
+      },
+      "sound": {
+        "id": "spell_engine:generic_healing_casting"
+      }
+    }
+  },
+  "release": {
+    "sound": {
+      "id": "spell_engine:generic_healing_release"
+    },
+    "animation": {
+      "id": "servidorsurvival:holy_judgement_release"
+    }
+  },
+  "cost": {
+    "exhaust": 0.2,
+    "cooldown": {
+      "duration": 30.0,
+      "haste_affected": false
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:julgamento"
+    }
+  },
+  "impacts": []
+}

@@ -1,13 +1,14 @@
 {
   "school": "spell_power:healing",
-  "range": 6.0,
-  "tier": 3,
+  "range": 20.0,
+  "tier": 1,
   "group": "servidorsurvival",
   "active": {
     "cast": {
-      "duration": 0.5,
+      "duration": 0.4,
+      "haste_affected": false,
       "animation": {
-        "id": "spell_engine:one_handed_projectile_charge"
+        "id": "servidorsurvival:holy_raise_one"
       },
       "sound": {
         "id": "spell_engine:generic_healing_casting"
@@ -15,102 +16,28 @@
     }
   },
   "release": {
-    "animation": {
-      "id": "spell_engine:one_handed_healing_release"
-    },
     "sound": {
       "id": "spell_engine:generic_healing_release"
     },
-    "visuals": {
-      "particles": [
-        {
-          "id": "spell_engine:magic_holy",
-          "appearance": {
-            "color": 4294954239,
-            "motion": "BURST"
-          },
-          "batch": {
-            "count": 150.0,
-            "shape": "SPHERE",
-            "anchor": "ENTITY",
-            "min_speed": 0.5,
-            "max_speed": 0.8
-          }
-        }
-      ]
+    "animation": {
+      "id": "servidorsurvival:holy_raise_one"
     }
   },
   "cost": {
     "exhaust": 0.2,
     "cooldown": {
-      "duration": 14.0
+      "duration": 10.0,
+      "haste_affected": false
     }
   },
   "target": {
-    "type": "AREA",
-    "area": {
-      "include_caster": true
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:pulso_sagrado"
     }
   },
-  "impacts": [
-    {
-      "action": {
-        "type": "HEAL",
-        "heal": {
-          "spell_power_coefficient": 0.6
-        }
-      },
-      "visuals": {
-        "particles": [
-          {
-            "id": "spell_engine:magic_holy",
-            "appearance": {
-              "color": 4294954239,
-              "motion": "BURST"
-            },
-            "batch": {
-              "count": 12.0,
-              "shape": "SPHERE",
-              "anchor": "ENTITY",
-              "min_speed": 0.2,
-              "max_speed": 0.25
-            }
-          }
-        ]
-      },
-      "sound": {
-        "id": "spell_engine:generic_healing_impact_1"
-      }
-    },
-    {
-      "action": {
-        "type": "DAMAGE",
-        "damage": {
-          "spell_power_coefficient": 1.0,
-          "knockback": 0.4
-        }
-      },
-      "visuals": {
-        "particles": [
-          {
-            "id": "spell_engine:magic_holy",
-            "appearance": {
-              "color": 4294954239,
-              "motion": "BURST"
-            },
-            "batch": {
-              "count": 20.0,
-              "shape": "SPHERE",
-              "anchor": "ENTITY",
-              "min_speed": 0.2,
-              "max_speed": 0.6
-            }
-          }
-        ]
-      },
-      "sound": {
-        "id": "paladins:holy_shock_damage"
-      }
-    }
-  ]
+  "impacts": []
 }

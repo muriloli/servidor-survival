@@ -6,6 +6,7 @@
   "active": {
     "cast": {
       "duration": 0.5,
+      "haste_affected": false,
       "animation": {
         "id": "spell_engine:one_handed_projectile_charge"
       },
@@ -15,117 +16,28 @@
     }
   },
   "release": {
-    "animation": {
-      "id": "spell_engine:one_handed_healing_release"
-    },
     "sound": {
       "id": "spell_engine:generic_healing_release"
+    },
+    "animation": {
+      "id": "spell_engine:one_handed_healing_release"
     }
   },
   "cost": {
     "exhaust": 0.2,
     "cooldown": {
-      "duration": 3.0
+      "duration": 5.0,
+      "haste_affected": false
     }
   },
   "target": {
-    "type": "AIM",
-    "aim": {
-      "required": false,
-      "sticky": true
-    }
+    "type": "NONE"
   },
   "deliver": {
-    "type": "METEOR",
-    "meteor": {
-      "launch_height": 8.0,
-      "launch_properties": {
-        "velocity": 1.6
-      },
-      "projectile": {
-        "client_data": {
-          "light_level": 12,
-          "travel_particles": [
-            {
-              "id": "spell_engine:magic_spark",
-              "appearance": {
-                "color": 4294954239,
-                "motion": "FLOAT"
-              },
-              "batch": {
-                "count": 4.0,
-                "shape": "PIPE",
-                "anchor": "ENTITY",
-                "alignment": "LOOK",
-                "max_speed": 0.1
-              }
-            }
-          ],
-          "composite_model": {
-            "models": [
-              {
-                "fx": {
-                  "model_id": "paladins:spell_projectile/judgement",
-                  "scale": 0.6
-                }
-              }
-            ]
-          }
-        }
-      }
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:smite"
     }
   },
-  "impacts": [
-    {
-      "action": {
-        "type": "DAMAGE",
-        "damage": {
-          "spell_power_coefficient": 0.9,
-          "knockback": 0.4
-        }
-      },
-      "visuals": {
-        "particles": [
-          {
-            "id": "spell_engine:magic_holy",
-            "appearance": {
-              "color": 4294954239,
-              "motion": "BURST"
-            },
-            "batch": {
-              "count": 20.0,
-              "shape": "SPHERE",
-              "anchor": "ENTITY",
-              "min_speed": 0.2,
-              "max_speed": 0.6
-            }
-          }
-        ]
-      },
-      "sound": {
-        "id": "paladins:holy_shock_damage"
-      }
-    }
-  ],
-  "area_impact": {
-    "radius": 2.5,
-    "visuals": {
-      "particles": [
-        {
-          "id": "spell_engine:magic_holy",
-          "appearance": {
-            "color": 4294954239,
-            "motion": "BURST"
-          },
-          "batch": {
-            "count": 40.0,
-            "shape": "SPHERE",
-            "anchor": "ENTITY",
-            "min_speed": 0.3,
-            "max_speed": 0.5
-          }
-        }
-      ]
-    }
-  }
+  "impacts": []
 }

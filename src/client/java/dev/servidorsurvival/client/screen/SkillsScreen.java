@@ -96,12 +96,11 @@ public final class SkillsScreen extends ModScreen {
 	}
 
 	private GameConfig.Skills shown(GameConfig.Skills skills) {
-		if (book == null) {
-			return skills;
-		}
-
-		return new GameConfig.Skills(skills.branches().stream().filter(branch -> branch.id().equals(book.branch())).toList(),
-				skills.nodes().stream().filter(node -> node.branch().equals(book.branch())).toList());
+		// Os ramos de um livro ficam fora da árvore geral.
+		List<SkillBranch> branches = skills.branches().stream()
+				.filter(branch -> book == null ? branch.book() == null : branch.id().equals(book.branch())).toList();
+		return new GameConfig.Skills(branches,
+				skills.nodes().stream().filter(node -> branches.stream().anyMatch(branch -> branch.id().equals(node.branch()))).toList());
 	}
 
 	@Override
@@ -153,7 +152,7 @@ public final class SkillsScreen extends ModScreen {
 			return State.OTHER_CLASS;
 		}
 
-		boolean available = profile.level() >= node.level() && node.reachable(profile.skills()) && points(config, profile) >= node.cost();
+		boolean available = profile.level() >= node.level() && node.reachable(profile.skills()) && !node.blocked(profile.skills()) && points(config, profile) >= node.cost();
 		return available ? State.AVAILABLE : State.LOCKED;
 	}
 

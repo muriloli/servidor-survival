@@ -87,9 +87,12 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 ## Clérigo
 - Com o livro sagrado no inventário há o botão **Árvore do Clérigo**; com ele equipado, a aba **Clérigo**.
 - **Aura de cura**: agachado, cura meio coração seu e do clã a cada 3 s, num raio de 6 blocos.
-- Caminho de ataque: **Smite**, **Orbe sagrado**, **Pulso sagrado** e, no fim, **Ira divina**. As magias entram no livro equipado e se lançam com a varinha ou o cajado, nas teclas 2, 3 e 4, sem gastar runas.
+- **Livro de Heiter** (livro + barra de ouro + pena, na bancada): tem árvore própria, que não aparece na árvore geral. Exige a classe Curandeiro. As magias se lançam com a varinha ou o cajado, nas teclas 2, 3 e 4, sem gastar runas.
+- **Smite**: espada que cai onde o jogador olha, raio de 4 blocos. **Pulso sagrado**: 5 blocos, fere e empurra mais forte de perto, e cura aliados.
+- No fim, só uma das duas: **Julgamento** (2 s de carga, espada presa nas mãos, atinge uma linha de 9 blocos e aplica Wither por 4 s) ou **Santuário** (até 5 s segurando, cura em 10 blocos, Resistência e Saturação por 40 s). Para trocar, refazer a árvore.
+- Aliados são o próprio jogador, o clã, o time e os animais domados deles. Aldeões não sofrem dano. O chão rachado é só imagem.
 - Num servidor já criado, copiar o `skills.json` novo para `servidor-local/config/servidorsurvival`.
-- Falta testar com outro jogador: quem as magias consideram aliado segue o Spell Engine, não os clãs.
+- Falta testar as magias com outro jogador do clã.
 
 ## Instalação e backup
 | Comando | Efeito |

@@ -75,6 +75,10 @@ public final class ProgressStore {
 			throw new Refusal("skill_requires_previous");
 		}
 
+		if (node.blocked(profile.skills())) {
+			throw new Refusal("skill_excluded");
+		}
+
 		if (profile.availablePoints(config) < node.cost()) {
 			throw new Refusal("not_enough_points");
 		}

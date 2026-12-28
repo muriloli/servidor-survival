@@ -18,9 +18,11 @@ import net.spell_engine.api.spell.SpellDataComponents;
 import net.spell_engine.api.spell.container.SpellContainer;
 import net.spell_engine.internals.container.SpellContainerSource;
 
-/** Magias de ataque do Curandeiro: entram no livro sagrado equipado conforme as habilidades aprendidas. */
+/** As magias do Livro de Heiter entram no livro equipado conforme as habilidades aprendidas. */
 public final class HolySpells {
 	public static final String PRIEST_BOOK = "paladins:spell_book/priest";
+
+	public static final String HEITER_BOOK = "servidorsurvival:spell_book/heiter";
 
 	private static final String PERK_PREFIX = "spell:";
 	private static final String OWN_SPELLS = ServidorSurvival.MOD_ID + ":";
@@ -40,6 +42,7 @@ public final class HolySpells {
 
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> LEARNED.clear());
 		ServerTickEvents.END_SERVER_TICK.register(HolySpells::tick);
+		HolyAbilities.register();
 	}
 
 	static void update(ServerPlayer player, PlayerProfile profile, GameConfig config) {
@@ -79,7 +82,7 @@ public final class HolySpells {
 	private static ItemStack write(ItemStack stack, List<String> learned) {
 		SpellContainer container = stack.get(SpellDataComponents.SPELL_CONTAINER);
 
-		if (container == null || !PRIEST_BOOK.equals(container.pool())) {
+		if (container == null || !HEITER_BOOK.equals(container.pool())) {
 			return stack;
 		}
 

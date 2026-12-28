@@ -1,0 +1,55 @@
+{
+  "name": "holy_raise_one",
+  "author": "servidorsurvival",
+  "description": "holy_raise_one",
+  "emote": {
+    "isLoop": "false",
+    "returnTick": 4,
+    "beginTick": 0,
+    "endTick": 14,
+    "stopTick": 20,
+    "degrees": true,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -170
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "roll": 10
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -10
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "roll": -28
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "head": {
+          "pitch": -10
+        }
+      }
+    ]
+  }
+}

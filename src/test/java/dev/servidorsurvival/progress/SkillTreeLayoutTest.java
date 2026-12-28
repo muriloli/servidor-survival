@@ -64,12 +64,10 @@ class SkillTreeLayoutTest {
 	void everyBranchEndsInTwoMasters() {
 		SkillTreeLayout layout = SkillTreeLayout.of(skills);
 
-		for (SkillBranch branch : skills.branches()) {
+		for (SkillBranch branch : skills.branches().stream().filter(branch -> branch.book() == null).toList()) {
 			List<SkillTreeLayout.Spot> spots = layout.spots().stream().filter(spot -> spot.node().branch().equals(branch.id())).toList();
-			// O Curandeiro tem um terceiro caminho, o de ataque, com o próprio final.
-			int attackPath = branch.id().equals("curandeiro") ? 1 : 0;
-			assertEquals(2 + attackPath, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.MASTER).count(), branch.id());
-			assertEquals((branch.classId() == null ? 3 : 2) + attackPath, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.NOTABLE).count(), branch.id());
+			assertEquals(2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.MASTER).count(), branch.id());
+			assertEquals(branch.classId() == null ? 3 : 2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.NOTABLE).count(), branch.id());
 		}
 	}
 

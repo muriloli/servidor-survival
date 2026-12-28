@@ -17,7 +17,9 @@ public final class ClassBooks {
 	public record ClassBook(String pool, String branch, String key) {
 	}
 
-	private static final List<ClassBook> BOOKS = List.of(new ClassBook(HolySpells.PRIEST_BOOK, "curandeiro", "clergy"));
+	private static final List<ClassBook> BOOKS = List.of(
+			new ClassBook(HolySpells.PRIEST_BOOK, "curandeiro", "clergy"),
+			new ClassBook(HolySpells.HEITER_BOOK, "heiter", "clergy"));
 
 	// Sem os mods de magia (testes automáticos e ambiente de desenvolvimento) não existe livro, e as classes deles não podem ser tocadas.
 	private static final boolean AVAILABLE = FabricLoader.getInstance().isModLoaded("spell_engine") && FabricLoader.getInstance().isModLoaded("trinkets");
