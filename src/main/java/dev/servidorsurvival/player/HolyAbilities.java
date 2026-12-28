@@ -511,11 +511,8 @@ public final class HolyAbilities {
 				sound(level, target, SoundEvents.TRIDENT_THUNDER.value(), 0.6f, 1.5f);
 			}
 
-			if (tick == fall + 26) {
-				transform(sword, new Transformation(new Vector3f(), POINT_DOWN, new Vector3f(0.02f), new Quaternionf()), 6);
-			}
-
-			if (tick > fall + 34) {
+			if (tick > fall + 28) {
+				dissolve(level, target, target.add(0, rest + size * 0.65, 0), 16);
 				sword.discard();
 				return false;
 			}
@@ -527,7 +524,7 @@ public final class HolyAbilities {
 	private static Display.ItemDisplay sword(ServerLevel level, Vec3 position, float size, float yaw) {
 		Display.ItemDisplay display = display(level, position, "holy_sword");
 		display.setYRot(yaw);
-		transform(display, new Transformation(new Vector3f(0, size * 0.354f, 0), POINT_DOWN, new Vector3f(size, size, size * 0.65f), new Quaternionf()), 0);
+		transform(display, new Transformation(new Vector3f(0, size * 0.398f, 0), POINT_DOWN, new Vector3f(size, size, size * 0.6f), new Quaternionf()), 0);
 		level.addFreshEntity(display);
 		return display;
 	}
@@ -543,6 +540,7 @@ public final class HolyAbilities {
 		private final ServerPlayer player;
 		private final Display.ItemDisplay display;
 		private int age;
+		private float angle;
 
 		HeldSword(ServerPlayer player) {
 			this.player = player;
@@ -573,12 +571,21 @@ public final class HolyAbilities {
 			float radians = (float) Math.toRadians(angle);
 			float size = SIZE * grown;
 			Quaternionf rotation = new Quaternionf().rotateX(radians).mul(BLADE_UP);
-			// As mãos ficam a um braço de distância dos ombros. O cabo é o centro do modelo.
-			Vector3f hands = new Vector3f(0, 1.35f + 0.65f * (float) Math.cos(radians), 0.1f + 0.65f * (float) Math.sin(radians));
-			transform(display, new Transformation(hands, rotation, new Vector3f(size, size, size * 0.65f), new Quaternionf()), ticks);
+			this.angle = angle;
+			// O cabo é o centro do modelo.
+			transform(display, new Transformation(hands(radians), rotation, new Vector3f(size, size, size * 0.6f), new Quaternionf()), ticks);
+		}
+
+		/** As mãos ficam a um braço de distância dos ombros. */
+		private static Vector3f hands(float radians) {
+			return new Vector3f(0, 1.35f + 0.65f * (float) Math.cos(radians), 0.1f + 0.65f * (float) Math.sin(radians));
 		}
 
 		void remove() {
+			float radians = (float) Math.toRadians(angle);
+			Vector3f blade = new Vector3f(0, (float) Math.cos(radians), (float) Math.sin(radians)).mul(SIZE * 1.1f);
+			Vector3f hands = hands(radians);
+			dissolve(player.level(), inWorld(display, hands), inWorld(display, blade.add(hands)), 24);
 			display.discard();
 		}
 	}
@@ -609,7 +616,7 @@ public final class HolyAbilities {
 		level.sendParticles(ParticleTypes.END_ROD, center.x, center.y + 0.5, center.z, (int) (radius * 10), 0.2, 0.2, 0.2, radius / 18);
 	}
 
-	/** Um círculo sagrado que abre no chão, gira e se fecha depois de {@code life} ticks. */
+	/** Um círculo sagrado que abre no chão, gira e se desfaz depois de {@code life} ticks. */
 	private static Display.ItemDisplay sigil(ServerLevel level, Vec3 center, double radius, int life) {
 		Display.ItemDisplay circle = display(level, center, "holy_sigil");
 		float size = (float) (radius * 2 / 3);
@@ -622,12 +629,12 @@ public final class HolyAbilities {
 			if (tick == 2) {
 				animate(circle, new Vector3f(), 1.2f, size, 1, size, 6);
 			} else if (tick == 9) {
-				animate(circle, new Vector3f(), 3.0f, size, 1, size, Math.max(1, life - 14));
-			} else if (tick == life - 5) {
-				animate(circle, new Vector3f(), 4.0f, 0.02f, 1, 0.02f, 5);
+				animate(circle, new Vector3f(), 3.0f, size, 1, size, Math.max(1, life - 9));
 			}
 
 			if (tick > life) {
+				dissolveCircle(level, center, radius, 24);
+				dissolveCircle(level, center, radius * 0.6, 12);
 				circle.discard();
 			}
 
@@ -647,11 +654,10 @@ public final class HolyAbilities {
 
 			if (tick == 2) {
 				animate(ring, new Vector3f(), 0.6f, size, 1.5f, size, ticks);
-			} else if (tick == ticks + 2) {
-				animate(ring, new Vector3f(), 0.8f, size * 1.08f, 0.05f, size * 1.08f, 5);
 			}
 
-			if (tick > ticks + 8) {
+			if (tick > ticks + 3) {
+				dissolveCircle(level, center, radius, 12);
 				ring.discard();
 				return false;
 			}
@@ -670,11 +676,10 @@ public final class HolyAbilities {
 
 			if (tick == 2) {
 				animate(beam, new Vector3f(), 1.5f, width, height, width, 4);
-			} else if (tick == 7) {
-				animate(beam, new Vector3f(), 3, 0.01f, height, 0.01f, life - 7);
 			}
 
 			if (tick > life) {
+				dissolve(level, center, center.add(0, height * 3, 0), 12);
 				beam.discard();
 			}
 
@@ -696,11 +701,10 @@ public final class HolyAbilities {
 
 			if (tick == 2) {
 				transform(shard, new Transformation(new Vector3f(0, size * 0.05f, 0), lean, wide, new Quaternionf()), 3);
-			} else if (tick == 16) {
-				transform(shard, new Transformation(new Vector3f(0, -size, 0), lean, flat, new Quaternionf()), 8);
 			}
 
-			if (tick > 25) {
+			if (tick > 22) {
+				dissolve(level, position, position.add(0, size, 0), 2);
 				shard.discard();
 				return false;
 			}
@@ -709,7 +713,7 @@ public final class HolyAbilities {
 		});
 	}
 
-	/** Um pedaço do bloco do chão que salta inclinado para fora e volta a afundar. O mundo não muda. */
+	/** Um pedaço do bloco do chão que salta inclinado para fora e depois se esfarela. O mundo não muda. */
 	private static void debris(ServerLevel level, Vec3 position, Vec3 out, float size, int delay) {
 		BlockPos ground = BlockPos.containing(position.x, position.y - 0.5, position.z);
 		BlockState state = level.getBlockState(ground);
@@ -736,15 +740,14 @@ public final class HolyAbilities {
 
 			if (tick == 1) {
 				transform(piece, new Transformation(new Vector3f(corner).add(0, size * 0.3f, 0), lean, scale, new Quaternionf()), 3);
-			} else if (tick == 26) {
-				transform(piece, buried, 10);
 			}
 
-			if (tick > 37) {
+			if (tick > 28) {
+				level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), position.x, position.y + 0.2, position.z, 8, size * 0.3, 0.1, size * 0.3, 0.05);
 				piece.discard();
 			}
 
-			return tick <= 37;
+			return tick <= 28;
 		});
 	}
 
@@ -772,17 +775,41 @@ public final class HolyAbilities {
 
 				if (tick == 2) {
 					transform(streak, new Transformation(rotation.transform(new Vector3f(0, 0, far * 0.7f)), rotation, new Vector3f(1, 1, 1.1f), new Quaternionf()), 3);
-				} else if (tick == 5) {
-					transform(streak, new Transformation(rotation.transform(new Vector3f(0, 0, far)), rotation, new Vector3f(0.05f, 0.05f, 0.3f), new Quaternionf()), 5);
 				}
 
-				if (tick > 10) {
+				if (tick > 5) {
+					Vector3f tip = rotation.transform(new Vector3f(0, 0, far));
+					Vec3 end = center.add(tip.x, tip.y, tip.z);
+					dissolve(level, end, end, 1);
 					streak.discard();
 				}
 
-				return tick <= 10;
+				return tick <= 5;
 			});
 		}
+	}
+
+	/** O que some não encolhe: desaparece de uma vez e deixa faíscas douradas e luzes subindo ao longo da linha. */
+	private static void dissolve(ServerLevel level, Vec3 from, Vec3 to, int points) {
+		for (int i = 0; i < points; i++) {
+			Vec3 point = from.lerp(to, (i + 0.5) / points);
+			level.sendParticles(GOLD, point.x, point.y, point.z, 2, 0.15, 0.15, 0.15, 0);
+			level.sendParticles(ParticleTypes.END_ROD, point.x, point.y, point.z, 1, 0.12, 0.12, 0.12, 0.02);
+		}
+	}
+
+	private static void dissolveCircle(ServerLevel level, Vec3 center, double radius, int points) {
+		for (int i = 0; i < points; i++) {
+			double angle = Math.PI * 2 * i / points;
+			Vec3 point = center.add(Math.cos(angle) * radius, 0.05, Math.sin(angle) * radius);
+			dissolve(level, point, point, 1);
+		}
+	}
+
+	/** Um ponto da imagem, que gira com a entidade, no mundo. */
+	private static Vec3 inWorld(Display display, Vector3f offset) {
+		double yaw = Math.toRadians(display.getYRot());
+		return display.position().add(offset.x * Math.cos(yaw) - offset.z * Math.sin(yaw), offset.y, offset.x * Math.sin(yaw) + offset.z * Math.cos(yaw));
 	}
 
 	/** Muda a imagem aos poucos: deslocamento, giro em volta do eixo vertical (radianos) e tamanho. */
@@ -811,19 +838,21 @@ public final class HolyAbilities {
 		return display;
 	}
 
-	/** Pares de asas nas costas, como as do dragão: braço, meio e ponta, que se dobram nas emendas enquanto batem. */
+	/** Pares de asas nas costas, como as do dragão: braço e mão, que dobra no punho enquanto bate. */
 	private static final class Wings {
-		private static final String[] PARTS = {"arm", "mid", "tip"};
-		private static final float[] LIFT = {24, -20};
-		private static final float[] SCALE = {1, 0.8f};
+		private static final String[] PARTS = {"arm", "hand"};
+		private static final float[] LIFT = {4, -30};
+		private static final float[] SCALE = {1.35f, 1.08f};
 		/** Comprimento de cada parte, em blocos, com tamanho 1. */
-		private static final float PART = 24 / 16f;
+		private static final float LENGTH = 22 / 16f;
 		private static final int STEP = 3;
 
 		private final double height;
 		private final ServerPlayer player;
 		private final float size;
 		private final List<Display.ItemDisplay> pieces = new ArrayList<>();
+		/** Onde cada parte começa, e depois onde cada uma termina. */
+		private final List<Vector3f> joints = new ArrayList<>();
 
 		Wings(ServerPlayer player, int pairs, float size, double height) {
 			this.player = player;
@@ -871,8 +900,11 @@ public final class HolyAbilities {
 			}
 		}
 
-		/** {@code open} vai de 0, fechada, a 1. {@code beat} é o ponto da batida; o meio e a ponta chegam atrasados. */
+		/** {@code open} vai de 0, fechada, a 1. {@code beat} é o ponto da batida; a mão chega atrasada. */
 		private void pose(float open, float beat, int ticks) {
+			joints.clear();
+			List<Vector3f> ends = new ArrayList<>();
+
 			for (int first = 0; first < pieces.size(); first += PARTS.length) {
 				int pair = first / (PARTS.length * 2);
 				// +1 é a asa do lado esquerdo do jogador, que fica no X positivo da imagem.
@@ -883,22 +915,28 @@ public final class HolyAbilities {
 				Vector3f joint = new Vector3f(side * 0.08f, -0.2f * pair, -0.05f * pair);
 
 				for (int part = 0; part < PARTS.length; part++) {
-					float wave = (float) Math.sin(phase - part * 0.9f);
-					float fold = part == 0 ? 16 + 10 * wave : 14 + 20 * wave;
-					// O meio e a ponta dobram só na linha da emenda, para a pele não se sobrepor nem abrir.
-					float lift = part == 0 ? LIFT[pair] + 20 * wave : 0;
-					rotation.rotateY((float) Math.toRadians(side * (fold + (1 - open) * 55)))
+					float wave = (float) Math.sin(phase - part * 0.7f);
+					// Para trás é positivo. Elas abrem para os lados e fecham para a frente, em volta do corpo, subindo só um pouco.
+					float fold = part == 0 ? -7 + 19 * wave : -32 + 42 * wave;
+					float lift = part == 0 ? LIFT[pair] + 5 * wave : 0;
+					rotation.rotateY((float) Math.toRadians(side * (fold - (1 - open) * 25)))
 							.rotateZ((float) Math.toRadians(side * lift));
 					transform(pieces.get(first + part), new Transformation(new Vector3f(joint), new Quaternionf(rotation), new Vector3f(length, length, length), new Quaternionf()), ticks);
-					joint.add(rotation.transform(new Vector3f(side * PART * length, 0, 0)));
+					joints.add(new Vector3f(joint));
+					joint.add(rotation.transform(new Vector3f(side * LENGTH * length, 0, 0)));
+					ends.add(new Vector3f(joint));
 				}
 			}
+
+			joints.addAll(ends);
 		}
 
 		void remove() {
-			Vec3 position = behind();
-			player.level().sendParticles(GOLD, position.x, position.y + 0.3, position.z, 14, size, size * 0.6, size, 0);
-			pieces.forEach(Display::discard);
+			for (int i = 0; i < pieces.size(); i++) {
+				Display.ItemDisplay piece = pieces.get(i);
+				dissolve(player.level(), inWorld(piece, joints.get(i)), inWorld(piece, joints.get(i + pieces.size())), 5);
+				piece.discard();
+			}
 		}
 	}
 
