@@ -56,7 +56,7 @@ public abstract class BookScreen extends ModScreen {
 	private static final int VEIL_COLOR = 0x0D0A08;
 	private static final float VEIL_ALPHA = 0.66f;
 	private static final int TOOLTIP_WIDTH = 170;
-	private static final String[] PAGE_NUMBERS = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii"};
+	private static final String[] PAGE_NUMBERS = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx"};
 
 	private static final Map<Class<?>, PaintedTexture> PAGES = new HashMap<>();
 	private static Chapter lastChapter = Chapter.PROFILE;

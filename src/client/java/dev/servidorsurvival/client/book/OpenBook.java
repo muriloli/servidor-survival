@@ -8,14 +8,14 @@ import org.jspecify.annotations.Nullable;
 
 /** Partes do livro que não mudam de uma página para outra, já na placa de vídeo. */
 public final class OpenBook {
-	public static final int RIBBONS = 9;
+	public static final int RIBBONS = 10;
 	/** Esta fita leva um coração pintado, porque o coração do clã não é um item. */
 	public static final int HEART_RIBBON = 7;
 
 	private static final int RIBBON_CELL = 28;
 	private static final int[] LENGTHS = {BookArt.RIBBON_LENGTH, BookArt.RIBBON_HOVERED, BookArt.RIBBON_CURRENT};
-	private static final int RIBBON_TOP = 7;
-	private static final int RIBBON_STEP = 24;
+	private static final int RIBBON_TOP = 3;
+	private static final int RIBBON_STEP = 22;
 	private static final int SEAL_SIZE = 28;
 	private static final int VEIL_RADIUS = SkillTreeArt.MASTER_RADIUS;
 

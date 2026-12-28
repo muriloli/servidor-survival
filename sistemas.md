@@ -6,6 +6,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - Tecla **R** abre o livro no capítulo em que ele estava: Perfil, Status, Árvore, Classe, Forja, Mercado, Quests, Clã e Mapa. As fitas das bordas e as setas do teclado trocam de capítulo, e R ou Esc fecha. Um clique durante a animação pula para a página.
 - Tecla **M** abre o livro direto no Mapa, e M de novo fecha. Depois do mapa, o R volta ao capítulo de antes dele. As duas teclas podem ser trocadas nos controles do jogo. No chat de voz, silenciar o microfone passa de M para **J**, a não ser que o jogador já tenha escolhido outra tecla.
 - Mapa: arrastar move, a roda aproxima, o botão direito anota um lugar com nome e desenho, e um clique na anotação muda ou apaga. Clicar na rosa dos ventos volta para onde você está.
+- Vídeo, no livro: quatro níveis de gráficos, do Leve ao Máximo, e um botão para cada efeito. Muda com o jogo aberto e só no computador de quem mexeu.
 - Nível e moedas aparecem sempre à direita da hotbar.
 - Forja: a página do livro leva até ela. Arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
@@ -66,6 +67,21 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `season.json` | Dimensões e força dos monstros em cada semana |
 
 O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaims-server.toml`. O bônus do coração é gravado pelo nosso mod no `bonusChunkClaims` de cada jogador, então um valor posto ali à mão é substituído. Um `clans.json` criado antes do `claimsPerLevel` não dá terreno extra até receber esse campo.
+
+## Gráficos
+O capítulo Vídeo do livro é só do cliente: não envia nada ao servidor. Os níveis ficam em `GraphicsPreset` e os efeitos em `GraphicsFeature`.
+
+| Nível | Chunks | O que liga |
+|---|---|---|
+| Leve | 6 | Nenhum efeito, poucas partículas, sem nuvens |
+| Médio | 8 | Copas das árvores e vento |
+| Alto | 8 | O Médio, mais folhas caindo e grama 3D leve |
+| Máximo | 12 | Tudo, com grama 3D completa e terreno distante de 128 chunks |
+
+- Cada opção é gravada na configuração do próprio mod (KJ Foliage, Living Wind, Rustling Leaves, Distant Horizons) ou na lista de pacotes de recursos. Sem o mod instalado, o botão fica apagado.
+- Ligar ou desligar as copas recarrega as texturas, o que leva de 10 a 20 segundos.
+- `config-modpack` guarda as configurações que vão no modpack. Atualizar o modpack devolve o terreno distante para desligado.
+- As classes usadas são internas dos mods: conferir ao atualizar cada um.
 
 ## Site e mapa
 - O código fica em `site`: `SiteServer` cuida do login e das rotas, `PanelReader` monta o painel e `MapPages` entrega o mapa. As páginas ficam em `src/main/resources/site`.

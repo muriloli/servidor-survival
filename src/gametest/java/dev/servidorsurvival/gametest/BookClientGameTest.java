@@ -9,6 +9,7 @@ import dev.servidorsurvival.client.screen.ClassScreen;
 import dev.servidorsurvival.client.screen.ContractsScreen;
 import dev.servidorsurvival.client.screen.ForgePage;
 import dev.servidorsurvival.client.screen.ForgeScreen;
+import dev.servidorsurvival.client.screen.GraphicsScreen;
 import dev.servidorsurvival.client.screen.MapScreen;
 import dev.servidorsurvival.client.screen.MarketScreen;
 import dev.servidorsurvival.client.screen.ProfileScreen;
@@ -98,6 +99,7 @@ public final class BookClientGameTest implements FabricClientGameTest {
 		pages.put("7b_contratos", ContractsScreen::new);
 		pages.put("8_cla", ClanScreen::new);
 		pages.put("9_mapa", MapScreen::new);
+		pages.put("10_video", GraphicsScreen::new);
 		pages.forEach((page, screen) -> {
 			context.setScreen(screen);
 			context.waitTicks(4);

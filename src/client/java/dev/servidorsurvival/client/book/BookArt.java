@@ -28,7 +28,7 @@ public final class BookArt {
 	static final int RIBBON_CURRENT = 26;
 
 	private static final int FOLD = BOOK_WIDTH / 2;
-	private static final int[] RIBBONS = {0xFF9C2418, 0xFFC98A1C, 0xFF3F7A3A, 0xFF2C5796, 0xFF6D3F96, 0xFF1F7F73, 0xFFB5561F, 0xFF7D1F3D, 0xFF5B6B2A};
+	private static final int[] RIBBONS = {0xFF9C2418, 0xFFC98A1C, 0xFF3F7A3A, 0xFF2C5796, 0xFF6D3F96, 0xFF1F7F73, 0xFFB5561F, 0xFF7D1F3D, 0xFF5B6B2A, 0xFF46606E};
 	private static final Map<BookLook, Painting> BODIES = new ConcurrentHashMap<>();
 
 	private BookArt() {

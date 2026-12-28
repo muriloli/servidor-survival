@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.graphics.GraphicsPreset;
 import dev.servidorsurvival.client.screen.ClanScreen;
 import dev.servidorsurvival.client.screen.ClassScreen;
 import dev.servidorsurvival.client.screen.ContractsScreen;
+import dev.servidorsurvival.client.screen.GraphicsScreen;
 import dev.servidorsurvival.client.screen.MarketScreen;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.client.screen.QuestsScreen;
@@ -25,6 +27,7 @@ import dev.servidorsurvival.season.WardenDepths;
 import java.sql.Statement;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -78,6 +81,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 			server.runOnServer(running -> player(running).setGameMode(GameType.SURVIVAL));
 
 			opensWithTheKey();
+			graphicsPresetsThroughTheScreen();
 			storyQuestCountsBlocksAndPaysOnce();
 			killsCountForQuests();
 			sellingBelowTheLevelReturnsTheItem();
@@ -100,6 +104,23 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.setScreen(ProfileScreen::new);
 		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 1);
 		screenshot("perfil");
+	}
+
+	private void graphicsPresetsThroughTheScreen() {
+		int before = renderDistance();
+		open(GraphicsScreen::new);
+		click("Leve");
+		check(context.computeOnClient(client -> GraphicsPreset.current().equals(Optional.of(GraphicsPreset.LOW))), "O nível leve deveria estar ativo");
+		int light = renderDistance();
+		click("+");
+		check(renderDistance() == light + 1, "O botão deveria aumentar os chunks carregados");
+		check(context.computeOnClient(client -> GraphicsPreset.current().isEmpty()), "Mudar os chunks deveria deixar o nível personalizado");
+		screenshot("graficos");
+		context.runOnClient(client -> client.options.renderDistance().set(before));
+	}
+
+	private int renderDistance() {
+		return context.computeOnClient(client -> client.options.renderDistance().get());
 	}
 
 	private void storyQuestCountsBlocksAndPaysOnce() {

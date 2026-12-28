@@ -52,6 +52,13 @@ dependencies {
 	compileOnly "maven.modrinth:gF3BGWvG:${project.claims_version_id}"
 	compileOnly "maven.modrinth:aZj58GfX:${project.login_version_id}"
 
+	clientCompileOnly "maven.modrinth:uCdwusMi:${project.distant_horizons_version_id}"
+	clientCompileOnly "maven.modrinth:Iawrz1d2:${project.rustling_leaves_version_id}"
+	clientCompileOnly "maven.modrinth:sphlKNbh:${project.living_wind_version_id}"
+	clientCompileOnly "maven.modrinth:ohNO6lps:${project.forge_config_version_id}"
+	clientCompileOnly "com.electronwill.night-config:core:${project.night_config_version}"
+	clientCompileOnly fileTree('mods-adaptados') { include '*.jar' }
+
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'

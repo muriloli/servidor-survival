@@ -21,7 +21,8 @@ public enum Chapter {
 	QUESTS(QuestsScreen::new, () -> new ItemStack(Items.WRITABLE_BOOK)),
 	/** O coração desta fita é pintado, porque ele não é um item. */
 	CLAN(ClanScreen::new, () -> ItemStack.EMPTY),
-	MAP(MapScreen::new, () -> new ItemStack(Items.FILLED_MAP));
+	MAP(MapScreen::new, () -> new ItemStack(Items.FILLED_MAP)),
+	GRAPHICS(GraphicsScreen::new, () -> new ItemStack(Items.SPYGLASS));
 
 	private final Supplier<BookScreen> page;
 	private final Supplier<ItemStack> icon;

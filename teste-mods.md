@@ -75,17 +75,53 @@ Servidor e cliente separados, montados a partir do `.mrpack`, com todos os mods.
 | Rustling Leaves 2.9.4 | Folhas e pétalas caem e ficam no chão |
 | Jacaranda 1.2.0 (beta) | Contorno e brilho na espada e no peitoral encantados, junto com o golpe do Better Combat |
 | Sounds 2.8.0 | Sons próprios ao trocar de item na hotbar e ao mexer no inventário |
+| Living Wind: Client Edition 1.5.1 | Entra sem erro. O vento é calculado em cada cliente, e não há itens nem blocos novos. A edição completa mexe no servidor e não foi testada |
+| Touch'n Motion 1.0.5, com EMF, ETF e FA+Player | O personagem estica o braço e se inclina para puxar a alavanca. O golpe do Better Combat e a pose do cajado continuam certos |
+| KJ Foliage 2.0.0-adaptado.1 | Funciona. A versão oficial não abre na 26.2, então usamos a nossa adaptação, em `mods-adaptados`. Grama, vento junto com o Living Wind, corte com a espada e tela de configurações testados |
+| ImmersiveVFX 2.4.0 | **Não abre.** Só existe para 26.3. Forçado na 26.2, trava ao abrir |
 | Immersive Sounds 0.2 | **Não funciona e ficou fora do modpack.** Usa `time query daytime`, que não existe na 26.2, e nenhum som toca. O erro também impede o jogo de carregar a tag `minecraft:tick`, usada por outros datapacks |
 
 - O nosso perfil abre com R. A tecla era G, que o Open Parties and Claims também usa por padrão: abria a tela de grupo dele. Quem já abriu o jogo com a versão antiga continua com G até trocar em Opções > Controles.
+- KJ Foliage e ImmersiveVFX usam o pacote `com.mojang.renderpearl`, que não existe na 26.2. Não há configuração que resolva. O KJ Foliage é LGPL-3.0 e foi adaptado. O ImmersiveVFX é "All Rights Reserved" e ficou de fora.
+- Em 27/12/2026, todos os mods do manifesto tinham versão para a 26.3.
 - Falta conferir com uma pessoa jogando: volume e qualidade dos sons, e o desempenho em partida longa.
 
+## Desempenho
+Medido em 27/12/2026 neste PC, em 1080p, com dois jogos abertos e um medido por vez. A diferença entre as colunas vale mais que o número em si, que muda em outro PC.
+
+| Comparação | Antes | Depois |
+|---|---|---|
+| Mods de otimização, nível Leve, com 120 bichos perto | 614 fps | 1.017 fps |
+| O mesmo, com 240 bichos perto | 369 fps | 704 fps |
+| Mods de otimização, com todos os efeitos, na floresta | 310 fps | 327 fps |
+| Luz colorida do Polytone desligada | 314 fps | 469 fps |
+| Distant Horizons ajustado | 291 fps | 351 fps |
+| Lithium, FerriteCore e ScalableLux no servidor, com 1.196 criaturas | 12,3 ms por ciclo | 8,1 ms por ciclo |
+
+Níveis da aba Vídeo na mesma floresta, com um jogo aberto e sem bichos. Os números oscilam de uma rodada para outra, então valem como ordem de grandeza.
+
+| Nível | fps |
+|---|---|
+| Leve | acima de 1.800 |
+| Médio | cerca de 2.000 |
+| Alto | 500 a 770 |
+| Máximo | 195 a 240 |
+
+- Neste PC, Leve e Médio empatam. A diferença deve aparecer em placa de vídeo fraca, que ainda não foi testada.
+- Folhas caindo pesam quase como a grama leve, por causa das que ficam no chão. Por isso entram só no Alto.
+- Mods de otimização: Sodium 0.9.4, ImmediatelyFast 1.16.6, Entity Culling 1.12.3, FerriteCore 9.0.0, Lithium 0.25.3, ScalableLux 0.2.1 e Dynamic FPS 3.11.11. O Dynamic FPS só age com a janela fora de foco, então ficou fora das medições. A memória usada não mudou.
+- Polytone: calculava luz colorida a cada quadro sem nenhum pacote usar. `colored_lights_backend` em `off` não muda a imagem. Religar se entrar um pacote com luz colorida.
+- Distant Horizons 3.5.0: o motor padrão não desenha o terreno distante junto dos nossos mods, só o `OPEN_GL`. Mesmo ajustado, é pesado: 797 fps desligado contra 351 ligado. Por isso só o nível Máximo o liga.
+- Grama 3D (KJ Foliage) é o efeito mais pesado, e o custo está na placa de vídeo. O nível Alto usa densidade 0,7 e distância de 4 chunks.
+- Sodium (Polyform Shield), Entity Culling (tr7zw Protective License) e Polytone (Supplementaries Team License) não podem ser modificados e redistribuídos livremente. Usar só pelo link oficial.
+- Distant Horizons no servidor: não está instalado. Sem ele, cada jogador só vê ao longe o que já visitou. Para o servidor enviar o terreno, seria preciso liberar `distant_horizons:msg` antes do login no EasyAuth.
+
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 26 mods e um pacote de recursos por link oficial, mais o nosso jar. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais e o Sounds só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 40 mods e dois pacotes de recursos por link oficial, mais o nosso jar, os jars de `mods-adaptados` e as configurações de `config-modpack`. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais e o Sounds só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
-3. Em Opções > Pacotes de recursos, ativar o Rainbow's Foliage.
+3. Em Opções > Pacotes de recursos, ativar o Rainbow's Foliage e o FA+Player. Sem o FA+Player, o Touch'n Motion não anima o personagem.
 4. Em Multijogador, conectar em `127.0.0.1`.
 5. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
 6. Para virar administrador, digitar `op SeuNome` no console do servidor.
@@ -98,3 +134,12 @@ O Twilight Forest não pode ser incluído por link, porque o formato não aceita
 - O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.
 - Os itens `aeternium` de Paladins e Rogues só existem com o mod BetterEnd.
 - Wizards, Paladins, Rogues, Archers, Runes, Better Combat e Simple Voice Chat têm todos os direitos reservados. No modpack, apontar para o download oficial em vez de copiar os arquivos.
+
+## Mods adaptados
+
+`mods-adaptados/kj-foliage` guarda o código do KJ Foliage 2.0.0, de Khaojee05, adaptado da 26.3 para a 26.2.
+- Origem: https://github.com/khaojee05/kj-foliage, commit `e2ba0ad`, pasta `mc-26.3`, licença LGPL-3.0-only. Manter os arquivos de licença e o código junto do jar.
+- As mudanças estão em `common/src/main/resources/ALTERACOES_KJFoliage.txt`, que também vai dentro do jar.
+- Compilar: `.\gradle.ps1 -p mods-adaptados/kj-foliage/fabric build`. Depois, copiar o jar de `fabric/build/libs` para `mods-adaptados`, sem o `-sources`.
+- O mod não tem tecla padrão, porque a original (G) já é usada pelo Open Parties and Claims. As configurações abrem com `/kjgrass gui` ou pelo botão no menu de pausa.
+- Ao mudar de versão do jogo, usar a versão oficial se houver.
