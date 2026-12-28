@@ -62,7 +62,9 @@ import org.joml.Vector3f;
  */
 public final class HolyAbilities {
 	private static final String EFFECT_TAG = "servidorsurvival_fx";
-	private static final int SWING_TICKS = 5;
+	/** A espada recua um pouco antes de cair. */
+	private static final int WINDUP_TICKS = 4;
+	private static final int SWING_TICKS = 10;
 	private static final double SLAM_LENGTH = 9;
 	private static final double SLAM_WIDTH = 1.8;
 	private static final Identifier ROOTED = id("holy_rooted");
@@ -169,7 +171,7 @@ public final class HolyAbilities {
 		Wings wings = new Wings(player, 1, 0.5f, 1.35);
 		int[] age = {0};
 		TASKS_TO_ADD.add(() -> {
-			if (++age[0] > 30 || !player.isAlive() || player.hasDisconnected()) {
+			if (++age[0] > 44 || !player.isAlive() || player.hasDisconnected()) {
 				wings.remove();
 				return false;
 			}
@@ -200,8 +202,16 @@ public final class HolyAbilities {
 				stance.wings().follow(41 + tick, false);
 			}
 
-			float progress = Math.min(1, (float) tick / SWING_TICKS);
-			sword.follow(player.getYRot(), HeldSword.DOWN * progress * progress);
+			if (tick <= SWING_TICKS) {
+				sword.follow(player.getYRot());
+			}
+
+			// Um movimento inteiro de cada vez: mandar a posição a cada tick deixava a queda tremida.
+			if (tick == 1) {
+				sword.swing(HeldSword.BACK, WINDUP_TICKS);
+			} else if (tick == WINDUP_TICKS) {
+				sword.swing(HeldSword.DOWN, SWING_TICKS - WINDUP_TICKS);
+			}
 
 			if (tick == SWING_TICKS && !over) {
 				slam(player);
@@ -295,7 +305,12 @@ public final class HolyAbilities {
 			stance.wings().follow(age, spell.equals("santuario"));
 
 			if (spell.equals("julgamento")) {
-				RAISED_SWORDS.computeIfAbsent(player.getUUID(), id -> new HeldSword(player)).follow(player.yBodyRot, 0);
+				RAISED_SWORDS.computeIfAbsent(player.getUUID(), id -> new HeldSword(player)).follow(player.yBodyRot);
+
+				// Anéis de luz se abrem aos pés durante a carga, um acima do outro.
+				if (age % 10 == 4) {
+					ring(player.level(), player.position().add(0, 0.15 + age % 20 * 0.03, 0), 1.6 + age * 0.03, 10);
+				}
 
 				if (age % 4 == 0) {
 					player.level().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 0.2, player.getZ(), 3, 1, 0.1, 1, 0.08);
@@ -512,7 +527,7 @@ public final class HolyAbilities {
 	private static Display.ItemDisplay sword(ServerLevel level, Vec3 position, float size, float yaw) {
 		Display.ItemDisplay display = display(level, position, "holy_sword");
 		display.setYRot(yaw);
-		transform(display, new Transformation(new Vector3f(), POINT_DOWN, new Vector3f(size, size, size * 0.65f), new Quaternionf()), 0);
+		transform(display, new Transformation(new Vector3f(0, size * 0.354f, 0), POINT_DOWN, new Vector3f(size, size, size * 0.65f), new Quaternionf()), 0);
 		level.addFreshEntity(display);
 		return display;
 	}
@@ -521,10 +536,9 @@ public final class HolyAbilities {
 	private static final class HeldSword {
 		/** Um pouco além de deitada, para a lâmina chegar ao chão. */
 		private static final float DOWN = 97;
+		private static final float BACK = -14;
 		private static final float SIZE = 6.8f;
 		private static final Quaternionf BLADE_UP = new Quaternionf().rotateY((float) Math.toRadians(65)).rotateZ((float) Math.toRadians(-45));
-		/** O cabo, na imagem já virada pelo jogo. */
-		private static final Vector3f GRIP = new Vector3f(0.25f, -0.25f, 0);
 
 		private final ServerPlayer player;
 		private final Display.ItemDisplay display;
@@ -539,29 +553,29 @@ public final class HolyAbilities {
 			sound(player, SoundEvents.BEACON_ACTIVATE, 1, 1.6f);
 		}
 
-		/** {@code angle} vai de 0, em pé, até {@link #DOWN}. */
-		void follow(float yaw, float angle) {
+		void follow(float yaw) {
 			Vec3 position = player.position();
 			display.setPos(position.x, position.y, position.z);
 			display.setYRot(yaw);
-			age++;
 
-			// Cresce durante a carga e depois só acompanha o golpe.
-			if (age == 2) {
+			// Cresce no começo da carga.
+			if (++age == 2) {
 				pose(0, 1, 14);
-			} else if (angle > 0) {
-				pose(angle, 1, 1);
 			}
+		}
+
+		/** {@code angle} vai de {@link #BACK} até {@link #DOWN}, e 0 é em pé. O cliente faz o caminho entre um e outro. */
+		void swing(float angle, int ticks) {
+			pose(angle, 1, ticks);
 		}
 
 		private void pose(float angle, float grown, int ticks) {
 			float radians = (float) Math.toRadians(angle);
 			float size = SIZE * grown;
 			Quaternionf rotation = new Quaternionf().rotateX(radians).mul(BLADE_UP);
-			// As mãos ficam a um braço de distância dos ombros.
+			// As mãos ficam a um braço de distância dos ombros. O cabo é o centro do modelo.
 			Vector3f hands = new Vector3f(0, 1.35f + 0.65f * (float) Math.cos(radians), 0.1f + 0.65f * (float) Math.sin(radians));
-			Vector3f offset = hands.sub(rotation.transform(new Vector3f(GRIP).mul(size)));
-			transform(display, new Transformation(offset, rotation, new Vector3f(size, size, size * 0.65f), new Quaternionf()), ticks);
+			transform(display, new Transformation(hands, rotation, new Vector3f(size, size, size * 0.65f), new Quaternionf()), ticks);
 		}
 
 		void remove() {
@@ -797,15 +811,14 @@ public final class HolyAbilities {
 		return display;
 	}
 
-	/** Pares de asas nas costas, como as do dragão: braço, mão dobrada no punho e pele entre os dedos. */
+	/** Pares de asas nas costas, como as do dragão: braço, meio e ponta, que se dobram nas emendas enquanto batem. */
 	private static final class Wings {
-		private static final float[] LIFT = {34, -6};
+		private static final String[] PARTS = {"arm", "mid", "tip"};
+		private static final float[] LIFT = {24, -20};
 		private static final float[] SCALE = {1, 0.8f};
-		/** O quanto a mão desce em relação ao braço, em graus. */
-		private static final float DROOP = -38;
-		// Em pixels do modelo, a partir do centro (8, 8, 8). Braço e mão têm 24 pixels de osso.
-		private static final Vector3f ROOT = new Vector3f(-16, 0, 0);
-		private static final Vector3f WRIST = new Vector3f(8, 0, 0);
+		/** Comprimento de cada parte, em blocos, com tamanho 1. */
+		private static final float PART = 24 / 16f;
+		private static final int STEP = 3;
 
 		private final double height;
 		private final ServerPlayer player;
@@ -817,15 +830,14 @@ public final class HolyAbilities {
 			this.size = size;
 			this.height = height;
 
-			for (int i = 0; i < pairs * 4; i++) {
-				String part = i % 2 == 0 ? "arm" : "hand";
-				Display.ItemDisplay piece = display(player.level(), behind(), "holy_wing_" + part + (i / 2 % 2 == 0 ? "_left" : "_right"));
+			for (int i = 0; i < pairs * 2 * PARTS.length; i++) {
+				Display.ItemDisplay piece = display(player.level(), behind(), "holy_wing_" + PARTS[i % PARTS.length] + (i / PARTS.length % 2 == 0 ? "_left" : "_right"));
 				piece.setYRot(player.yBodyRot);
-				pose(piece, i, 70, 50, 0);
-				player.level().addFreshEntity(piece);
 				pieces.add(piece);
 			}
 
+			pose(0, 0, 0);
+			pieces.forEach(player.level()::addFreshEntity);
 			sound(player, SoundEvents.ALLAY_AMBIENT_WITH_ITEM, 1, 0.6f);
 			sound(player, SoundEvents.ENDER_DRAGON_FLAP, 0.5f, 1.3f);
 		}
@@ -835,61 +847,52 @@ public final class HolyAbilities {
 			return player.position().add(Math.sin(yaw) * 0.17, height, -Math.cos(yaw) * 0.17);
 		}
 
-		void follow(int age, boolean flapping) {
+		void follow(int age, boolean strong) {
 			Vec3 position = behind();
-			int beat = flapping ? 10 : 20;
+			int beat = strong ? 20 : 24;
 
-			if (flapping && age % (beat * 2) == beat) {
+			for (Display.ItemDisplay piece : pieces) {
+				piece.setPos(position.x, position.y, position.z);
+				piece.setYRot(player.yBodyRot);
+			}
+
+			// Cada passo dura um tick a mais que o intervalo, para o movimento não parar entre um e outro.
+			if (age % STEP == 0) {
+				pose(Math.min(1, (age + STEP) / 9f), (float) (Math.PI * 2 * age / beat), STEP + 1);
+			}
+
+			if (age % beat == beat / 4) {
 				sound(player, SoundEvents.ENDER_DRAGON_FLAP, 0.35f, 1.4f);
 			}
 
-			for (int i = 0; i < pieces.size(); i++) {
-				Display.ItemDisplay piece = pieces.get(i);
-				piece.setPos(position.x, position.y, position.z);
-				piece.setYRot(player.yBodyRot);
-
-				// Abre ao aparecer e depois bate, com a ponta chegando um pouco depois do braço.
-				if (age == 2 || age > 2 && age % beat == 0) {
-					boolean closed = age > 2 && age / beat % 2 == 1;
-					float strength = flapping ? 1 : 0.35f;
-					pose(piece, i, closed ? 14 + 30 * strength : 14, closed ? 10 + 35 * strength : 0, age == 2 ? 6 : beat);
-				}
-			}
-
 			if (age % 3 == 0) {
-				player.level().sendParticles(GOLD, position.x, position.y + 0.4, position.z, 1, size * 1.6, size * 0.9, size * 1.6, 0);
+				player.level().sendParticles(GOLD, position.x, position.y + 0.4, position.z, 1, size * 2.2, size * 0.9, size * 2.2, 0);
 				player.level().sendParticles(ParticleTypes.END_ROD, position.x, position.y + 0.4, position.z, 1, size, size * 0.5, size, 0.01);
 			}
 		}
 
-		/** {@code fold} é o quanto o braço recua, e {@code bend} o quanto a mão recua além dele, em graus. */
-		private void pose(Display.ItemDisplay piece, int index, float fold, float bend, int ticks) {
-			int pair = index / 4;
-			// +1 é a asa do lado esquerdo do jogador, que fica no X positivo da imagem.
-			float side = index / 2 % 2 == 0 ? 1 : -1;
-			float length = size * SCALE[pair];
-			Quaternionf rotation = new Quaternionf()
-					.rotateY((float) Math.toRadians(side * fold))
-					.rotateZ((float) Math.toRadians(side * (LIFT[pair] - fold * 0.35f)));
-			Vector3f root = new Vector3f(side * 0.08f, -0.22f * pair, -0.05f * pair);
-			Vector3f offset;
+		/** {@code open} vai de 0, fechada, a 1. {@code beat} é o ponto da batida; o meio e a ponta chegam atrasados. */
+		private void pose(float open, float beat, int ticks) {
+			for (int first = 0; first < pieces.size(); first += PARTS.length) {
+				int pair = first / (PARTS.length * 2);
+				// +1 é a asa do lado esquerdo do jogador, que fica no X positivo da imagem.
+				float side = first / PARTS.length % 2 == 0 ? 1 : -1;
+				float length = size * SCALE[pair];
+				float phase = beat - pair * 0.7f;
+				Quaternionf rotation = new Quaternionf();
+				Vector3f joint = new Vector3f(side * 0.08f, -0.2f * pair, -0.05f * pair);
 
-			if (index % 2 == 0) {
-				offset = root.sub(rotation.transform(pixels(ROOT, side, length)));
-			} else {
-				Vector3f wrist = rotation.transform(pixels(new Vector3f(WRIST).sub(ROOT), side, length)).add(root);
-				rotation.rotateY((float) Math.toRadians(side * bend)).rotateZ((float) Math.toRadians(side * DROOP));
-				// Um fio atrás do braço, para as duas peles não brigarem no mesmo lugar.
-				offset = wrist.sub(rotation.transform(pixels(ROOT, side, length))).add(0, 0, -0.02f);
+				for (int part = 0; part < PARTS.length; part++) {
+					float wave = (float) Math.sin(phase - part * 0.9f);
+					float fold = part == 0 ? 16 + 10 * wave : 14 + 20 * wave;
+					// O meio e a ponta dobram só na linha da emenda, para a pele não se sobrepor nem abrir.
+					float lift = part == 0 ? LIFT[pair] + 20 * wave : 0;
+					rotation.rotateY((float) Math.toRadians(side * (fold + (1 - open) * 55)))
+							.rotateZ((float) Math.toRadians(side * lift));
+					transform(pieces.get(first + part), new Transformation(new Vector3f(joint), new Quaternionf(rotation), new Vector3f(length, length, length), new Quaternionf()), ticks);
+					joint.add(rotation.transform(new Vector3f(side * PART * length, 0, 0)));
+				}
 			}
-
-			transform(piece, new Transformation(offset, rotation, new Vector3f(length, length, length), new Quaternionf()), ticks);
-		}
-
-		/** Um ponto do modelo como ele aparece na imagem, que o jogo mostra virada de costas. */
-		private static Vector3f pixels(Vector3f point, float side, float length) {
-			// Asa do jogador à esquerda: o modelo é espelhado, então o X do ponto troca de sinal antes da virada.
-			return new Vector3f(side * point.x, point.y, -point.z).mul(length / 16);
 		}
 
 		void remove() {

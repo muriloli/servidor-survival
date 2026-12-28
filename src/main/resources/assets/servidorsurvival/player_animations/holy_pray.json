@@ -89,6 +89,14 @@
         "head": {
           "pitch": 28
         }
+      },
+      {
+        "tick": 6,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightItem": {
+          "pitch": 36
+        }
       }
     ]
   }
