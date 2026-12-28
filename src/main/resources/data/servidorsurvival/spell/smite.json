@@ -31,7 +31,7 @@
   "target": {
     "type": "AIM",
     "aim": {
-      "required": true,
+      "required": false,
       "sticky": true
     }
   },

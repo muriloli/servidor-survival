@@ -125,7 +125,7 @@
 	"spell.servidorsurvival.orbe_sagrado.name": "Orbe sagrado",
 	"spell.servidorsurvival.orbe_sagrado.description": "Esfera que fere inimigos e cura aliados.",
 	"spell.servidorsurvival.smite.name": "Smite",
-	"spell.servidorsurvival.smite.description": "Golpe de luz no alvo e em quem estiver perto.",
+	"spell.servidorsurvival.smite.description": "Golpe de luz onde você olhar.",
 	"servidorsurvival.screen.hud_level": "Nível %s",
 	"servidorsurvival.screen.level": "Nível %s de %s",
 	"servidorsurvival.screen.xp": "%s / %s XP",
