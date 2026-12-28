@@ -64,6 +64,27 @@ O que já foi feito está em `sistemas.md`.
 - Cada raridade é mais difícil que a anterior.
 
 - Portais anunciados: o servidor avisa quando surge uma masmorra das raridades mais altas, com a região aproximada.
+- Acontecem em dias e horários específicos: ver Agenda de eventos.
+
+### Agenda de eventos
+- Masmorras e eventos têm dia e hora marcados.
+- De vez em quando acontece um evento ao vivo inesperado, fora da agenda.
+- A definir: dias e horários, como avisar os jogadores e se o evento inesperado é sorteado pelo servidor ou iniciado por um administrador.
+
+### Reformulação das classes
+- Refazer as classes por completo. Hoje são seis: guerreiro, mago, curandeiro, armas pesadas, arqueiro e ladino.
+- Classe nova: atirador, que usa armas de fogo.
+- A definir: lista final, o que muda em cada classe, quais armas de fogo e de onde vem a munição.
+- Mexe também na árvore de habilidades, nos itens iniciais e nos grupos de armas da Forja.
+
+### Hordas contra a base
+- Hordas de monstros podem atacar a base dos jogadores.
+- A definir: quando acontecem, se atacam com o dono desligado, se quebram blocos ou o coração do clã e a recompensa por defender.
+
+### Dragões
+- Entram como boss, não como criatura que se encontra solta pelo mapa.
+- Não podem ser domados nem usados pelo jogador.
+- A definir: onde e quando aparecem, quantos tipos, a recompensa e se um deles vira o boss mundial.
 
 ### Títulos e conquistas
 - Conquistas que dão títulos ao jogador.
@@ -101,4 +122,3 @@ O que já foi feito está em `sistemas.md`.
 
 ### Outros
 - Rebirth.
-- Lista final de classes.
