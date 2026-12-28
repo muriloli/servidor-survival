@@ -24,6 +24,19 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
 
+## Nuvens e clima do céu
+- **Onde liga**: opção Nuvens em Elaboradas. Em Rápidas ou Desligadas, o jogo fica como o original, com as nuvens em bloco e a cor normal do céu.
+- **Climas**: limpo, chuva fraca, chuva forte, tempestade, neve, nevasca e tempestade de areia. Mudam as nuvens e a cor do céu e do horizonte. Não mudam a visibilidade, os monstros nem o dano.
+- **Céu fechado**: fora do céu limpo, um teto contínuo e ondulado tapa o céu inteiro e desce até o horizonte, com nuvens baixas passando mais rápido embaixo dele. O horizonte fica da cor das nuvens.
+- **Horizonte**: com céu limpo, nuvens grandes nascem ao longe, perto do nível do mar, para não sobrar vazio.
+- **Movimento**: o vento leva as nuvens para oeste a 4 blocos por segundo. As baixas de chuva vão ao dobro disso, e as do horizonte, à metade.
+- **Quando aparecem**: o Minecraft só tem chuva e trovoada. A força da chuva sai do tempo do mundo, então é igual para todos. No frio, a chuva fraca vira neve, e a forte ou com trovoada vira nevasca. No deserto e no ermo, vira tempestade de areia.
+- **Ver um clima**: `/nuvens tempestade` (ou `limpo`, `chuva-fraca`, `chuva-forte`, `neve`, `nevasca`, `tempestade-de-areia`) muda só o seu céu. `/nuvens auto` volta ao normal.
+- **Cores e quantidade**: ficam em `CloudWeather.java`. Tamanho, altura, vento e distância entre nuvens, em `CloudField.java`. As ondas do teto de chuva, em `clouds.vsh`.
+- **Modelos**: são 42 de tempo bom, 8 baixos de chuva e a placa do teto, feitos por `python scripts/nuvens/gerar.py` (precisa de numpy, scipy e numba), que grava `clouds.bin.gz`.
+- **Peso medido** em 1920 x 1080 com uma RX 6750 XT, por quadro: cerca de 0,6 ms em todos os climas. As originais gastam 0,1 ms.
+- **Outros mods**: testado com Sodium 0.9.4 e Distant Horizons 3.5.0. Enquanto as nossas nuvens estão ligadas, o mod desliga as do Distant Horizons, que apareceriam por cima.
+
 ## Administração
 | Comando | Efeito |
 |---|---|

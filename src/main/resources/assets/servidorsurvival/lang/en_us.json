@@ -239,5 +239,14 @@
 	"servidorsurvival.dimension.minecraft.the_nether": "Nether",
 	"servidorsurvival.dimension.minecraft.the_end": "The End",
 	"servidorsurvival.dimension.twilightforest.twilight_forest": "Twilight Forest",
-	"servidorsurvival.dimension.servidorsurvival.warden_depths": "Profundezas do Warden"
+	"servidorsurvival.dimension.servidorsurvival.warden_depths": "Profundezas do Warden",
+	"servidorsurvival.clouds.preview": "Mostrando o céu de: %s. Só você vê. Use /nuvens auto para voltar ao clima do mundo",
+	"servidorsurvival.clouds.auto": "As nuvens voltaram a seguir o clima do mundo",
+	"servidorsurvival.clouds.clear": "tempo limpo",
+	"servidorsurvival.clouds.light_rain": "chuva fraca",
+	"servidorsurvival.clouds.heavy_rain": "chuva forte",
+	"servidorsurvival.clouds.thunderstorm": "tempestade",
+	"servidorsurvival.clouds.snow": "neve",
+	"servidorsurvival.clouds.blizzard": "nevasca",
+	"servidorsurvival.clouds.sandstorm": "tempestade de areia"
 }
