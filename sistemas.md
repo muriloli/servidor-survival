@@ -84,6 +84,13 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 - O ícone de cada habilidade vem do primeiro bônus dela, em `SkillIcons`. Um bônus sem ícone aparece como estrela do Nether.
 - As imagens em `textures/gui/skills` foram criadas para este mod.
 
+## Clérigo
+- Com o livro sagrado no inventário há o botão **Árvore do Clérigo**; com ele equipado, a aba **Clérigo**.
+- **Aura de cura**: agachado, cura meio coração seu e do clã a cada 3 s, num raio de 6 blocos.
+- Caminho de ataque: **Smite**, **Orbe sagrado**, **Pulso sagrado** e, no fim, **Ira divina**. As magias entram no livro equipado e se lançam com a varinha ou o cajado, nas teclas 2, 3 e 4, sem gastar runas.
+- Num servidor já criado, copiar o `skills.json` novo para `servidor-local/config/servidorsurvival`.
+- Falta testar com outro jogador: quem as magias consideram aliado segue o Spell Engine, não os clãs.
+
 ## Instalação e backup
 | Comando | Efeito |
 |---|---|

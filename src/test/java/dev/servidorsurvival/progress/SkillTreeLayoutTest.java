@@ -66,8 +66,10 @@ class SkillTreeLayoutTest {
 
 		for (SkillBranch branch : skills.branches()) {
 			List<SkillTreeLayout.Spot> spots = layout.spots().stream().filter(spot -> spot.node().branch().equals(branch.id())).toList();
-			assertEquals(2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.MASTER).count(), branch.id());
-			assertEquals(branch.classId() == null ? 3 : 2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.NOTABLE).count(), branch.id());
+			// O Curandeiro tem um terceiro caminho, o de ataque, com o próprio final.
+			int attackPath = branch.id().equals("curandeiro") ? 1 : 0;
+			assertEquals(2 + attackPath, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.MASTER).count(), branch.id());
+			assertEquals((branch.classId() == null ? 3 : 2) + attackPath, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.NOTABLE).count(), branch.id());
 		}
 	}
 

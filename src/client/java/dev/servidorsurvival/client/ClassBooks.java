@@ -1,5 +1,6 @@
 package dev.servidorsurvival.client;
 
+import dev.servidorsurvival.player.HolySpells;
 import eu.pb4.trinkets.api.TrinketsApi;
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public final class ClassBooks {
 	public record ClassBook(String pool, String branch, String key) {
 	}
 
-	private static final List<ClassBook> BOOKS = List.of(new ClassBook("paladins:spell_book/priest", "curandeiro", "clergy"));
+	private static final List<ClassBook> BOOKS = List.of(new ClassBook(HolySpells.PRIEST_BOOK, "curandeiro", "clergy"));
 
 	// Sem os mods de magia (testes automáticos e ambiente de desenvolvimento) não existe livro, e as classes deles não podem ser tocadas.
 	private static final boolean AVAILABLE = FabricLoader.getInstance().isModLoaded("spell_engine") && FabricLoader.getInstance().isModLoaded("trinkets");
