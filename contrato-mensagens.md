@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 4 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 5 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -25,10 +25,14 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 | `BuyStatus` | `statusId` | Comprar um nível de status |
 | `UnlockSkill` | `skillId` | Liberar uma habilidade |
 | `ChooseClass` | `classId` | Escolher a classe |
+| `ForgeWeapon` | `slot`, `item`, `level`, `power` | Forjar a arma da barra para o nível seguinte com o poder escolhido |
+| `ForgeMotion` | `slot`, `item`, `motion` | Trocar qual poder dá o movimento da aura |
 | `DeliverQuest` | `questId`, `period` | Entregar os itens que a quest pede |
 | `ContractSearch` | `onlyOwn`, `page` | Página de contratos |
 | `ContractCreate` | `item`, `count`, `reward` | Publicar um contrato |
 | `ContractFulfill`, `ContractCancel` | `contractId` | Entregar os itens ou cancelar |
+
+Em `ForgeWeapon`, `level` é o nível que a tela mostrou: se a arma já mudou, o servidor recusa em vez de cobrar de novo.
 
 O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente manda só o número do anúncio.
 

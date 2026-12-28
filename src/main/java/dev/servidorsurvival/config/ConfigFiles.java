@@ -27,7 +27,8 @@ public final class ConfigFiles {
 				read(directory, "clans.json", ClanRules.class),
 				read(directory, "season.json", SeasonRules.class),
 				read(directory, "teleport.json", TeleportRules.class),
-				read(directory, "contracts.json", ContractRules.class));
+				read(directory, "contracts.json", ContractRules.class),
+				read(directory, "forge.json", ForgeRules.class));
 	}
 
 	public static MapRules loadMap(Path directory) throws IOException {

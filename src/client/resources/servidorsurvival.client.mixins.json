@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "dev.servidorsurvival.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientPacketListenerMixin",
+		"GuiGraphicsExtractorAccessor",
+		"ItemModelResolverMixin",
+		"ItemStackRenderStateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -2,6 +2,8 @@ package dev.servidorsurvival.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
+import dev.servidorsurvival.client.aura.ForgeStage;
+import dev.servidorsurvival.client.aura.HandAuras;
 import dev.servidorsurvival.client.screen.ProfileHud;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.network.HelloPayload;
@@ -20,6 +22,9 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 				(payload, context) -> context.responseSender().sendPacket(new HelloReplyPayload(ModPayloads.PROTOCOL_VERSION)));
 		ClientState.register();
 		ProfileHud.register();
+		HandAuras.register();
+		ForgeStage.register();
+		ForgeTooltip.register();
 
 		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R,
 				KeyMapping.Category.register(ServidorSurvival.id("main"))));

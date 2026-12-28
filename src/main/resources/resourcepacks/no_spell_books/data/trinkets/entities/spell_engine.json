@@ -1,0 +1,4 @@
+{
+	"entities": ["player"],
+	"slots": ["spell/trinket", "misc/quiver", "chest/necklace", "hand/ring"]
+}

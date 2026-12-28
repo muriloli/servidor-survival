@@ -7,7 +7,7 @@ import java.util.stream.Stream;
 
 /** Todos os números do jogo. O servidor lê dos arquivos e envia ao cliente, que só usa para exibir. */
 public record GameConfig(Economy economy, Progression progression, Statuses statuses, Skills skills, Classes classes, Quests quests, ClanRules clans, SeasonRules season,
-		TeleportRules teleport, ContractRules contracts) {
+		TeleportRules teleport, ContractRules contracts, ForgeRules forge) {
 	public record Statuses(List<StatusDefinition> statuses) {
 		public Statuses {
 			statuses = Checks.copy(statuses);

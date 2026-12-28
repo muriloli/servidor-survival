@@ -59,7 +59,11 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
 - Teleporte de clã: chega ao colega depois de 5 s e é recusado ao mover, em combate, em recarga e em dimensão fechada.
 - Árvore de 112 habilidades: os 151 bônus de atributo chegam ao personagem com o valor certo, inclusive os de magia e de arco, e os totais batem nas seis classes. Escalador sobe um bloco sem pular, e Prazo longo leva o anúncio de 72 h para 96 h.
+- Forja: todas as armas de Wizards, Paladins, Rogues e Archers entram em um grupo, e os oito grupos recebem o bônus de 30% e as magias escolhidas. A barra do Spell Engine mostra as magias, e o Sopro de fogo escolhido na Forja foi lançado pela tecla 2 e tirou vida de um monstro. O rastro do golpe aparece com o Better Combat.
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
+- Livros de magia: sem receita da mesa, sem espaço de livro, sem conquistas dele e nenhum pergaminho em 200 baús do deserto (eram 43). A mesa colocada não abre, e um livro antigo na mão não soma magia ao cajado.
+
+Para repetir o teste da Forja com os mods, copiar os `.jar` da RPG Series, do Better Combat e das dependências para `build/mods-rpg` e rodar `runClientGameTest` com `JAVA_TOOL_OPTIONS` igual a `"-Dfabric.addMods=<caminho da pasta>"`.
 
 ## Teste dos mods visuais e de som
 Servidor e cliente separados, montados a partir do `.mrpack`, com todos os mods. O jogo abre, entra no servidor e não trava.

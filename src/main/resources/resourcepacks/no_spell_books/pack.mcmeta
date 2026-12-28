@@ -1,0 +1,23 @@
+{
+	"pack": {
+		"min_format": 101,
+		"max_format": [101, 1],
+		"description": "Tira os livros de magia: as magias vêm da Forja."
+	},
+	"filter": {
+		"block": [
+			{
+				"namespace": "spell_engine",
+				"path": "recipe/spell_binding_table\\.json"
+			},
+			{
+				"namespace": "rpg_series",
+				"path": "advancement/(classes|path_choose_.*|spell_novice_.*|spell_master_.*|spell_cast_.*)\\.json"
+			},
+			{
+				"namespace": "trinkets",
+				"path": "(entities/spell_engine|slots/spell/(book|scroll)|tags/item/spell/(book|scroll))\\.json"
+			}
+		]
+	}
+}

@@ -45,6 +45,8 @@ class PayloadCodecTest {
 		assertRoundTrip(ClientPayloads.ContractCreate.CODEC, new ClientPayloads.ContractCreate(DIAMOND, 128, 900));
 		assertRoundTrip(ClientPayloads.ContractFulfill.CODEC, new ClientPayloads.ContractFulfill(9));
 		assertRoundTrip(ClientPayloads.ContractCancel.CODEC, new ClientPayloads.ContractCancel(9));
+		assertRoundTrip(ClientPayloads.ForgeWeapon.CODEC, new ClientPayloads.ForgeWeapon(4, DIAMOND, 1, "mao_leve"));
+		assertRoundTrip(ClientPayloads.ForgeMotion.CODEC, new ClientPayloads.ForgeMotion(4, DIAMOND, 5));
 		assertRoundTrip(ServerPayloads.ContractPage.CODEC, new ServerPayloads.ContractPage(
 				List.of(new ServerPayloads.ContractEntry(9, "Ana", true, DIAMOND, 128, 900, 60)), 0, 1));
 	}

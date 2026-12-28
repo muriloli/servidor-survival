@@ -1,0 +1,10 @@
+{
+	"school": "spell_power:arcane",
+	"type": "MODIFIER",
+	"modifiers": [
+		{
+			"spell_pattern": ".*",
+			"cooldown_duration_deduct": 0.5
+		}
+	]
+}

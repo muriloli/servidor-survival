@@ -1,0 +1,215 @@
+{
+	"levels": [
+		{"bonusPercent": 3, "price": 200, "level": 10, "source": "Overworld"},
+		{"bonusPercent": 6, "price": 600, "level": 15, "source": "Nether"},
+		{"bonusPercent": 10, "price": 1500, "level": 25, "source": "Profundezas do Warden"},
+		{"bonusPercent": 15, "price": 3000, "level": 40, "source": "Twilight e guardiões"},
+		{"bonusPercent": 22, "price": 6000, "level": 55, "source": "The End"},
+		{"bonusPercent": 30, "price": 10000, "level": 65, "source": "Chefes na última semana"}
+	],
+	"weapons": [
+		{
+			"id": "arqueiro",
+			"items": ["#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow", "minecraft:bow", "minecraft:crossbow"],
+			"bonusName": "de dano à distância",
+			"bonusAttributes": ["ranged_weapon:damage"],
+			"choices": [
+				["saque_leve", "pes_leves", "mira_firme"],
+				["power_shot", "entangling_roots"],
+				["flecha_brasa", "flecha_gelada", "flecha_venenosa"],
+				["barrage", "spirit_wolf"],
+				["tiro_duplo", "olho_mortal", "arco_voltaico"],
+				["rain_of_arrows", "magic_arrow"]
+			]
+		},
+		{
+			"id": "sacerdote",
+			"items": ["#rpg_series:weapon_type/healing_staff", "#rpg_series:weapon_type/healing_wand"],
+			"bonusName": "de poder de cura",
+			"bonusAttributes": ["spell_power:healing"],
+			"choices": [
+				["foco", "mente_firme", "reserva"],
+				["holy_beam", "levitate"],
+				["brasa_viva", "manto_frio", "faisca"],
+				["circle_of_healing", "penance"],
+				["eco", "sobrecarga", "fenix"],
+				["barrier", "lightwell"]
+			]
+		},
+		{
+			"id": "fogo",
+			"items": ["wizards:staff*fire", "wizards:wand*fire"],
+			"bonusName": "de poder de fogo",
+			"bonusAttributes": ["spell_power:fire"],
+			"choices": [
+				["foco", "mente_firme", "reserva"],
+				["fire_breath", "fire_slash"],
+				["brasa_viva", "manto_frio", "faisca"],
+				["fire_meteor", "fire_storm"],
+				["eco", "sobrecarga", "fenix"],
+				["fire_wall", "fire_hydra"]
+			]
+		},
+		{
+			"id": "gelo",
+			"items": ["wizards:staff*frost", "wizards:wand*frost"],
+			"bonusName": "de poder de gelo",
+			"bonusAttributes": ["spell_power:frost"],
+			"choices": [
+				["foco", "mente_firme", "reserva"],
+				["frost_nova", "frost_spikes"],
+				["brasa_viva", "manto_frio", "faisca"],
+				["frost_shield", "frost_lance"],
+				["eco", "sobrecarga", "fenix"],
+				["frost_blizzard", "frost_elemental"]
+			]
+		},
+		{
+			"id": "arcano",
+			"items": ["#rpg_series:weapon_type/damage_staff", "#rpg_series:weapon_type/damage_wand"],
+			"bonusName": "de poder mágico",
+			"bonusAttributes": ["spell_power:arcane", "spell_power:fire", "spell_power:frost"],
+			"choices": [
+				["foco", "mente_firme", "reserva"],
+				["arcane_missile", "arcane_explosion"],
+				["brasa_viva", "manto_frio", "faisca"],
+				["arcane_beam", "arcane_barrage"],
+				["eco", "sobrecarga", "fenix"],
+				["arcane_blink", "arcane_evocation"]
+			]
+		},
+		{
+			"id": "ladino",
+			"items": ["#rpg_series:weapon_type/dagger", "#rpg_series:weapon_type/sickle"],
+			"bonusName": "de dano",
+			"bonusAttributes": ["minecraft:attack_damage"],
+			"choices": [
+				["mao_leve", "mao_pesada", "mao_firme"],
+				["slice_and_dice", "shock_powder"],
+				["sede", "brasa", "geada"],
+				["shadow_step", "bear_trap"],
+				["carrasco", "revide", "trovao"],
+				["vanish", "mutilate"]
+			]
+		},
+		{
+			"id": "paladino",
+			"items": ["#rpg_series:weapon_type/claymore", "#rpg_series:weapon_type/hammer", "#rpg_series:weapon_type/mace"],
+			"bonusName": "de dano",
+			"bonusAttributes": ["minecraft:attack_damage", "spell_power:healing"],
+			"choices": [
+				["mao_leve", "mao_pesada", "mao_firme"],
+				["flash_heal", "blessed_strikes"],
+				["sede", "brasa", "geada"],
+				["divine_protection", "judgement"],
+				["carrasco", "revide", "trovao"],
+				["battle_banner", "immolation"]
+			]
+		},
+		{
+			"id": "guerreiro",
+			"items": ["#minecraft:swords", "#minecraft:axes", "#minecraft:spears", "#rpg_series:weapon_type/double_axe", "#rpg_series:weapon_type/glaive", "#rpg_series:weapon_type/spear", "minecraft:mace", "minecraft:trident"],
+			"bonusName": "de dano",
+			"bonusAttributes": ["minecraft:attack_damage"],
+			"choices": [
+				["mao_leve", "mao_pesada", "mao_firme"],
+				["throw", "throw_net"],
+				["sede", "brasa", "geada"],
+				["charge", "shout"],
+				["carrasco", "revide", "trovao"],
+				["last_stand", "mortal_strike"]
+			]
+		}
+	],
+	"powers": [
+		{"id": "mao_leve", "name": "Mão leve", "description": "+5% de velocidade de ataque", "motion": "WIND", "effect": {"attribute": "minecraft:attack_speed", "operation": "add_multiplied_total", "amount": 0.05}},
+		{"id": "mao_pesada", "name": "Mão pesada", "description": "Cada golpe empurra mais longe", "motion": "WEIGHT", "effect": {"attribute": "minecraft:attack_knockback", "operation": "add_value", "amount": 0.6}},
+		{"id": "mao_firme", "name": "Mão firme", "description": "10% de chance de dano 50% maior", "motion": "EDGE", "trigger": "CRITICAL", "chance": 0.1, "amount": 0.5},
+		{"id": "sede", "name": "Sede", "description": "Cura 8% do dano causado", "motion": "BLOOD", "trigger": "LIFESTEAL", "amount": 0.08, "limit": 2},
+		{"id": "brasa", "name": "Brasa", "description": "Queima por 3 segundos", "motion": "FIRE", "trigger": "BURN", "amount": 3},
+		{"id": "geada", "name": "Geada", "description": "Deixa o alvo lento por 2 segundos", "motion": "FROST", "trigger": "SLOW", "amount": 2},
+		{"id": "carrasco", "name": "Carrasco", "description": "+25% de dano em alvo com menos de 30% da vida", "motion": "SHADOW", "trigger": "EXECUTE", "amount": 0.25, "limit": 0.3},
+		{"id": "revide", "name": "Revide", "description": "+30% de dano por 4 segundos após bloquear", "motion": "EDGE", "trigger": "REVENGE", "amount": 0.3, "limit": 4},
+		{"id": "trovao", "name": "Trovão", "description": "12% de chance de um raio cair no alvo", "motion": "SPARK", "trigger": "LIGHTNING", "chance": 0.12, "amount": 6},
+		{"id": "saque_leve", "name": "Saque leve", "description": "+5% de velocidade do arco", "motion": "WIND", "effect": {"attribute": "ranged_weapon:haste", "operation": "add_multiplied_base", "amount": 0.05}},
+		{"id": "pes_leves", "name": "Pés leves", "description": "+3% de velocidade de movimento", "motion": "WIND", "effect": {"attribute": "minecraft:movement_speed", "operation": "add_multiplied_base", "amount": 0.03}},
+		{"id": "mira_firme", "name": "Mira firme", "description": "10% de chance de dano 50% maior", "motion": "EDGE", "trigger": "CRITICAL", "chance": 0.1, "amount": 0.5},
+		{"id": "flecha_brasa", "name": "Flecha em brasa", "description": "Queima por 3 segundos", "motion": "FIRE", "trigger": "BURN", "amount": 3},
+		{"id": "flecha_gelada", "name": "Flecha gelada", "description": "Deixa o alvo lento por 2 segundos", "motion": "FROST", "trigger": "SLOW", "amount": 2},
+		{"id": "flecha_venenosa", "name": "Flecha venenosa", "description": "Envenena por 4 segundos", "motion": "BUBBLES", "trigger": "POISON", "amount": 4},
+		{"id": "tiro_duplo", "name": "Tiro duplo", "description": "15% de chance de uma segunda flecha", "motion": "EDGE", "trigger": "DOUBLE_SHOT", "chance": 0.15},
+		{"id": "olho_mortal", "name": "Olho mortal", "description": "+25% de dano em alvo a mais de 20 blocos", "motion": "SHADOW", "trigger": "LONG_SHOT", "amount": 0.25, "limit": 20},
+		{"id": "arco_voltaico", "name": "Arco voltaico", "description": "35% do dano salta para outro monstro", "motion": "SPARK", "trigger": "CHAIN", "amount": 0.35, "limit": 6},
+		{"id": "foco", "name": "Foco", "description": "+5% de velocidade das magias", "motion": "WIND", "effect": {"attribute": "spell_power:haste", "operation": "add_multiplied_base", "amount": 0.05}},
+		{"id": "mente_firme", "name": "Mente firme", "description": "+5% de chance de crítico das magias", "motion": "EDGE", "effect": {"attribute": "spell_power:critical_chance", "operation": "add_multiplied_base", "amount": 0.05}},
+		{"id": "reserva", "name": "Reserva", "description": "Recargas meio segundo mais curtas", "motion": "LETTERS", "spell": "servidorsurvival:reserva"},
+		{"id": "brasa_viva", "name": "Brasa viva", "description": "Queima por 4 segundos", "motion": "FIRE", "trigger": "BURN", "amount": 4},
+		{"id": "manto_frio", "name": "Manto frio", "description": "Menos dano por 3 segundos ao conjurar", "motion": "FROST", "spell": "servidorsurvival:manto_frio"},
+		{"id": "faisca", "name": "Faísca", "description": "30% do dano salta para outro monstro", "motion": "SPARK", "trigger": "CHAIN", "amount": 0.3, "limit": 6},
+		{"id": "eco", "name": "Eco", "description": "15% de chance de zerar as recargas", "motion": "LETTERS", "spell": "servidorsurvival:eco"},
+		{"id": "sobrecarga", "name": "Sobrecarga", "description": "+20% de dano em alvo com metade da vida", "motion": "WEIGHT", "trigger": "EXECUTE", "amount": 0.2, "limit": 0.5},
+		{"id": "fenix", "name": "Fênix", "description": "Cura 10% do dano mágico", "motion": "FIRE", "trigger": "LIFESTEAL", "amount": 0.1, "limit": 2},
+		{"id": "power_shot", "name": "Tiro poderoso", "description": "Uma flecha reforçada", "motion": "WEIGHT", "spell": "archers:power_shot"},
+		{"id": "entangling_roots", "name": "Raízes", "description": "Prende o alvo no chão", "motion": "BUBBLES", "spell": "archers:entangling_roots"},
+		{"id": "barrage", "name": "Rajada", "description": "Várias flechas seguidas", "motion": "WIND", "spell": "archers:barrage"},
+		{"id": "spirit_wolf", "name": "Matilha de lobos", "description": "Invoca lobos espirituais", "motion": "SHADOW", "spell": "archers:spirit_wolf"},
+		{"id": "rain_of_arrows", "name": "Chuva de flechas", "description": "Flechas caem em uma área", "motion": "FROST", "spell": "archers:rain_of_arrows"},
+		{"id": "magic_arrow", "name": "Flecha mágica", "description": "Uma flecha de puro poder", "motion": "LETTERS", "spell": "archers:magic_arrow"},
+		{"id": "holy_beam", "name": "Luz sagrada", "description": "Feixe que cura ou fere", "motion": "EDGE", "spell": "paladins:holy_beam"},
+		{"id": "levitate", "name": "Levitação", "description": "Flutua por alguns segundos", "motion": "WIND", "spell": "paladins:levitate"},
+		{"id": "circle_of_healing", "name": "Círculo de cura", "description": "Cura todos em volta", "motion": "BUBBLES", "spell": "paladins:circle_of_healing"},
+		{"id": "penance", "name": "Penitência", "description": "Rajada de luz", "motion": "SPARK", "spell": "paladins:penance"},
+		{"id": "barrier", "name": "Barreira", "description": "Cúpula que protege o grupo", "motion": "WEIGHT", "spell": "paladins:barrier"},
+		{"id": "lightwell", "name": "Poço de luz", "description": "Fonte que cura quem chega perto", "motion": "BUBBLES", "spell": "paladins:lightwell"},
+		{"id": "fire_breath", "name": "Sopro de fogo", "description": "Chamas à sua frente", "motion": "FIRE", "spell": "wizards:fire_breath"},
+		{"id": "fire_slash", "name": "Corte flamejante", "description": "Uma onda de fogo", "motion": "FIRE", "spell": "wizards:fire_slash"},
+		{"id": "fire_meteor", "name": "Meteoro", "description": "Cai sobre o alvo", "motion": "WEIGHT", "spell": "wizards:fire_meteor"},
+		{"id": "fire_storm", "name": "Tempestade de fogo", "description": "Fogo em uma área", "motion": "FIRE", "spell": "wizards:fire_storm"},
+		{"id": "fire_wall", "name": "Muralha de chamas", "description": "Uma barreira de fogo", "motion": "FIRE", "spell": "wizards:fire_wall"},
+		{"id": "fire_hydra", "name": "Hidra de fogo", "description": "Invoca uma hidra", "motion": "SHADOW", "spell": "wizards:fire_hydra"},
+		{"id": "frost_nova", "name": "Nova de gelo", "description": "Congela quem está perto", "motion": "FROST", "spell": "wizards:frost_nova"},
+		{"id": "frost_spikes", "name": "Espinhos de gelo", "description": "Espinhos saem do chão", "motion": "FROST", "spell": "wizards:frost_spikes"},
+		{"id": "frost_shield", "name": "Escudo de gelo", "description": "Protege e deixa lento", "motion": "WEIGHT", "spell": "wizards:frost_shield"},
+		{"id": "frost_lance", "name": "Lança de gelo", "description": "Dano alto em um alvo", "motion": "EDGE", "spell": "wizards:frost_lance"},
+		{"id": "frost_blizzard", "name": "Nevasca", "description": "Gelo cai em uma área", "motion": "FROST", "spell": "wizards:frost_blizzard"},
+		{"id": "frost_elemental", "name": "Elemental de gelo", "description": "Invoca um elemental", "motion": "SHADOW", "spell": "wizards:frost_elemental"},
+		{"id": "arcane_missile", "name": "Mísseis arcanos", "description": "Seguem o alvo", "motion": "LETTERS", "spell": "wizards:arcane_missile"},
+		{"id": "arcane_explosion", "name": "Detonação arcana", "description": "Explode à sua volta", "motion": "WEIGHT", "spell": "wizards:arcane_explosion"},
+		{"id": "arcane_beam", "name": "Feixe arcano", "description": "Raio contínuo", "motion": "SPARK", "spell": "wizards:arcane_beam"},
+		{"id": "arcane_barrage", "name": "Rajada arcana", "description": "Vários disparos", "motion": "LETTERS", "spell": "wizards:arcane_barrage"},
+		{"id": "arcane_blink", "name": "Piscar", "description": "Teleporte curto", "motion": "WIND", "spell": "wizards:arcane_blink"},
+		{"id": "arcane_evocation", "name": "Evocação", "description": "Recupera seu poder", "motion": "LETTERS", "spell": "wizards:arcane_evocation"},
+		{"id": "slice_and_dice", "name": "Corta e pica", "description": "Golpes cada vez mais fortes", "motion": "BLOOD", "spell": "rogues:slice_and_dice"},
+		{"id": "shock_powder", "name": "Pó de choque", "description": "Atordoa quem está perto", "motion": "SPARK", "spell": "rogues:shock_powder"},
+		{"id": "shadow_step", "name": "Passo nas sombras", "description": "Surge atrás do alvo", "motion": "SHADOW", "spell": "rogues:shadow_step"},
+		{"id": "bear_trap", "name": "Armadilha de urso", "description": "Prende quem pisar", "motion": "WEIGHT", "spell": "rogues:bear_trap"},
+		{"id": "vanish", "name": "Desaparecer", "description": "Some da vista dos inimigos", "motion": "SHADOW", "spell": "rogues:vanish"},
+		{"id": "mutilate", "name": "Mutilar", "description": "Golpe com as duas lâminas", "motion": "BLOOD", "spell": "rogues:mutilate"},
+		{"id": "flash_heal", "name": "Cura rápida", "description": "Cura na hora", "motion": "EDGE", "spell": "paladins:flash_heal"},
+		{"id": "blessed_strikes", "name": "Golpes abençoados", "description": "Ataques com poder sagrado", "motion": "FIRE", "spell": "paladins:blessed_strikes"},
+		{"id": "divine_protection", "name": "Proteção divina", "description": "Reduz o dano recebido", "motion": "WEIGHT", "spell": "paladins:divine_protection"},
+		{"id": "judgement", "name": "Julgamento", "description": "Martelo sagrado sobre o alvo", "motion": "SPARK", "spell": "paladins:judgement"},
+		{"id": "battle_banner", "name": "Bandeira de batalha", "description": "Fortalece os aliados em volta", "motion": "WIND", "spell": "paladins:battle_banner"},
+		{"id": "immolation", "name": "Imolação", "description": "Queima os inimigos em volta", "motion": "FIRE", "spell": "paladins:immolation"},
+		{"id": "throw", "name": "Arremesso", "description": "Lança a arma no inimigo", "motion": "WIND", "spell": "rogues:throw"},
+		{"id": "throw_net", "name": "Lançar rede", "description": "Prende o alvo", "motion": "BUBBLES", "spell": "rogues:throw_net"},
+		{"id": "charge", "name": "Carga", "description": "Avança contra o inimigo", "motion": "SPARK", "spell": "rogues:charge"},
+		{"id": "shout", "name": "Grito desmoralizante", "description": "Enfraquece quem está perto", "motion": "WEIGHT", "spell": "rogues:shout"},
+		{"id": "last_stand", "name": "Última resistência", "description": "Segura a luta quando a vida cai", "motion": "WEIGHT", "spell": "rogues:last_stand"},
+		{"id": "mortal_strike", "name": "Golpe mortal", "description": "Um golpe devastador", "motion": "BLOOD", "spell": "rogues:mortal_strike"}
+	],
+	"drops": [
+		{"tier": "COMMON", "target": "#monsters", "dimension": "minecraft:overworld", "chance": 0.01, "week": 1},
+		{"tier": "UNCOMMON", "target": "#monsters", "dimension": "minecraft:the_nether", "chance": 0.008, "week": 1},
+		{"tier": "RARE", "target": "#monsters", "dimension": "servidorsurvival:warden_depths", "chance": 0.01, "week": 1},
+		{"tier": "EPIC", "target": "#monsters", "dimension": "twilightforest:twilight_forest", "chance": 0.006, "week": 1},
+		{"tier": "EPIC", "target": "minecraft:elder_guardian", "chance": 0.5, "week": 1},
+		{"tier": "EPIC", "target": "minecraft:evoker", "chance": 0.05, "week": 1},
+		{"tier": "LEGENDARY", "target": "minecraft:enderman", "dimension": "minecraft:the_end", "chance": 0.003, "week": 1},
+		{"tier": "LEGENDARY", "target": "minecraft:shulker", "dimension": "minecraft:the_end", "chance": 0.03, "week": 1},
+		{"tier": "LEGENDARY", "target": "minecraft:ender_dragon", "chance": 1, "week": 1},
+		{"tier": "MYTHIC", "target": "minecraft:warden", "chance": 0.25, "week": 6},
+		{"tier": "MYTHIC", "target": "minecraft:wither", "chance": 0.5, "week": 6},
+		{"tier": "MYTHIC", "target": "minecraft:ender_dragon", "chance": 1, "week": 6}
+	]
+}

@@ -8,6 +8,7 @@ import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.forge.ForgeService;
 import dev.servidorsurvival.site.SiteService;
 import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.network.ClientPayloads;
@@ -70,6 +71,7 @@ public final class ServidorSurvival implements ModInitializer {
 		ClanService.register();
 		SeasonService.register();
 		ContractService.register();
+		ForgeService.register();
 		SiteService.register();
 		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {

@@ -32,24 +32,24 @@ import org.jspecify.annotations.Nullable;
 
 /** Árvore em tela cheia: arrastar move, a roda do mouse aproxima e um clique aprende. */
 public final class SkillsScreen extends ModScreen {
-	private static final Identifier BACKGROUND = texture("background");
-	private static final Identifier CORE = texture("core");
+	static final Identifier BACKGROUND = texture("background");
+	static final Identifier CORE = texture("core");
 	private static final Identifier LINK = texture("link");
 	private static final Identifier GLOW = texture("glow");
 	private static final Identifier RING = texture("ring");
-	private static final Identifier SHADE = texture("shade");
-	private static final Identifier NODE = texture("node");
-	private static final Identifier MASTER_NODE = texture("node_master");
+	static final Identifier SHADE = texture("shade");
+	static final Identifier NODE = texture("node");
+	static final Identifier MASTER_NODE = texture("node_master");
 
 	private static final SkillTreeLayout.Point CENTER = new SkillTreeLayout.Point(0, 0);
 	private static final int[] BRANCH_COLORS = {0xFFFF6A4D, 0xFF6FE07A, 0xFFFFA83D, 0xFFFFD95A, 0xFFFF8552, 0xFFA97BFF, 0xFFFFF0B0, 0xFF9DB8D6, 0xFF55E0A8, 0xFFD968F0};
 	private static final int LINK_LOCKED = 0xFF6B5D49;
 	private static final int LINK_ROUTE = 0xFFFFF3D0;
-	private static final int BAR_COLOR = 0xF008080E;
-	private static final int BAR_HEIGHT = 26;
+	static final int BAR_COLOR = 0xF008080E;
+	static final int BAR_HEIGHT = 26;
 	private static final int TEXTURE_SIZE = 16;
 	private static final int ITEM_SIZE = 16;
-	private static final int BACKGROUND_SIZE = 512;
+	static final int BACKGROUND_SIZE = 512;
 	private static final float BACKGROUND_DEPTH = 0.12f;
 	private static final float NODE_RADIUS = 12.5f;
 	private static final float NOTABLE_RADIUS = 16;
@@ -235,7 +235,7 @@ public final class SkillsScreen extends ModScreen {
 		}
 	}
 
-	private static void drawImage(GuiGraphicsExtractor graphics, Identifier texture, SkillTreeLayout.Point center, float size, int color) {
+	static void drawImage(GuiGraphicsExtractor graphics, Identifier texture, SkillTreeLayout.Point center, float size, int color) {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(center.x() - size / 2, center.y() - size / 2);
 		graphics.pose().scale(size / TEXTURE_SIZE);
@@ -243,7 +243,7 @@ public final class SkillsScreen extends ModScreen {
 		graphics.pose().popMatrix();
 	}
 
-	private static void drawIcon(GuiGraphicsExtractor graphics, ItemStack icon, SkillTreeLayout.Point center, float size) {
+	static void drawIcon(GuiGraphicsExtractor graphics, ItemStack icon, SkillTreeLayout.Point center, float size) {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(center.x() - size / 2, center.y() - size / 2);
 		graphics.pose().scale(size / ITEM_SIZE);
@@ -252,8 +252,10 @@ public final class SkillsScreen extends ModScreen {
 	}
 
 	private static void drawLine(GuiGraphicsExtractor graphics, SkillTreeLayout.Link link, float thickness, int color) {
-		SkillTreeLayout.Point from = link.start();
-		SkillTreeLayout.Point to = link.end();
+		drawLine(graphics, link.start(), link.end(), thickness, color);
+	}
+
+	static void drawLine(GuiGraphicsExtractor graphics, SkillTreeLayout.Point from, SkillTreeLayout.Point to, float thickness, int color) {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(from.x(), from.y());
 		graphics.pose().rotate((float) Math.atan2(to.y() - from.y(), to.x() - from.x()));

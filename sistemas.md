@@ -3,8 +3,9 @@
 O que já funciona no jogo e como administrar. Os números são as propostas de `detalhes-sistemas.md` e podem ser trocados sem mexer no código.
 
 ## Para os jogadores
-- Tecla **R** abre as telas: Perfil, Status, Habilidades, Classe, Mercado, Quests e Clã.
+- Tecla **R** abre as telas: Perfil, Status, Habilidades, Classe, Forja, Mercado, Quests e Clã.
 - Nível e moedas aparecem sempre à direita da hotbar.
+- Forja: arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.
@@ -54,6 +55,7 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `quests.json` | Quests e quantas aparecem por dia e semana |
 | `clans.json` | Custo, membros, divisão de XP, coração, terreno por nível (`claimsPerLevel`) e horário de guerra |
 | `contracts.json` | Nível mínimo, taxa, prazo e limites dos contratos |
+| `forge.json` | Bônus, preço e nível de cada raridade, grupos de armas, poderes e quedas dos núcleos |
 | `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
 | `map.json` | Endereço, porta e tempos do site, e distância em volta do terreno (`surroundingChunks`, de 0 a 32) no mapa. Só vale depois de reiniciar |
 | `season.json` | Dimensões e força dos monstros em cada semana |
@@ -84,6 +86,38 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 - O ícone de cada habilidade vem do primeiro bônus dela, em `SkillIcons`. Um bônus sem ícone aparece como estrela do Nether.
 - As imagens em `textures/gui/skills` foram criadas para este mod.
 
+## Forja
+Cada arma sobe seis raridades. Cada uma pede o núcleo dela, moedas e nível, e deixa escolher um poder, que não muda depois.
+
+| Raridade | Bônus | Moedas | Nível | Onde cai o núcleo |
+|---|---|---|---|---|
+| Comum | 3% | 200 | 10 | Monstros do Overworld (1%) |
+| Incomum | 6% | 600 | 15 | Monstros do Nether (0,8%) |
+| Raro | 10% | 1.500 | 25 | Monstros das Profundezas do Warden (1%) |
+| Épico | 15% | 3.000 | 40 | Monstros do Twilight (0,6%), guardião ancião (50%) e evocador (5%) |
+| Lendário | 22% | 6.000 | 55 | Enderman (0,3%) e shulker (3%) no The End, e dragão (100%) |
+| Mítico | 30% | 10.000 | 65 | Da semana 6 em diante: Warden (25%), Wither (50%) e dragão (100%) |
+
+- Comum, raro e lendário dão um efeito. Incomum, épico e mítico dão uma magia.
+- São oito grupos de armas, cada um com as próprias opções: guerreiro, paladino, ladino, arqueiro, fogo, gelo, arcano e sacerdote. Vale o primeiro grupo de `weapons` que reconhecer o item.
+- O bônus e os poderes só valem com a arma na mão principal e seguem o `forge.json` atual, também nas armas já forjadas. Poder apagado do arquivo deixa de valer.
+- As magias entram no componente `spell_engine:spell_container`, somadas às que o item já tem. Sem o Spell Engine, os efeitos funcionam e as magias não.
+- `ForgeService` valida e cobra. Se o banco recusar, a arma e o núcleo voltam. `ForgeCombat` aplica os efeitos no dano.
+- As magias próprias (`reserva`, `eco` e `manto_frio`) ficam em `data/servidorsurvival/spell`.
+
+### Livros de magia
+- Saíram: as magias vêm só da Forja. Cajados e varinhas mantêm a magia de fábrica.
+- O pacote interno `no_spell_books` tira a receita da mesa, o espaço do livro e as conquistas que dependiam dele. `SpellBooks` tira os pergaminhos dos baús e impede o uso de mesas já colocadas.
+- Quem tinha um livro no espaço próprio recebe ele de volta no inventário ao entrar.
+
+### Aura
+- Aparece na Forja, na mão e no ataque, em volta do modelo real do item. Os outros jogadores também veem, até 40 blocos.
+- Do comum ao raro é só a cor. No épico entram o movimento do poder e o rastro do golpe. Do lendário em diante, também brasas, reflexo na lâmina e um anel ao acertar.
+- Correndo, do épico em diante a arma deixa um rastro no caminho: cerca de 3 blocos no épico, 5 no lendário e 7 no mítico, com o desenho do poder escolhido. O dono só vê o próprio rastro em terceira pessoa.
+- A partir do épico, clicar em um poder na Forja escolhe o movimento da aura.
+- `AuraField` simula, `AuraTrail` guarda o rastro da corrida, `ItemShape` lê o modelo do item e `HandAuras` desenha na mão. Com a arma colada na câmera, os efeitos encolhem até o contorno para não tapar a visão.
+- O golpe é percebido pela velocidade da arma, porque o Better Combat usa animação própria.
+
 ## Instalação e backup
 | Comando | Efeito |
 |---|---|
@@ -98,6 +132,8 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 - Temporada nova: o banco fica dentro da pasta do mundo, então um mundo novo zera tudo. Fazer backup antes.
 
 ## Limites conhecidos
+- O núcleo épico depende do Twilight Forest para cair de monstros comuns. Sem ele, só de guardião ancião e evocador.
+- Livros e pergaminhos de magia que já existiam continuam no inventário, sem efeito. No criativo eles ainda aparecem na lista de itens.
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.

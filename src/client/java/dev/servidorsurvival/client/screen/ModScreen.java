@@ -38,6 +38,7 @@ public abstract class ModScreen extends Screen {
 		STATUS(StatusScreen::new),
 		SKILLS(SkillsScreen::new),
 		CLASS(ClassScreen::new),
+		FORGE(ForgeScreen::new),
 		MARKET(MarketScreen::new),
 		QUESTS(QuestsScreen::new),
 		CLAN(ClanScreen::new);

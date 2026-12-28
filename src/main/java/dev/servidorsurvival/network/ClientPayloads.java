@@ -204,4 +204,35 @@ public final class ClientPayloads {
 			return TYPE;
 		}
 	}
+
+	/** {@code level} é o nível que o jogador viu na tela, para um clique repetido nunca subir dois. */
+	public record ForgeWeapon(int slot, Identifier item, int level, String power) implements CustomPacketPayload {
+		public static final Type<ForgeWeapon> TYPE = Codecs.type("forge_weapon");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ForgeWeapon> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, ForgeWeapon::slot,
+				Identifier.STREAM_CODEC, ForgeWeapon::item,
+				ByteBufCodecs.VAR_INT, ForgeWeapon::level,
+				Codecs.SHORT_TEXT, ForgeWeapon::power,
+				ForgeWeapon::new);
+
+		@Override
+		public Type<ForgeWeapon> type() {
+			return TYPE;
+		}
+	}
+
+	/** Escolhe qual poder já forjado dá o movimento da aura. */
+	public record ForgeMotion(int slot, Identifier item, int motion) implements CustomPacketPayload {
+		public static final Type<ForgeMotion> TYPE = Codecs.type("forge_motion");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ForgeMotion> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, ForgeMotion::slot,
+				Identifier.STREAM_CODEC, ForgeMotion::item,
+				ByteBufCodecs.VAR_INT, ForgeMotion::motion,
+				ForgeMotion::new);
+
+		@Override
+		public Type<ForgeMotion> type() {
+			return TYPE;
+		}
+	}
 }

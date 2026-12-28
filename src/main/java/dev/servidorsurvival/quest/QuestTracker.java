@@ -258,7 +258,7 @@ public final class QuestTracker {
 		send(player);
 	}
 
-	private static boolean matchesEntity(String target, LivingEntity entity) {
+	public static boolean matchesEntity(String target, LivingEntity entity) {
 		return target.equals(QuestDefinition.ANY_MONSTER)
 				? entity instanceof Enemy
 				: BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(target);
