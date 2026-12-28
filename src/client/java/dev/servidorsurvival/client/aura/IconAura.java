@@ -33,7 +33,7 @@ public final class IconAura implements AutoCloseable {
 	/** {@code size} é o lado do ícone; a aura passa um pouco dele. */
 	public void draw(GuiGraphicsExtractor graphics, int x, int y, int size) {
 		canvas.advance(look, 1);
-		canvas.upload(look);
+		canvas.upload(look, false);
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x + size / 2f, y + size / 2f);
 		graphics.pose().scale((float) size / ICON_CELLS);

@@ -17,6 +17,8 @@ import org.jspecify.annotations.Nullable;
 public final class WeaponAura implements AutoCloseable {
 	/** Células de uma ponta à outra da arma. */
 	static final int MOST_CELLS = 62;
+	/** Em primeira pessoa a arma ocupa boa parte da tela, e com {@link #MOST_CELLS} o contorno ficaria grosso demais. */
+	private static final int MOST_CELLS_UP_CLOSE = 110;
 	private static final int FEWEST_CELLS = 14;
 	private static final float CELL_PIXELS = 3;
 	/** Folga em volta da arma para as chamas. Vista de fora ela é maior, porque nada fica na frente da câmera. */
@@ -26,6 +28,7 @@ public final class WeaponAura implements AutoCloseable {
 	private static final float TOLERANCE = 1.35f;
 	/** Tamanho aparente da célula a partir do qual a aura começa a tapar a visão. */
 	private static final float ROOMY_CELL = 0.0117f;
+	private static final float NEAREST_CENTER = 0.1f;
 	private static final int PATCHES = 16;
 	private static final float BIAS = 0.004f;
 	private static final int OVER_THE_ITEM = 1;
@@ -46,6 +49,11 @@ public final class WeaponAura implements AutoCloseable {
 	/** De onde se olha: a rotação da câmera, se há perspectiva e quantos pixels ocupa uma unidade a uma unidade de distância. */
 	public record View(Quaternionfc rotation, boolean perspective, float pixels) {
 		public static final View FLAT = new View(new Quaternionf(), false, 1);
+	}
+
+	@FunctionalInterface
+	private interface Depth {
+		float at(int x, int y);
 	}
 
 	public void burst() {
@@ -73,8 +81,13 @@ public final class WeaponAura implements AutoCloseable {
 	void submit(ItemShape shape, AuraLook look, View view, @Nullable Vector3f origin, float follow, SubmitNodeCollector collector) {
 		UnaryOperator<Vector3f> toView = point -> view.rotation().transformInverse(point, new Vector3f());
 		Vector3f center = toView.apply(shape.center());
+		boolean upClose = origin == null && view.perspective();
 
-		if (shape.faces().isEmpty() || view.perspective() && -center.z < 0.1f) {
+		if (upClose) {
+			center.z = Math.min(center.z, -NEAREST_CENTER);
+		}
+
+		if (shape.faces().isEmpty() || view.perspective() && -center.z < NEAREST_CENTER) {
 			return;
 		}
 
@@ -85,9 +98,9 @@ public final class WeaponAura implements AutoCloseable {
 			return;
 		}
 
-		resize(Mth.clamp(Math.round(wanted), FEWEST_CELLS, MOST_CELLS), origin == null ? MARGIN : WORLD_MARGIN);
+		resize(Mth.clamp(Math.round(wanted), FEWEST_CELLS, upClose ? MOST_CELLS_UP_CLOSE : MOST_CELLS), origin == null ? MARGIN : WORLD_MARGIN);
 		AuraField field = canvas.field();
-		AuraPlane plane = AuraPlane.around(center, length / cells, view.perspective());
+		AuraPlane plane = upClose ? AuraPlane.upClose(center, length / cells) : AuraPlane.around(center, length / cells, view.perspective());
 		plane.draw(shape, toView, field);
 
 		if (origin == null) {
@@ -96,9 +109,18 @@ public final class WeaponAura implements AutoCloseable {
 			drift(new Vector3f(shape.center()).add(origin), toView, length / cells, follow, field);
 		}
 
-		canvas.advance(look, view.perspective() ? Mth.clamp(ROOMY_CELL / plane.unit(), AuraField.TIGHT, 1) : 1);
-		canvas.upload(look);
-		submit(plane, view.rotation(), -center.z, shape.radius() * BIAS, collector);
+		canvas.advance(look, view.perspective() ? Mth.clamp(ROOMY_CELL * MOST_CELLS / (plane.unit() * cells), AuraField.TIGHT, 1) : 1);
+		canvas.upload(look, upClose);
+
+		float bias = shape.radius() * BIAS;
+
+		if (upClose) {
+			// Atrás da arma, que esconde a sobra pixel a pixel. Seguindo a profundidade dela, a grade entortaria e atravessaria a lâmina.
+			float behind = farthest(shape, toView) + bias;
+			submit(plane, view.rotation(), (x, y) -> behind, collector);
+		} else {
+			submit(plane, view.rotation(), (x, y) -> field.depthAt(x, y, -center.z) - bias, collector);
+		}
 
 		if (look.grand()) {
 			submit(shape, SurfaceLight.sweep(look, seconds()), collector);
@@ -166,18 +188,28 @@ public final class WeaponAura implements AutoCloseable {
 		lastCenter = center;
 	}
 
-	/** Desenha a grade em pedaços, cada canto na profundidade da parte da arma mais próxima. */
-	private void submit(AuraPlane plane, Quaternionfc rotation, float centerDepth, float bias, SubmitNodeCollector collector) {
-		AuraField field = canvas.field();
-		int size = field.size();
+	private static float farthest(ItemShape shape, UnaryOperator<Vector3f> toView) {
+		float depth = 0;
+
+		for (ItemShape.Face face : shape.faces()) {
+			for (Vector3f corner : face.corners()) {
+				depth = Math.max(depth, -toView.apply(corner).z);
+			}
+		}
+
+		return depth;
+	}
+
+	/** Desenha a grade em pedaços, cada canto na sua profundidade. */
+	private void submit(AuraPlane plane, Quaternionfc rotation, Depth depth, SubmitNodeCollector collector) {
+		int size = canvas.field().size();
 		Vector3f[] lattice = new Vector3f[(PATCHES + 1) * (PATCHES + 1)];
 
 		for (int row = 0; row <= PATCHES; row++) {
 			for (int column = 0; column <= PATCHES; column++) {
 				float x = (float) column * size / PATCHES;
 				float y = (float) row * size / PATCHES;
-				float depth = field.depthAt((int) x, (int) y, centerDepth) - bias;
-				lattice[row * (PATCHES + 1) + column] = rotation.transform(plane.toView(x, y, depth, size));
+				lattice[row * (PATCHES + 1) + column] = rotation.transform(plane.toView(x, y, depth.at((int) x, (int) y), size));
 			}
 		}
 

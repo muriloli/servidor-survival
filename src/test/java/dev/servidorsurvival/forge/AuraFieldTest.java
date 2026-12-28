@@ -79,6 +79,16 @@ class AuraFieldTest {
 		assertEquals(0, field.colorAt(18, 30, look));
 	}
 
+	@Test
+	void auraBehindTheWeaponGoesUnderItsEdge() {
+		AuraLook look = new AuraLook(ForgeTier.RARE, AuraMotion.FIRE);
+		AuraField field = field(look, 1);
+		assertEquals(0, field.colorAt(25, 30, look));
+		assertEquals(ForgeTier.RARE.color(), field.colorBehind(25, 30, look));
+		assertEquals(ForgeTier.RARE.color(), field.colorBehind(24, 30, look));
+		assertEquals(0, field.colorBehind(30, 30, look));
+	}
+
 	private static int changes(AuraLook look) {
 		AuraField field = field(look, 40);
 		int[] before = colors(field, look);

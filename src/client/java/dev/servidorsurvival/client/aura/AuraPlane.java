@@ -1,7 +1,10 @@
 package dev.servidorsurvival.client.aura;
 
 import dev.servidorsurvival.forge.AuraField;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.UnaryOperator;
+import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /**
@@ -10,6 +13,11 @@ import org.joml.Vector3f;
  */
 record AuraPlane(float centerX, float centerY, float unit, boolean perspective) {
 	private static final float NEAREST = 0.06f;
+	/** Maior célula em primeira pessoa. Com ela a grade ainda cobre a tela inteira. */
+	private static final float LARGEST_UNIT = 0.034f;
+
+	private record Corner(Vector3f point, float u, float v) {
+	}
 
 	static AuraPlane around(Vector3f center, float cell, boolean perspective) {
 		return perspective
@@ -17,8 +25,11 @@ record AuraPlane(float centerX, float centerY, float unit, boolean perspective) 
 				: new AuraPlane(center.x, center.y, cell, false);
 	}
 
-	boolean sees(Vector3f point) {
-		return !perspective || -point.z > NEAREST;
+	/** Em um golpe a arma passa rente à câmera: a célula para de crescer e a grade fica na tela, onde está a parte visível. */
+	static AuraPlane upClose(Vector3f center, float cell) {
+		AuraPlane plane = around(center, cell, true);
+		return plane.unit <= LARGEST_UNIT ? plane
+				: new AuraPlane(Mth.clamp(plane.centerX, -1, 1), Mth.clamp(plane.centerY, -1, 1), LARGEST_UNIT, true);
 	}
 
 	/** Coluna, linha e distância até a câmera. */
@@ -41,32 +52,49 @@ record AuraPlane(float centerX, float centerY, float unit, boolean perspective) 
 		field.clearShape();
 
 		for (ItemShape.Face face : shape.faces()) {
-			Vector3f[] corners = new Vector3f[4];
-			boolean visible = true;
+			List<Corner> corners = new ArrayList<>();
 
 			for (int i = 0; i < 4; i++) {
-				Vector3f point = toViewSpace.apply(face.corners()[i]);
-				visible &= sees(point);
-				corners[i] = point;
+				corners.add(new Corner(toViewSpace.apply(face.corners()[i]), face.u()[i], face.v()[i]));
 			}
 
-			if (visible) {
-				for (int i = 0; i < 4; i++) {
-					corners[i] = toGrid(corners[i], field.size());
-				}
+			List<Corner> visible = (perspective ? inFront(corners) : corners).stream()
+					.map(corner -> new Corner(toGrid(corner.point, field.size()), corner.u, corner.v)).toList();
 
-				triangle(face, corners, 0, 1, 2, field);
-				triangle(face, corners, 0, 2, 3, field);
+			for (int i = 2; i < visible.size(); i++) {
+				triangle(face, visible.getFirst(), visible.get(i - 1), visible.get(i), field);
 			}
 		}
 
 		field.finishShape();
 	}
 
-	private void triangle(ItemShape.Face face, Vector3f[] corners, int first, int second, int third, AuraField field) {
-		Vector3f a = corners[first];
-		Vector3f b = corners[second];
-		Vector3f c = corners[third];
+	/** Corta a parte da face que passa para trás da câmera. Descartar a face inteira abriria buracos na silhueta. */
+	private static List<Corner> inFront(List<Corner> corners) {
+		List<Corner> kept = new ArrayList<>();
+
+		for (int i = 0; i < corners.size(); i++) {
+			Corner from = corners.get(i);
+			Corner to = corners.get((i + 1) % corners.size());
+			boolean fromSeen = -from.point.z >= NEAREST;
+
+			if (fromSeen) {
+				kept.add(from);
+			}
+
+			if (fromSeen != -to.point.z >= NEAREST) {
+				float part = (-NEAREST - from.point.z) / (to.point.z - from.point.z);
+				kept.add(new Corner(new Vector3f(from.point).lerp(to.point, part), Mth.lerp(part, from.u, to.u), Mth.lerp(part, from.v, to.v)));
+			}
+		}
+
+		return kept;
+	}
+
+	private void triangle(ItemShape.Face face, Corner first, Corner second, Corner third, AuraField field) {
+		Vector3f a = first.point;
+		Vector3f b = second.point;
+		Vector3f c = third.point;
 		float area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 
 		if (Math.abs(area) < 1.0e-5f) {
@@ -99,8 +127,8 @@ record AuraPlane(float centerX, float centerY, float unit, boolean perspective) 
 				}
 
 				float sum = weightA + weightB + weightC;
-				float u = (weightA * face.u()[first] + weightB * face.u()[second] + weightC * face.u()[third]) / sum;
-				float v = (weightA * face.v()[first] + weightB * face.v()[second] + weightC * face.v()[third]) / sum;
+				float u = (weightA * first.u + weightB * second.u + weightC * third.u) / sum;
+				float v = (weightA * first.v + weightB * second.v + weightC * third.v) / sum;
 
 				if (face.solidAt(u, v)) {
 					field.cover(x, y, (weightA * a.z + weightB * b.z + weightC * c.z) / sum);

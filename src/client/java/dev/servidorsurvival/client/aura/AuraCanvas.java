@@ -46,12 +46,13 @@ final class AuraCanvas implements AutoCloseable {
 		}
 	}
 
-	void upload(AuraLook look) {
+	/** {@code behind} indica que a aura será desenhada atrás da arma. */
+	void upload(AuraLook look, boolean behind) {
 		NativeImage pixels = texture.getPixels();
 
 		for (int y = 0; y < field.size(); y++) {
 			for (int x = 0; x < field.size(); x++) {
-				pixels.setPixel(x, y, field.colorAt(x, y, look));
+				pixels.setPixel(x, y, behind ? field.colorBehind(x, y, look) : field.colorAt(x, y, look));
 			}
 		}
 

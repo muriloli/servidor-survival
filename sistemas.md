@@ -116,6 +116,7 @@ Cada arma sobe seis raridades. Cada uma pede o núcleo dela, moedas e nível, e 
 - Correndo, do épico em diante a arma deixa um rastro no caminho: cerca de 3 blocos no épico, 5 no lendário e 7 no mítico, com o desenho do poder escolhido. O dono só vê o próprio rastro em terceira pessoa.
 - A partir do épico, clicar em um poder na Forja escolhe o movimento da aura.
 - `AuraField` simula, `AuraTrail` guarda o rastro da corrida, `ItemShape` lê o modelo do item e `HandAuras` desenha na mão. Com a arma colada na câmera, os efeitos encolhem até o contorno para não tapar a visão.
+- Em primeira pessoa a aura é desenhada atrás da arma, com células menores. Assim o contorno acompanha a borda sem vãos e nunca passa por cima da lâmina.
 - O golpe é percebido pela velocidade da arma, porque o Better Combat usa animação própria.
 
 ## Instalação e backup

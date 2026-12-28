@@ -27,6 +27,7 @@ public final class AuraField {
 	private static final float PULSE_END = 13;
 	private static final float WAVE_WIDTH = 0.8f;
 	private static final int PULSE_STEPS = 60;
+	private static final int[][] SIDES = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}};
 	private static final int[][] LETTERS = {{7, 1, 2, 4, 7}, {5, 5, 7, 1, 1}, {2, 7, 2, 2, 6}, {7, 5, 1, 5, 7}, {4, 6, 5, 4, 7}, {1, 7, 4, 6, 2}};
 
 	private final int size;
@@ -238,7 +239,7 @@ public final class AuraField {
 	 */
 	public void step(AuraLook look, float room) {
 		steps++;
-		limit = room < 1 ? OUTLINE + TIGHT_REACH * (room - TIGHT) / (1 - TIGHT) : FAR;
+		limit = room < 1 ? OUTLINE + TIGHT_REACH * scale * (room - TIGHT) / (1 - TIGHT) : FAR;
 		effort = effort < 0.02f ? 0 : effort * 0.86f;
 
 		if (!look.moves()) {
@@ -582,6 +583,23 @@ public final class AuraField {
 		}
 
 		return value > 0.72f ? bright(look) : value > 0.4f ? shade(look, 1, 255) : value > 0.15f ? shade(look, 0.5f, 215) : 0;
+	}
+
+	/** Para a aura desenhada atrás da arma: entra por baixo da borda, senão sobra um vão nas células que a arma cobre só em parte. */
+	public int colorBehind(int x, int y, AuraLook look) {
+		if (!covered[y * size + x]) {
+			return colorAt(x, y, look);
+		}
+
+		for (int[] side : SIDES) {
+			int color = colorAt(x + side[0], y + side[1], look);
+
+			if (color != 0) {
+				return color;
+			}
+		}
+
+		return 0;
 	}
 
 	/** Os mesmos tons para algo que se apaga: {@code progress} vai de 0, recém-criado, a 1. */
