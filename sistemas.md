@@ -3,9 +3,11 @@
 O que já funciona no jogo e como administrar. Os números são as propostas de `detalhes-sistemas.md` e podem ser trocados sem mexer no código.
 
 ## Para os jogadores
-- Tecla **R** abre as telas: Perfil, Status, Habilidades, Classe, Forja, Mercado, Quests e Clã.
+- Tecla **R** abre o livro no capítulo em que ele estava: Perfil, Status, Árvore, Classe, Forja, Mercado, Quests, Clã e Mapa. As fitas das bordas e as setas do teclado trocam de capítulo, e R ou Esc fecha. Um clique durante a animação pula para a página.
+- Tecla **M** abre o livro direto no Mapa, e M de novo fecha. Depois do mapa, o R volta ao capítulo de antes dele. As duas teclas podem ser trocadas nos controles do jogo. No chat de voz, silenciar o microfone passa de M para **J**, a não ser que o jogador já tenha escolhido outra tecla.
+- Mapa: arrastar move, a roda aproxima, o botão direito anota um lugar com nome e desenho, e um clique na anotação muda ou apaga. Clicar na rosa dos ventos volta para onde você está.
 - Nível e moedas aparecem sempre à direita da hotbar.
-- Forja: arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
+- Forja: a página do livro leva até ela. Arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.
@@ -22,9 +24,12 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Coração**: só pode ser atacado no horário de guerra, sábado e domingo das 19h às 22h, a partir da semana 3. Se cair, o clã acaba e o atacante leva 50% do cofre. O coração pode ser quebrado mesmo dentro de um terreno protegido.
 - **Limite de terreno**: cada jogador tem 25 áreas de 16 x 16 blocos. Com o coração do clã no mundo, cada membro ganha mais 15 por nível do coração, até 100 no nível 5.
 - **Acima do limite**: vale para quem sai do clã ou perde o coração. O terreno continua protegido, mas o dono quase não consegue usá-lo até liberar o excesso. O jogo avisa quantas áreas faltam. Recolher o coração para mudá-lo de lugar também corta o limite na hora.
-- **Mapa**: mostra o terreno do jogador e dos colegas de clã, mais 8 chunks em volta (`surroundingChunks`). O resto nem é enviado ao navegador.
-- **Vizinhos no mapa**: o terreno de outro jogador dentro dessa distância fica preto. Uma base sem terreno reivindicado aparece. Só o jogador e os colegas são marcados; um estranho não aparece, isso fica para a torre de vigia.
-- **Árvore de habilidades**: ocupa a tela inteira. Arrastar move, a roda do mouse aproxima e um clique em uma habilidade acesa aprende. Apontar para uma distante acende o caminho e mostra os pontos e o nível que faltam.
+- **Mapa do livro**: cada jogador desenha o seu ao andar. O que está a até 8 chunks entra no papel, a parte mais nova fica a lápis e o que nunca foi visto continua em branco. No Nether e em outras dimensões com teto, vale o andar em que o jogador está e 3 chunks em volta.
+- **O que o mapa do livro marca**: vilas (pelo sino), portais e cidades ancestrais que o jogador viu de perto, onde ele renasce, onde morreu por último, o caminho andado desde que chegou à dimensão, o terreno e o coração do clã e os colegas na mesma dimensão. Outros jogadores não aparecem.
+- **Onde o mapa do livro fica**: no computador do jogador, em `servidorsurvival/maps` dentro da pasta do jogo, separado por mundo e dimensão. O servidor só envia o que é dele ou do clã. Trocar de computador começa um mapa novo.
+- **Mapa do site**: mostra o terreno do jogador e dos colegas de clã, mais 8 chunks em volta (`surroundingChunks`). O resto nem é enviado ao navegador.
+- **Vizinhos no mapa do site**: o terreno de outro jogador dentro dessa distância fica preto. Uma base sem terreno reivindicado aparece. Só o jogador e os colegas são marcados; um estranho não aparece, isso fica para a torre de vigia.
+- **Árvore de habilidades**: a página do livro mostra o ramo da classe e abre a árvore toda, que ocupa a tela inteira. Arrastar move, a roda do mouse aproxima e um clique em uma habilidade acesa aprende. Apontar para uma distante acende o caminho e mostra os pontos e o nível que faltam.
 - **Site**: depois do login, mostra nível, moedas, base, clã, quests, temporada, novidades da loja, ranking, extrato e quem está online.
 - **Loja no site**: em `/loja`, com anúncios, contratos e preço médio dos últimos 30 dias, busca, categorias e ordem. Só consulta: comprar, vender e entregar continuam no jogo.
 - **Privacidade no site**: saldo, extrato, base e coração só aparecem para o dono ou o próprio clã. Nível, quests concluídas, anúncios, contratos e quem está online aparecem para todos que entram.

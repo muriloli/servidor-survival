@@ -31,7 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Árvore em tela cheia: arrastar move, a roda do mouse aproxima e um clique aprende. */
-public final class SkillsScreen extends ModScreen {
+public final class SkillsScreen extends WideScreen {
 	static final Identifier BACKGROUND = texture("background");
 	static final Identifier CORE = texture("core");
 	private static final Identifier LINK = texture("link");
@@ -46,7 +46,6 @@ public final class SkillsScreen extends ModScreen {
 	private static final int LINK_LOCKED = 0xFF6B5D49;
 	private static final int LINK_ROUTE = 0xFFFFF3D0;
 	static final int BAR_COLOR = 0xF008080E;
-	static final int BAR_HEIGHT = 26;
 	private static final int TEXTURE_SIZE = 16;
 	private static final int ITEM_SIZE = 16;
 	static final int BACKGROUND_SIZE = 512;
@@ -61,7 +60,7 @@ public final class SkillsScreen extends ModScreen {
 	private static final float CLICK_DISTANCE = 4;
 	private static final double PULSE_MILLIS = 380;
 
-	private enum State {
+	enum State {
 		OWNED, AVAILABLE, LOCKED, OTHER_CLASS
 	}
 
@@ -77,17 +76,12 @@ public final class SkillsScreen extends ModScreen {
 	private float panY;
 
 	public SkillsScreen() {
-		super(Tab.SKILLS);
+		super(Chapter.SKILLS);
 	}
 
 	@Override
 	protected void requestData() {
 		ClientState.request(ClientPayloads.Simple.PROFILE);
-	}
-
-	@Override
-	protected int panelHeight() {
-		return height;
 	}
 
 	@Override
@@ -108,7 +102,7 @@ public final class SkillsScreen extends ModScreen {
 
 		config.skills().nodes().forEach(node -> states.put(node.id(), state(config, profile, node)));
 		Component label = confirmingReset ? text("confirm") : text("reset_skills");
-		Button reset = button(label, width - left - PADDING - 90, BAR_HEIGHT + 4, 90, text("reset_skills_tooltip", number(config.progression().skillResetCost())), () -> {
+		Button reset = button(label, width - PADDING - 90, BAR_HEIGHT + 4, 90, text("reset_skills_tooltip", number(config.progression().skillResetCost())), () -> {
 			if (confirmingReset) {
 				ClientState.request(ClientPayloads.Simple.RESET_SKILLS);
 			}
@@ -117,10 +111,10 @@ public final class SkillsScreen extends ModScreen {
 			rebuildWidgets();
 		});
 		reset.active = !profile.skills().isEmpty();
-		button(text("center_skills"), width - left - PADDING - 70, height - 16 - PADDING, 70, this::center);
+		button(text("center_skills"), width - PADDING - 70, height - 16 - PADDING, 70, this::center);
 	}
 
-	private static State state(GameConfig config, ServerPayloads.Profile profile, SkillNode node) {
+	static State state(GameConfig config, ServerPayloads.Profile profile, SkillNode node) {
 		String classId = config.branch(node).classId();
 
 		if (profile.skills().contains(node.id())) {
@@ -275,7 +269,7 @@ public final class SkillsScreen extends ModScreen {
 
 		graphics.text(font, text("points", points(config, profile)), PADDING, BAR_HEIGHT + 8, GOLD);
 
-		if (!noticeVisible()) {
+		if (visibleNotice() == null) {
 			graphics.text(font, text("skills_drag"), PADDING, height - PADDING - 2 * font.lineHeight, GRAY);
 			graphics.text(font, text("skills_zoom"), PADDING, height - PADDING - font.lineHeight + 2, GRAY);
 		}
@@ -424,7 +418,7 @@ public final class SkillsScreen extends ModScreen {
 		};
 	}
 
-	private static int points(GameConfig config, ServerPayloads.Profile profile) {
+	static int points(GameConfig config, ServerPayloads.Profile profile) {
 		int spent = profile.skills().stream().flatMap(id -> config.skill(id).stream()).mapToInt(SkillNode::cost).sum();
 		return Math.max(0, config.progression().skillPoints(profile.level()) - spent);
 	}

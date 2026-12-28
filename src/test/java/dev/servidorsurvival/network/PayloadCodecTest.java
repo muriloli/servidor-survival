@@ -11,10 +11,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.ChunkPos;
 import org.junit.jupiter.api.Test;
 
 class PayloadCodecTest {
@@ -31,6 +34,8 @@ class PayloadCodecTest {
 		assertRoundTrip(ServerPayloads.ClanInfo.CODEC, new ServerPayloads.ClanInfo(Optional.empty(), List.of("LOB")));
 		assertRoundTrip(ServerPayloads.ClanInfo.CODEC, new ServerPayloads.ClanInfo(Optional.of(new ServerPayloads.ClanView("Lobos", "LOB", 10, 1, 0,
 				Clan.Role.LEADER, List.of(new ServerPayloads.ClanMember("Ana", Clan.Role.LEADER)))), List.of()));
+		assertRoundTrip(ServerPayloads.MapInfo.CODEC, new ServerPayloads.MapInfo(Identifier.parse("minecraft:overworld"), Optional.of(new BlockPos(-8, 64, 9)), Optional.empty(),
+				List.of(new ServerPayloads.MapMember(new UUID(1, 2), "Ana", -300, 40)), List.of(new ChunkPos(-1, 2)), List.of()));
 		assertRoundTrip(ClientPayloads.SimpleRequest.CODEC, new ClientPayloads.SimpleRequest(ClientPayloads.Simple.RESET_SKILLS));
 		assertRoundTrip(ClientPayloads.MarketSearch.CODEC, new ClientPayloads.MarketSearch(List.of(DIAMOND), true, MarketSort.ENDING, 2));
 		assertRoundTrip(ClientPayloads.MarketSell.CODEC, new ClientPayloads.MarketSell(4, DIAMOND, 64, 1_000_000_000L));

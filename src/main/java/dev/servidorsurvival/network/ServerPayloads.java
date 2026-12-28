@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -15,6 +18,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 
 /** Mensagens do servidor para o cliente, só para exibição. */
 public final class ServerPayloads {
@@ -188,6 +192,34 @@ public final class ServerPayloads {
 
 		@Override
 		public Type<ContractPage> type() {
+			return TYPE;
+		}
+	}
+
+	public record MapMember(UUID uuid, String name, int x, int z) {
+		static final StreamCodec<RegistryFriendlyByteBuf, MapMember> CODEC = StreamCodec.composite(
+				UUIDUtil.STREAM_CODEC, MapMember::uuid,
+				Codecs.SHORT_TEXT, MapMember::name,
+				ByteBufCodecs.VAR_INT, MapMember::x,
+				ByteBufCodecs.VAR_INT, MapMember::z,
+				MapMember::new);
+	}
+
+	/** O que o cliente não tem como saber sobre a dimensão em que o jogador está. O terreno do clã não repete o do jogador. */
+	public record MapInfo(Identifier dimension, Optional<BlockPos> bed, Optional<BlockPos> heart, List<MapMember> members, List<ChunkPos> ownLand, List<ChunkPos> clanLand)
+			implements CustomPacketPayload {
+		public static final Type<MapInfo> TYPE = Codecs.type("map");
+		public static final StreamCodec<RegistryFriendlyByteBuf, MapInfo> CODEC = StreamCodec.composite(
+				Identifier.STREAM_CODEC, MapInfo::dimension,
+				ByteBufCodecs.optional(BlockPos.STREAM_CODEC), MapInfo::bed,
+				ByteBufCodecs.optional(BlockPos.STREAM_CODEC), MapInfo::heart,
+				MapMember.CODEC.apply(ByteBufCodecs.list()), MapInfo::members,
+				ChunkPos.STREAM_CODEC.apply(ByteBufCodecs.list()), MapInfo::ownLand,
+				ChunkPos.STREAM_CODEC.apply(ByteBufCodecs.list()), MapInfo::clanLand,
+				MapInfo::new);
+
+		@Override
+		public Type<MapInfo> type() {
 			return TYPE;
 		}
 	}

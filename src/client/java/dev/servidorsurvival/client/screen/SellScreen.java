@@ -1,6 +1,8 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.book.Ink;
+import dev.servidorsurvival.client.book.Painting;
 import dev.servidorsurvival.config.Effect;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.Progression;
@@ -8,18 +10,19 @@ import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /** Escolha do item no inventário e do que pedir em troca dele. */
-public final class SellScreen extends ModScreen {
-	private static final int SLOT = 18;
+public final class SellScreen extends BookScreen {
+	private static final int SLOT = 17;
 	private static final int COLUMNS = 9;
-	private static final int GRID_TOP = CONTENT_TOP + 14;
-	private static final int FORM_X = 180;
+	private static final int GRID_X = LEFT - 2;
+	private static final int GRID_TOP = TOP + 40;
+	private static final int FORM_TOP = TOP + 26;
 
 	private int selected = -1;
 	private String count = "";
@@ -31,7 +34,7 @@ public final class SellScreen extends ModScreen {
 	private Button publish;
 
 	public SellScreen() {
-		super(Tab.MARKET);
+		super(Chapter.MARKET);
 	}
 
 	@Override
@@ -55,102 +58,114 @@ public final class SellScreen extends ModScreen {
 	}
 
 	@Override
+	protected boolean showsFieldHints() {
+		return false;
+	}
+
+	@Override
 	protected void build(GameConfig config) {
-		int formWidth = PANEL_WIDTH - PADDING - FORM_X;
-		button(text(trade ? "ask_item" : "ask_money"), FORM_X, CONTENT_TOP, formWidth, () -> {
+		button(text(trade ? "ask_item" : "ask_money"), RIGHT, FORM_TOP, COLUMN, () -> {
 			trade = !trade;
 			rebuildWidgets();
 		});
-		field(text("count"), FORM_X, CONTENT_TOP + 34, formWidth, 2, count, value -> count = value);
+		field(text("count"), RIGHT, FORM_TOP + 31, COLUMN, 2, count, value -> count = value);
 
 		if (trade) {
-			field(text("wanted_item"), FORM_X, CONTENT_TOP + 66, formWidth, 50, wantedName, value -> {
+			field(text("wanted_item"), RIGHT, FORM_TOP + 60, COLUMN, 50, wantedName, value -> {
 				wantedName = value;
 				wanted = ItemNames.best(value).map(ItemStack::new).orElse(ItemStack.EMPTY);
 			});
-			field(text("count"), FORM_X, CONTENT_TOP + 98, formWidth, 2, wantedCount, value -> wantedCount = value);
+			field(text("count"), RIGHT, FORM_TOP + 89, COLUMN, 2, wantedCount, value -> wantedCount = value);
 		} else {
-			field(text("price"), FORM_X, CONTENT_TOP + 66, formWidth, 13, price, value -> price = value);
+			field(text("price"), RIGHT, FORM_TOP + 60, COLUMN, 13, price, value -> price = value);
 		}
 
-		publish = button(text("publish"), FORM_X, CONTENT_TOP + 140, formWidth, this::publish);
-		button(text("back"), PADDING, CONTENT_TOP + 140, 60, () -> minecraft.gui.setScreen(new MarketScreen()));
+		publish = button(text("publish"), RIGHT, TOP + 158, 92, this::publish);
+		button(text("back"), RIGHT + 96, TOP + 158, 54, () -> turnTo(new MarketScreen(), false));
+		Inventory inventory = minecraft.player.getInventory();
+
+		for (int slot = 0; slot < inventory.getNonEquipmentItems().size(); slot++) {
+			int picked = slot;
+			area(inventory.getItem(slot).getHoverName(), slotX(slot), slotY(slot), SLOT, SLOT, () -> pick(picked));
+		}
+	}
+
+	@Override
+	protected void paint(Painting page, GameConfig config) {
+		paintHeading(page, text("sell"), LEFT);
+		paintHeading(page, text("listing"), RIGHT);
+
+		for (int slot = 0; slot < COLUMNS * 4; slot++) {
+			page.outline(slotX(slot), slotY(slot), SLOT + 1, SLOT + 1, Ink.FADED);
+		}
+
+		if (selected >= 0) {
+			page.outline(slotX(selected), slotY(selected), SLOT + 1, SLOT + 1, Ink.RED);
+		}
 	}
 
 	@Override
 	protected void draw(GuiGraphicsExtractor graphics, GameConfig config, int mouseX, int mouseY) {
 		publish.active = isReady();
-		write(graphics, text("pick_item"), PADDING, CONTENT_TOP + 2, GRAY);
+		write(graphics, text("pick_item"), LEFT, TOP + 27, Ink.SEPIA);
 		Inventory inventory = minecraft.player.getInventory();
 
 		for (int slot = 0; slot < inventory.getNonEquipmentItems().size(); slot++) {
-			drawSlot(graphics, inventory.getItem(slot), slot, mouseX, mouseY);
+			ItemStack stack = inventory.getItem(slot);
+
+			if (!stack.isEmpty()) {
+				drawItem(graphics, stack, slotX(slot) + 1, slotY(slot) + 1, 1, mouseX, mouseY);
+			}
 		}
 
-		write(graphics, text("count"), FORM_X, CONTENT_TOP + 24, GRAY);
-		write(graphics, text(trade ? "wanted_item" : "price"), FORM_X, CONTENT_TOP + 56, GRAY);
+		write(graphics, text("count"), RIGHT, FORM_TOP + 21, Ink.SOFT);
+		write(graphics, text(trade ? "wanted_item" : "price"), RIGHT, FORM_TOP + 50, Ink.SOFT);
 
 		if (trade) {
-			write(graphics, text("wanted_count"), FORM_X, CONTENT_TOP + 88, GRAY);
+			write(graphics, text("wanted_count"), RIGHT, FORM_TOP + 79, Ink.SOFT);
 
 			if (!wanted.isEmpty()) {
-				graphics.item(wanted, left + FORM_X, top + CONTENT_TOP + 118);
-				writeFitted(graphics, wanted.getHoverName().getString(), FORM_X + 20, CONTENT_TOP + 122, PANEL_WIDTH - PADDING - FORM_X - 20, WHITE);
+				drawItem(graphics, wanted, RIGHT, FORM_TOP + 108, 1, mouseX, mouseY);
+				writeFitted(graphics, wanted.getHoverName().getString(), RIGHT + 22, FORM_TOP + 112, COLUMN - 22, Ink.BLACK);
 			}
 		} else {
-			write(graphics, text("fee", fee(config, config.economy().marketFeePercent(), Effect.PERK_MARKET_FEE)), FORM_X, CONTENT_TOP + 88, GRAY);
+			write(graphics, text("fee", fee(config, config.economy().marketFeePercent(), Effect.PERK_MARKET_FEE)), RIGHT, FORM_TOP + 81, Ink.SEPIA);
+		}
+
+		if (selected >= 0 && !inventory.getItem(selected).isEmpty()) {
+			writeFitted(graphics, inventory.getItem(selected).getHoverName().getString(), LEFT, GRID_TOP + 4 * SLOT + 10, COLUMN, Ink.RED);
 		}
 
 		ServerPayloads.Profile profile = ClientState.profile();
 		int required = config.progression().unlockLevel(Progression.MARKET_SELL);
 
 		if (profile != null && profile.level() < required) {
-			write(graphics, text("sell_locked", required), PADDING, CONTENT_TOP + 100, RED);
+			writeParagraph(graphics, text("sell_locked", required), LEFT, GRID_TOP + 4 * SLOT + 22, COLUMN, Ink.RED);
 		}
 	}
 
-	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		int column = (int) Math.floor((event.x() - left - PADDING) / SLOT);
-		int row = (int) Math.floor((event.y() - top - GRID_TOP) / SLOT);
-		Inventory inventory = minecraft.player.getInventory();
+	private void pick(int slot) {
+		ItemStack stack = minecraft.player.getInventory().getItem(slot);
 
-		if (column >= 0 && column < COLUMNS && row >= 0 && row < 4) {
-			int slot = slotAt(row, column);
-
-			if (!inventory.getItem(slot).isEmpty()) {
-				selected = slot;
-				count = String.valueOf(inventory.getItem(slot).getCount());
-				rebuildWidgets();
-			}
-
-			return true;
+		if (!stack.isEmpty()) {
+			selected = slot;
+			count = String.valueOf(stack.getCount());
+			rebuildWidgets();
 		}
-
-		return super.mouseClicked(event, doubleClick);
 	}
 
-	private void drawSlot(GuiGraphicsExtractor graphics, ItemStack stack, int slot, int mouseX, int mouseY) {
-		int row = slot < COLUMNS ? 3 : slot / COLUMNS - 1;
-		int x = left + PADDING + slot % COLUMNS * SLOT;
-		int y = top + GRID_TOP + row * SLOT;
-		graphics.fill(x, y, x + SLOT - 1, y + SLOT - 1, 0xFF30343E);
+	/** Meio da casa de um item, em coordenadas da tela. */
+	public ScreenPosition positionOf(int slot) {
+		return new ScreenPosition(left + slotX(slot) + SLOT / 2, top + slotY(slot) + SLOT / 2);
+	}
 
-		if (slot == selected) {
-			graphics.outline(x, y, SLOT - 1, SLOT - 1, GOLD);
-		}
-
-		graphics.item(stack, x, y);
-		graphics.itemDecorations(font, stack, x, y);
-
-		if (!stack.isEmpty() && mouseX >= x && mouseX < x + SLOT && mouseY >= y && mouseY < y + SLOT) {
-			graphics.setTooltipForNextFrame(font, stack, mouseX, mouseY);
-		}
+	private static int slotX(int slot) {
+		return GRID_X + slot % COLUMNS * SLOT;
 	}
 
 	/** As três linhas da mochila em cima e a barra rápida embaixo, como no inventário do jogo. */
-	private static int slotAt(int row, int column) {
-		return row == 3 ? column : (row + 1) * COLUMNS + column;
+	private static int slotY(int slot) {
+		return GRID_TOP + (slot < COLUMNS ? 3 * SLOT + 4 : (slot / COLUMNS - 1) * SLOT);
 	}
 
 	private boolean isReady() {

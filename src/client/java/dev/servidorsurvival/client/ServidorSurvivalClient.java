@@ -4,18 +4,37 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.client.aura.ForgeStage;
 import dev.servidorsurvival.client.aura.HandAuras;
+import dev.servidorsurvival.client.book.BookArt;
+import dev.servidorsurvival.client.book.PagePress;
+import dev.servidorsurvival.client.map.Surveyor;
+import dev.servidorsurvival.client.screen.BookScreen;
+import dev.servidorsurvival.client.screen.ClosingBook;
 import dev.servidorsurvival.client.screen.ProfileHud;
-import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.network.HelloPayload;
 import dev.servidorsurvival.network.HelloReplyPayload;
 import dev.servidorsurvival.network.ModPayloads;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 
 public final class ServidorSurvivalClient implements ClientModInitializer {
+	private static final String MUTE_KEY = "key.mute_microphone";
+
+	private static KeyMapping openKey;
+	private static KeyMapping mapKey;
+
+	public static KeyMapping openKey() {
+		return openKey;
+	}
+
+	public static KeyMapping mapKey() {
+		return mapKey;
+	}
+
 	@Override
 	public void onInitializeClient() {
 		ClientConfigurationNetworking.registerGlobalReceiver(HelloPayload.TYPE,
@@ -25,15 +44,38 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		HandAuras.register();
 		ForgeStage.register();
 		ForgeTooltip.register();
+		PagePress.register();
+		ClosingBook.register();
+		Surveyor.register();
+		Thread.ofPlatform().daemon().name("Book paper").start(BookArt::prepare);
 
-		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R,
-				KeyMapping.Category.register(ServidorSurvival.id("main"))));
+		KeyMapping.Category category = KeyMapping.Category.register(ServidorSurvival.id("main"));
+		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R, category));
+		mapKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.map", InputConstants.KEY_M, category));
+		ClientLifecycleEvents.CLIENT_STARTED.register(ServidorSurvivalClient::freeMapKey);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			while (open.consumeClick()) {
+			while (openKey.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {
-					client.gui.setScreen(new ProfileScreen());
+					BookScreen.openBook(client);
+				}
+			}
+
+			while (mapKey.consumeClick()) {
+				if (client.player != null && client.gui.screen() == null) {
+					BookScreen.openMap(client);
 				}
 			}
 		});
+	}
+
+	/** O chat de voz também vem no M, e abrir o mapa desligaria o microfone. Quem já escolheu outra tecla fica com a dela. */
+	private static void freeMapKey(Minecraft client) {
+		KeyMapping mute = KeyMapping.get(MUTE_KEY);
+
+		if (mute != null && mute.isDefault() && mute.same(mapKey)) {
+			mute.setKey(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_J));
+			KeyMapping.resetMapping();
+			client.options.save();
+		}
 	}
 }

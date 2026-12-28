@@ -97,6 +97,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 	private void opensWithTheKey() {
 		context.getInput().pressKey(InputConstants.KEY_R);
 		context.waitForScreen(ProfileScreen.class);
+		context.setScreen(ProfileScreen::new);
 		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 1);
 		screenshot("perfil");
 	}
@@ -161,6 +162,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.waitFor(client -> ClientState.market() != null && ClientState.market().entries().size() == 2);
 		screenshot("mercado");
 
+		click("Apple");
 		click("Trocar");
 		click("Confirmar?");
 		context.waitFor(client -> ClientState.market().entries().size() == 1);
@@ -254,7 +256,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		screenshot("classe");
 		clickFirst(button -> button.getMessage().getString().equals("Escolher"));
-		click("Confirmar?");
+		click("Confirmar? Não tem volta");
 		waitForProfile(profile -> profile.classId().equals("guerreiro"));
 		open(SkillsScreen::new);
 		context.waitTicks(5);
@@ -408,9 +410,10 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 	private void sellDiamonds(int count, String price) {
 		int slot = server.computeOnServer(running -> player(running).getInventory().findSlotMatchingItem(new ItemStack(Items.DIAMOND)));
-		int row = slot < 9 ? 3 : slot / 9 - 1;
-		context.runOnClient(client -> clickAt(client.gui.screen(), (client.gui.screen().width - 320) / 2 + 8 + slot % 9 * 18 + 8,
-				(client.gui.screen().height - 216) / 2 + 42 + row * 18 + 8));
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SellScreen) client.gui.screen()).positionOf(slot);
+			clickAt(client.gui.screen(), position.x(), position.y());
+		});
 		type(0, String.valueOf(count));
 		type(1, price);
 		context.waitTicks(2);

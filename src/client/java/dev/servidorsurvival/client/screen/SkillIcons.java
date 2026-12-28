@@ -49,7 +49,10 @@ final class SkillIcons {
 	}
 
 	static ItemStack of(SkillNode node) {
-		return new ItemStack(node.effects().stream().findFirst()
-				.map(effect -> ICONS.get(effect.attribute() == null ? effect.perk() : effect.attribute())).orElse(Items.NETHER_STAR));
+		return node.effects().stream().findFirst().map(SkillIcons::of).orElseGet(() -> new ItemStack(Items.NETHER_STAR));
+	}
+
+	static ItemStack of(Effect effect) {
+		return new ItemStack(ICONS.getOrDefault(effect.attribute() == null ? effect.perk() : effect.attribute(), Items.NETHER_STAR));
 	}
 }

@@ -3,8 +3,11 @@
 	"package": "dev.servidorsurvival.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"BiomeManagerAccessor",
 		"ClientPacketListenerMixin",
+		"GameRendererMixin",
 		"GuiGraphicsExtractorAccessor",
+		"GuiRendererMixin",
 		"ItemModelResolverMixin",
 		"ItemStackRenderStateMixin"
 	],

@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 5 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 6 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -17,7 +17,7 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 ### Cliente para servidor (`ClientPayloads`)
 | Mensagem | Campos | Uso |
 |---|---|---|
-| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas e redistribuir habilidades |
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades e mapa |
 | `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
 | `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
 | `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |
@@ -47,11 +47,13 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `Quests` | `entries` | Quests e progresso |
 | `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
 | `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
+| `MapInfo` | `dimension`, `bed`, `heart`, `members`, `ownLand`, `clanLand` | O que é do jogador ou do clã na dimensão em que ele está. O terreno explorado não passa pelo servidor |
 
 Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
 
 ## Para as telas
-- `ClientState` guarda a última cópia de cada mensagem. Estender `ModScreen` para ter as abas e os avisos.
+- `ClientState` guarda a última cópia de cada mensagem. Uma página do livro estende `BookScreen`, e um sistema que ocupa a tela inteira estende `WideScreen`. As duas já têm os avisos.
+- Uma página do livro separa a arte do conteúdo: `paint` pinta o papel só quando os dados mudam, e `draw` escreve textos e itens a cada quadro.
 - Pedir os dados ao abrir a tela, não ao entrar no mundo: o EasyAuth descarta mensagens de mods enviadas antes do `/login`.
 
 ## Para criar uma mensagem

@@ -34,7 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** Forja em tela cheia: a arma e o núcleo vêm da barra, o jogador escolhe um poder e bate três vezes. */
-public final class ForgeScreen extends ModScreen {
+public final class ForgeScreen extends WideScreen {
 	private static final int HITS = 3;
 	private static final int LINE = 11;
 	private static final int SLOT = 20;
@@ -85,7 +85,7 @@ public final class ForgeScreen extends ModScreen {
 	private int optionHeight;
 
 	public ForgeScreen() {
-		super(Tab.FORGE);
+		super(Chapter.FORGE);
 	}
 
 	@Override
@@ -94,21 +94,16 @@ public final class ForgeScreen extends ModScreen {
 	}
 
 	@Override
-	protected int panelHeight() {
-		return height;
-	}
-
-	@Override
 	protected void build(GameConfig config) {
-		centerSize = Math.min(height - SkillsScreen.BAR_HEIGHT - 48, width - 2 * (112 + 2 * PADDING));
+		centerSize = Math.min(height - BAR_HEIGHT - 48, width - 2 * (112 + 2 * PADDING));
 		centerX = (width - centerSize) / 2;
-		centerY = SkillsScreen.BAR_HEIGHT + 4;
+		centerY = BAR_HEIGHT + 4;
 		panelWidth = Math.min(SIDE_PANEL_MAX, centerX - 2 * PADDING);
 		optionHeight = Math.min(OPTION_MAX_HEIGHT, (centerSize - OPTIONS_TOP - COST_HEIGHT - 2) / OPTIONS_PER_LEVEL);
 		refreshOptions(config);
 
 		if (chosen != null && !waiting) {
-			button(text("forge.strike"), PADDING + 6 - left, centerY + 62 - top, panelWidth - 12, () -> swing(ForgeSparks.SIDE / 2f, ForgeSparks.SIDE / 2f));
+			button(text("forge.strike"), PADDING + 6, centerY + 62, panelWidth - 12, () -> swing(ForgeSparks.SIDE / 2f, ForgeSparks.SIDE / 2f));
 		}
 	}
 
@@ -308,7 +303,7 @@ public final class ForgeScreen extends ModScreen {
 		int size = Math.max(width, height);
 		graphics.blit(RenderPipelines.GUI_TEXTURED, SkillsScreen.BACKGROUND, (width - size) / 2, (height - size) / 2, 0, 0, size, size,
 				SkillsScreen.BACKGROUND_SIZE, SkillsScreen.BACKGROUND_SIZE, SkillsScreen.BACKGROUND_SIZE, SkillsScreen.BACKGROUND_SIZE);
-		graphics.fill(0, 0, width, SkillsScreen.BAR_HEIGHT, SkillsScreen.BAR_COLOR);
+		graphics.fill(0, 0, width, BAR_HEIGHT, SkillsScreen.BAR_COLOR);
 
 		if (ClientState.config() != null) {
 			panel(graphics, PADDING);
@@ -478,7 +473,7 @@ public final class ForgeScreen extends ModScreen {
 			line(graphics, x, bottom, text("forge.item"), coreName(target + 1), tier.textColor());
 			line(graphics, x, bottom + LINE, text("forge.money"), Component.literal(number(cost.price())), poor ? RED : WHITE);
 			line(graphics, x, bottom + 2 * LINE, text("forge.level"), Component.literal(number(cost.level())), low ? RED : WHITE);
-			writeFitted(graphics, cost.source(), x - left, bottom + 3 * LINE - top, panelWidth - 12, GRAY);
+			writeFitted(graphics, cost.source(), x, bottom + 3 * LINE, panelWidth - 12, GRAY);
 		}
 	}
 
@@ -490,7 +485,7 @@ public final class ForgeScreen extends ModScreen {
 		graphics.outline(x, y, right - x, optionHeight - 2, highlighted ? tier.color() : 0x30FFFFFF);
 		option.aura.draw(graphics, x + 6, y + (optionHeight - 2 - OPTION_ICON) / 2, OPTION_ICON);
 		int textX = x + OPTION_ICON + 13;
-		writeFitted(graphics, option.power.name(), textX - left, y + 2 - top, right - textX - 2, lost ? 0xFF6E6A78 : WHITE);
+		writeFitted(graphics, option.power.name(), textX, y + 2, right - textX - 2, lost ? 0xFF6E6A78 : WHITE);
 		// A fonte do jogo é larga para esta coluna, então a descrição vai em tamanho menor.
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(textX, y + 12);
@@ -533,14 +528,14 @@ public final class ForgeScreen extends ModScreen {
 
 		ForgeData data = ForgeItems.data(weapon);
 		ForgeTier tier = data.level() == 0 ? null : ForgeTier.ofLevel(data.level());
-		writeFitted(graphics, weapon.getHoverName().getString(), x - left, y + LINE - top, panelWidth - 12, tier == null ? WHITE : tier.textColor());
+		writeFitted(graphics, weapon.getHoverName().getString(), x, y + LINE, panelWidth - 12, tier == null ? WHITE : tier.textColor());
 		line(graphics, x, y + 2 * LINE + 2, text("forge.rarity"), tier == null ? text("forge.no_rarity") : tier.displayName(), WHITE);
 		String bonusName = group(config).map(ForgeRules.Weapon::bonusName).orElse("");
 		Component bonus = tier == null ? text("forge.no_bonus") : Component.literal("+" + number(Math.round(config.forge().level(tier).bonusPercent())) + "%");
 		line(graphics, x, y + 3 * LINE + 2, text("forge.bonus"), bonus, WHITE);
 
 		if (tier != null) {
-			writeFitted(graphics, bonusName, x - left, y + 4 * LINE - top, panelWidth - 12, GRAY);
+			writeFitted(graphics, bonusName, x, y + 4 * LINE, panelWidth - 12, GRAY);
 		}
 
 		boolean choosesMotion = AuraLooks.of(weapon).filter(AuraLook::moves).isPresent();
@@ -557,7 +552,7 @@ public final class ForgeScreen extends ModScreen {
 				graphics.fill(x - 3, lineY - 2, x - 1, lineY + 9, forged.color());
 			}
 
-			writeFitted(graphics, config.forge().power(data.powers().get(i)).map(ForgeRules.Power::name).orElse(data.powers().get(i)), x + 2 - left, lineY - top, panelWidth - 16,
+			writeFitted(graphics, config.forge().power(data.powers().get(i)).map(ForgeRules.Power::name).orElse(data.powers().get(i)), x + 2, lineY, panelWidth - 16,
 					forged.textColor());
 		}
 

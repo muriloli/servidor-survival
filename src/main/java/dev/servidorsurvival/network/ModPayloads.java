@@ -5,7 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 5;
+	public static final int PROTOCOL_VERSION = 6;
 
 	private ModPayloads() {
 	}
@@ -23,6 +23,7 @@ public final class ModPayloads {
 		toClient.register(ServerPayloads.Quests.TYPE, ServerPayloads.Quests.CODEC);
 		toClient.register(ServerPayloads.ClanInfo.TYPE, ServerPayloads.ClanInfo.CODEC);
 		toClient.register(ServerPayloads.ContractPage.TYPE, ServerPayloads.ContractPage.CODEC);
+		toClient.register(ServerPayloads.MapInfo.TYPE, ServerPayloads.MapInfo.CODEC);
 
 		PayloadTypeRegistry<RegistryFriendlyByteBuf> toServer = PayloadTypeRegistry.serverboundPlay();
 		toServer.register(ClientPayloads.SimpleRequest.TYPE, ClientPayloads.SimpleRequest.CODEC);

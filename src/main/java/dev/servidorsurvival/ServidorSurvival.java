@@ -9,6 +9,7 @@ import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
 import dev.servidorsurvival.forge.ForgeService;
+import dev.servidorsurvival.map.MapService;
 import dev.servidorsurvival.site.SiteService;
 import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.network.ClientPayloads;
@@ -81,6 +82,7 @@ public final class ServidorSurvival implements ModInitializer {
 				case CLAN -> ClanService.send(player);
 				case CLAIM_MAILBOX -> MarketService.claimMailbox(player);
 				case RESET_SKILLS -> ProgressService.resetSkills(player);
+				case MAP -> MapService.send(player);
 			}
 		});
 	}
