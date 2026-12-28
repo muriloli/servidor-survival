@@ -27,8 +27,8 @@ import net.minecraft.world.level.ChunkPos;
  * Usar na thread do jogo: só a gravação dos arquivos acontece fora dela.
  */
 public final class MapAtlas {
-	/** Lado de uma casa do mapa, em blocos: o mesmo passo em que o jogo guarda os biomas. */
-	static final int CELL = 4;
+	/** Lado de uma casa do mapa, em blocos. */
+	static final int CELL = 2;
 
 	private static final int MAX_PLACES = 500;
 	private static final int MAX_TRAIL = 400;
@@ -41,6 +41,8 @@ public final class MapAtlas {
 	private final Path folder;
 	private final boolean cave;
 	private final Map<Long, MapRegion> regions = new HashMap<>();
+	private long lastKey = ChunkPos.INVALID_CHUNK_POS;
+	private MapRegion lastRegion;
 	private final List<Place> places;
 	private int placesRevision;
 	private boolean placesUnsaved;
@@ -88,6 +90,7 @@ public final class MapAtlas {
 		if (region == null) {
 			region = new MapRegion();
 			regions.put(key, region);
+			lastRegion = region;
 		}
 
 		region.set(Math.floorMod(cellX, MapRegion.SIZE), Math.floorMod(cellZ, MapRegion.SIZE), land, height);
@@ -114,6 +117,11 @@ public final class MapAtlas {
 	/** Nulo onde nada foi explorado. O que já se sabe que não existe fica guardado, para não procurar o arquivo de novo. */
 	private MapRegion region(int cellX, int cellZ) {
 		long key = key(cellX, cellZ);
+
+		if (key == lastKey) {
+			return lastRegion;
+		}
+
 		MapRegion region = regions.get(key);
 
 		if (region == null && !regions.containsKey(key)) {
@@ -121,6 +129,8 @@ public final class MapAtlas {
 			regions.put(key, region);
 		}
 
+		lastKey = key;
+		lastRegion = region;
 		return region;
 	}
 

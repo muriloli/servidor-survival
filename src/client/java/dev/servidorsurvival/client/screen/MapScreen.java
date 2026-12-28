@@ -48,10 +48,11 @@ public final class MapScreen extends BookScreen {
 	private static final int MAP_Y = 9;
 	private static final int MAP_WIDTH = 336;
 	private static final int MAP_HEIGHT = 186;
-	private static final int[] BLOCKS_PER_POINT = {2, 4, 8};
+	private static final double[] BLOCKS_PER_POINT = {0.5, 1, 2, 4, 8};
 	private static final int RULER = 50;
 	private static final int REFRESH_TICKS = 40;
 	private static final int TRAIL_GAP = 5;
+	private static final int DASH_STEP = 8;
 	private static final int TRAIL_COLOR = 0xC09C2418;
 
 	private static final int COMPASS_X = MAP_X + MAP_WIDTH - MapArt.COMPASS_WIDTH - 4;
@@ -69,7 +70,7 @@ public final class MapScreen extends BookScreen {
 	private static final int WRITING_STEP_X = 230;
 	private static final int WRITING_STEP_Y = 130;
 
-	private static int zoom;
+	private static int zoom = 1;
 
 	/** Lugar que mostra uma dica com o mouse em cima. */
 	private record Spot(int x, int y, int width, int height, List<Component> tip, @Nullable Place place) {
@@ -147,7 +148,7 @@ public final class MapScreen extends BookScreen {
 
 	/* ---- Medidas ---- */
 
-	private static int blocksPerPoint() {
+	private static double blocksPerPoint() {
 		return BLOCKS_PER_POINT[zoom];
 	}
 
@@ -186,6 +187,10 @@ public final class MapScreen extends BookScreen {
 
 	private int blockZ(double pageY) {
 		return (int) Math.floor((pageY - MAP_Y + exactFirstZ()) * blocksPerPoint());
+	}
+
+	private static int blockAt(int point) {
+		return (int) Math.floor(point * blocksPerPoint());
 	}
 
 	private static boolean isOverMap(int x, int y) {
@@ -275,8 +280,8 @@ public final class MapScreen extends BookScreen {
 
 		int playerX = pageX(player.getX());
 		int playerY = pageY(player.getZ());
-		MapArt.drawPlayer(graphics, look(), classIcon(), left + playerX, top + playerY, player.getYRot());
-		addSpot(playerX - 10, MapArt.shieldTop(playerY), 20, 34, null, text("map_you"), position(player.getBlockX(), player.getBlockZ()));
+		MapArt.drawPlayer(graphics, left + playerX, top + playerY, player.getYRot());
+		addSpot(playerX - MapArt.ARROW / 2, playerY - MapArt.ARROW / 2, MapArt.ARROW, MapArt.ARROW, null, text("map_you"), position(player.getBlockX(), player.getBlockZ()));
 		graphics.pose().popMatrix();
 		graphics.disableScissor();
 	}
@@ -320,7 +325,7 @@ public final class MapScreen extends BookScreen {
 	private static boolean isBlank(MapAtlas atlas, int mapX, int mapY, int width) {
 		for (int y = -8; y <= MapArt.WRITING_HEIGHT + 8; y += 8) {
 			for (int x = -8; x <= width + 8; x += 8) {
-				if (atlas.isKnown((mapX + x) * blocksPerPoint(), (mapY + y) * blocksPerPoint())) {
+				if (atlas.isKnown(blockAt(mapX + x), blockAt(mapY + y))) {
 					return false;
 				}
 			}
@@ -347,7 +352,7 @@ public final class MapScreen extends BookScreen {
 
 	/** Um chunk do terreno, com a borda tracejada só onde ele acaba. */
 	private void drawLand(GuiGraphicsExtractor graphics, ChunkPos chunk) {
-		int size = 16 / blocksPerPoint();
+		int size = (int) (16 / blocksPerPoint());
 		int x = left + pageX(chunk.getMinBlockX());
 		int y = top + pageY(chunk.getMinBlockZ());
 
@@ -355,23 +360,31 @@ public final class MapScreen extends BookScreen {
 			return;
 		}
 
-		int dash = Math.max(1, size * 5 / 8);
 		graphics.fill(x, y, x + size, y + size, 0x389C2418);
 
 		if (!land.contains(new ChunkPos(chunk.x(), chunk.z() - 1))) {
-			graphics.fill(x, y, x + dash, y + 1, Ink.RED);
+			drawDashes(graphics, x, y, size, true);
 		}
 
 		if (!land.contains(new ChunkPos(chunk.x(), chunk.z() + 1))) {
-			graphics.fill(x, y + size - 1, x + dash, y + size, Ink.RED);
+			drawDashes(graphics, x, y + size - 1, size, true);
 		}
 
 		if (!land.contains(new ChunkPos(chunk.x() - 1, chunk.z()))) {
-			graphics.fill(x, y, x + 1, y + dash, Ink.RED);
+			drawDashes(graphics, x, y, size, false);
 		}
 
 		if (!land.contains(new ChunkPos(chunk.x() + 1, chunk.z()))) {
-			graphics.fill(x + size - 1, y, x + size, y + dash, Ink.RED);
+			drawDashes(graphics, x + size - 1, y, size, false);
+		}
+	}
+
+	private static void drawDashes(GuiGraphicsExtractor graphics, int x, int y, int length, boolean level) {
+		int step = Math.min(length, DASH_STEP);
+		int dash = Math.max(1, step * 5 / 8);
+
+		for (int from = 0; from < length; from += step) {
+			graphics.fill(level ? x + from : x, level ? y : y + from, level ? x + from + dash : x + 1, level ? y + 1 : y + from + dash, Ink.RED);
 		}
 	}
 
@@ -467,7 +480,7 @@ public final class MapScreen extends BookScreen {
 		MapArt.write(graphics, title, x + (width - MapArt.writingWidth(title)) / 2, y + 2, Ink.RED);
 		graphics.text(font, name, x + (width - font.width(name)) / 2, y + 20, Ink.SOFT, false);
 
-		Component length = text("map_scale", number((long) RULER * blocksPerPoint()));
+		Component length = text("map_scale", number(Math.round(RULER * blocksPerPoint())));
 		int rulerY = top + MAP_Y + MAP_HEIGHT - 23;
 		MapArt.drawPaper(graphics, x, rulerY, Math.max(RULER, font.width(length)) + 10, 19);
 		graphics.text(font, length, x + 5, rulerY + 3, Ink.BLACK, false);
@@ -630,9 +643,9 @@ public final class MapScreen extends BookScreen {
 		/** O lugar embaixo do mouse continua embaixo dele. */
 		@Override
 		public boolean mouseScrolled(double mouseX, double mouseY, double scrolledX, double scrolledY) {
-			int before = blocksPerPoint();
+			double before = blocksPerPoint();
 			zoom = Math.clamp(zoom - (int) Math.signum(scrolledY), 0, BLOCKS_PER_POINT.length - 1);
-			int change = before - blocksPerPoint();
+			double change = before - blocksPerPoint();
 			centerX += (mouseX - left - MAP_X - MAP_WIDTH / 2.0) * change;
 			centerZ += (mouseY - top - MAP_Y - MAP_HEIGHT / 2.0) * change;
 			return true;

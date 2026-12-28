@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 public final class MapTiles {
 	private static final int MAX_TILES = 160;
 
-	private record Key(int blocksPerPoint, int x, int y) {
+	private record Key(double blocksPerPoint, int x, int y) {
 	}
 
 	private static final class Tile {
@@ -40,7 +40,7 @@ public final class MapTiles {
 	}
 
 	/** Área à vista, em pontos do mapa contados a partir do zero do mundo. */
-	public record View(MapAtlas atlas, int blocksPerPoint, int left, int top, int width, int height) {
+	public record View(MapAtlas atlas, double blocksPerPoint, int left, int top, int width, int height) {
 	}
 
 	/** Pinta tudo o que falta e espera, para a página já aparecer pronta quando o livro se abre. */
@@ -94,7 +94,7 @@ public final class MapTiles {
 		int left = key.x() * MapPainter.TILE - MapPainter.MARGIN;
 		int top = key.y() * MapPainter.TILE - MapPainter.MARGIN;
 		int size = MapPainter.TILE + 2 * MapPainter.MARGIN;
-		int scale = key.blocksPerPoint();
+		double scale = key.blocksPerPoint();
 		long land = atlas.revision(cell(left, scale), cell(top, scale), cell(left + size, scale), cell(top + size, scale));
 
 		if (land == 0) {
@@ -111,7 +111,7 @@ public final class MapTiles {
 
 		if (tile.painting == null && tile.revision != revision) {
 			tile.revision = revision;
-			List<int[]> avoided = atlas.places().stream().map(place -> new int[] {Math.floorDiv(place.x(), scale), Math.floorDiv(place.z(), scale)}).toList();
+			List<int[]> avoided = atlas.places().stream().map(place -> new int[] {(int) Math.floor(place.x() / scale), (int) Math.floor(place.z() / scale)}).toList();
 			MapPatch patch = MapPatch.copy(atlas, left, top, size, scale, avoided);
 			tile.painting = CompletableFuture.supplyAsync(() -> MapPainter.paint(patch));
 		}
@@ -119,8 +119,8 @@ public final class MapTiles {
 		return tile;
 	}
 
-	private static int cell(int point, int blocksPerPoint) {
-		return Math.floorDiv(point * blocksPerPoint, MapAtlas.CELL);
+	private static int cell(int point, double blocksPerPoint) {
+		return (int) Math.floor(point * blocksPerPoint / MapAtlas.CELL);
 	}
 
 	private static void show(Tile tile, Painting painting) {

@@ -11,7 +11,7 @@ final class MapPainter {
 	static final int TILE = 64;
 	/** Alcance de um símbolo mais o da faixa a lápis: o que está além disto não muda a folha. */
 	static final int MARGIN = 52;
-	/** O traço treme até isto, em casas do atlas. */
+	/** O traço treme até isto, em casas da cópia. */
 	static final int SWAY_CELLS = 5;
 
 	private static final int SIZE = TILE + 2 * MARGIN;
@@ -20,6 +20,8 @@ final class MapPainter {
 	private static final int FAR = 9999;
 	private static final int PENCIL_BLOCKS = 56;
 	private static final int CAVE_PENCIL_BLOCKS = 14;
+	/** De perto, a faixa a lápis não pode tomar a página nem passar da margem. */
+	private static final int MAX_PENCIL = 28;
 	private static final double SWAY = 4;
 	private static final int CELL_WIDTH = 10;
 	private static final int CELL_HEIGHT = 7;
@@ -34,10 +36,13 @@ final class MapPainter {
 	private final int[] fromUnknown;
 	private final int[] fromBorder;
 	private final double pencilWidth;
+	private final int cliff;
 
 	private MapPainter(MapPatch patch) {
 		this.patch = patch;
-		pencilWidth = Math.max(4, (patch.cave() ? CAVE_PENCIL_BLOCKS : PENCIL_BLOCKS) / (double) patch.blocksPerPoint());
+		pencilWidth = Math.clamp((patch.cave() ? CAVE_PENCIL_BLOCKS : PENCIL_BLOCKS) / patch.blocksPerPoint(), 4, MAX_PENCIL);
+		cliff = Math.clamp(Math.round(CLIFF * patch.blocksPerPoint() / 2), 3, CLIFF);
+		double sway = Math.max(SWAY, 1.6 * MapAtlas.CELL / patch.blocksPerPoint());
 		boolean[] unknown = new boolean[SIZE * SIZE];
 		boolean[] border = new boolean[SIZE * SIZE];
 
@@ -45,8 +50,8 @@ final class MapPainter {
 			for (int x = 0; x < SIZE; x++) {
 				int worldX = patch.left() + x;
 				int worldY = patch.top() + y;
-				int blockX = (int) ((worldX + (Painting.cloud(worldX, worldY, 6, 41) - 0.5) * SWAY) * patch.blocksPerPoint());
-				int blockZ = (int) ((worldY + (Painting.cloud(worldX, worldY, 6, 42) - 0.5) * SWAY) * patch.blocksPerPoint());
+				int blockX = (int) Math.floor((worldX + (Painting.cloud(worldX, worldY, 6, 41) - 0.5) * sway) * patch.blocksPerPoint());
+				int blockZ = (int) Math.floor((worldY + (Painting.cloud(worldX, worldY, 6, 42) - 0.5) * sway) * patch.blocksPerPoint());
 				int index = y * SIZE + x;
 				lands[index] = patch.land(blockX, blockZ);
 				heights[index] = (short) patch.height(blockX, blockZ);
@@ -178,7 +183,7 @@ final class MapPainter {
 
 		int drop = heights[(y - 2) * SIZE + x - 2] - heights[(y + 2) * SIZE + x + 2];
 
-		if (drop >= CLIFF && Math.floorMod(worldX + worldY, 3) == 0 && Painting.cloud(worldX, worldY, 5, 46) > 0.36) {
+		if (drop >= cliff && Math.floorMod(worldX + worldY, 3) == 0 && Painting.cloud(worldX, worldY, 5, 46) > 0.36) {
 			page.dot(x, y, 0x90000000 | INK & 0xFFFFFF);
 		}
 	}

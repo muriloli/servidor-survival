@@ -557,7 +557,7 @@ public abstract class BookScreen extends ModScreen {
 	}
 
 	/** Quem ainda não tem classe leva um livro comum na capa. */
-	protected static ItemStack classIcon() {
+	private static ItemStack classIcon() {
 		GameConfig config = ClientState.config();
 		ServerPayloads.Profile profile = ClientState.profile();
 		return config == null || profile == null ? stack("minecraft:book")

@@ -10,9 +10,11 @@ import java.util.zip.GZIPOutputStream;
 
 /** Pedaço do mapa de {@value #SIZE} casas de lado. Cada casa guarda o tipo e a altura do terreno. */
 final class MapRegion {
-	static final int SIZE = 128;
+	static final int SIZE = 256;
 
-	private static final int FORMAT = 1;
+	private static final int FORMAT = 2;
+	/** Antes, uma casa tinha o dobro do lado, na mesma área. */
+	private static final int COARSE_FORMAT = 1;
 
 	private final byte[] lands = new byte[SIZE * SIZE];
 	private final short[] heights = new short[SIZE * SIZE];
@@ -72,14 +74,24 @@ final class MapRegion {
 		try (DataInputStream in = new DataInputStream(new GZIPInputStream(new ByteArrayInputStream(saved)))) {
 			int format = in.readUnsignedByte();
 
-			if (format != FORMAT) {
+			if (format != FORMAT && format != COARSE_FORMAT) {
 				throw new IOException("Formato de mapa desconhecido: " + format);
 			}
 
-			in.readFully(region.lands);
+			int repeat = format == COARSE_FORMAT ? 2 : 1;
+			int size = SIZE / repeat;
+			byte[] lands = in.readNBytes(size * size);
+			short[] heights = new short[size * size];
 
-			for (int i = 0; i < region.heights.length; i++) {
-				region.heights[i] = in.readShort();
+			for (int i = 0; i < heights.length; i++) {
+				heights[i] = in.readShort();
+			}
+
+			for (int z = 0; z < SIZE; z++) {
+				for (int x = 0; x < SIZE; x++) {
+					region.lands[z * SIZE + x] = lands[z / repeat * size + x / repeat];
+					region.heights[z * SIZE + x] = heights[z / repeat * size + x / repeat];
+				}
 			}
 		}
 

@@ -1,8 +1,6 @@
 package dev.servidorsurvival.client.map;
 
-import dev.servidorsurvival.client.book.BookLook;
 import dev.servidorsurvival.client.book.Ink;
-import dev.servidorsurvival.client.book.PageArt;
 import dev.servidorsurvival.client.book.PaintedTexture;
 import dev.servidorsurvival.client.book.Painting;
 import dev.servidorsurvival.client.book.Quill;
@@ -13,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.PlayerSkin;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /** O que fica por cima do terreno: etiquetas, rosa dos ventos, régua e quem está no mapa. */
@@ -22,17 +19,13 @@ public final class MapArt {
 	public static final int COMPASS_HEIGHT = 56;
 	public static final int WRITING_HEIGHT = 18;
 
-	private static final int SHIELD = 20;
-	private static final int SHIELD_HEIGHT = 24;
-	private static final int ARROW = 9;
+	public static final int ARROW = 17;
 	private static final int FACE = 10;
 	private static final int TITLE_BASELINE = 14;
 
 	private static final PaintedTexture COMPASS = new PaintedTexture("compass", COMPASS_WIDTH, COMPASS_HEIGHT);
-	private static final PaintedTexture SHIELD_PAPER = new PaintedTexture("map_shield", SHIELD, SHIELD_HEIGHT);
 	private static final PaintedTexture ARROW_PAPER = new PaintedTexture("map_arrow", ARROW, ARROW);
 	private static final Map<String, PaintedTexture> WRITINGS = new HashMap<>();
-	private static @Nullable BookLook shieldLook;
 	private static boolean painted;
 
 	private MapArt() {
@@ -46,22 +39,26 @@ public final class MapArt {
 		painted = true;
 		COMPASS.show(compass());
 		Painting arrow = new Painting(ARROW, ARROW);
+		paintArrow(arrow, 0, Ink.parchment(6));
+		paintArrow(arrow, 1, Ink.BLACK);
+		paintArrow(arrow, 2, Ink.RED);
+		ARROW_PAPER.show(arrow);
+	}
 
-		for (int row = 0; row < ARROW; row++) {
-			int half = row / 2;
-			int notch = Math.max(0, row - 6);
-			arrow.block(ARROW / 2 - half, row, 2 * half + 1, 1, Ink.BLACK);
+	/** Uma camada da seta, cada uma menor que a de baixo: o contorno claro a separa dos desenhos do terreno. */
+	private static void paintArrow(Painting arrow, int inset, int color) {
+		int center = ARROW / 2;
 
-			if (row > 1) {
-				arrow.block(ARROW / 2 - half + 1, row, 2 * half - 1, 1, Ink.RED);
-			}
+		for (int row = 2 * inset; row < ARROW - inset; row++) {
+			int half = row / 2 - inset;
+			int notch = row - (ARROW - 5) + inset;
 
-			for (int cut = -notch + 1; cut < notch; cut++) {
-				arrow.erase(ARROW / 2 + cut, row);
+			for (int x = -half; x <= half; x++) {
+				if (Math.abs(x) >= notch) {
+					arrow.dot(center + x, row, color);
+				}
 			}
 		}
-
-		ARROW_PAPER.show(arrow);
 	}
 
 	/** Rosa dos ventos em um papel preso por um clipe de latão. */
@@ -159,35 +156,15 @@ public final class MapArt {
 		}
 	}
 
-	/** O escudo do jogador, com a ponta sobre a seta que mostra para onde ele olha. */
-	public static void drawPlayer(GuiGraphicsExtractor graphics, BookLook look, ItemStack icon, int x, int y, float yaw) {
+	/** A seta do jogador aponta para onde ele olha. */
+	public static void drawPlayer(GuiGraphicsExtractor graphics, int x, int y, float yaw) {
 		paintOnce();
-
-		if (look != shieldLook) {
-			shieldLook = look;
-			Painting shield = new Painting(SHIELD, SHIELD_HEIGHT);
-			PageArt.shield(shield, 0, 0, SHIELD, look.field());
-			SHIELD_PAPER.show(shield);
-		}
-
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x + 0.5f, y + 0.5f);
 		graphics.pose().rotate((float) Math.toRadians(yaw + 180));
 		graphics.pose().translate(-ARROW / 2f, -ARROW / 2f);
 		ARROW_PAPER.draw(graphics, 0, 0);
 		graphics.pose().popMatrix();
-
-		int top = shieldTop(y);
-		SHIELD_PAPER.draw(graphics, x - SHIELD / 2, top);
-		graphics.pose().pushMatrix();
-		graphics.pose().translate(x - 6, top + 4);
-		graphics.pose().scale(0.75f);
-		graphics.item(icon, 0, 0);
-		graphics.pose().popMatrix();
-	}
-
-	public static int shieldTop(int y) {
-		return y - SHIELD_HEIGHT - 5;
 	}
 
 	/** O rosto do colega em uma moldura azul. Sem a imagem dele, fica a primeira letra do nome. */

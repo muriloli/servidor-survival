@@ -100,13 +100,18 @@ public final class MapClientGameTest implements FabricClientGameTest {
 		context.setScreen(MapScreen::new);
 		showsLandAndClan(world);
 		context.takeScreenshot("perto");
+		scroll(1);
+		photograph("bem_perto");
+		scroll(-1);
 		scroll(-1);
 		photograph("medio");
+		scroll(-1);
 		scroll(-1);
 		photograph("longe");
 		context.getInput().resizeWindow(1920, 1080);
 		context.waitTicks(5);
 		photograph("longe_1080p");
+		scroll(1);
 		scroll(1);
 		photograph("medio_1080p");
 		scroll(1);

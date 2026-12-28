@@ -64,12 +64,6 @@ public final class Painting {
 		return color;
 	}
 
-	public void erase(int x, int y) {
-		if (x >= 0 && y >= 0 && x < width && y < height) {
-			pixels[y * width + x] = 0;
-		}
-	}
-
 	public void block(int x, int y, int blockWidth, int blockHeight, int color) {
 		for (int row = y; row < y + blockHeight; row++) {
 			for (int column = x; column < x + blockWidth; column++) {
