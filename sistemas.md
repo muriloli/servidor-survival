@@ -4,7 +4,8 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 
 ## Para os jogadores
 - Tecla **G** abre as telas: Perfil, Status, Habilidades, Classe, Mercado, Quests e Clã.
-- Nível e moedas aparecem sempre à direita da hotbar.
+- Nível e moedas aparecem à direita da hotbar.
+- A hotbar, o nível e as moedas somem depois de 3 segundos sem uso. Voltam ao trocar de espaço, apertar o número de um espaço, mudar um item da hotbar, gastar o item da mão ou mudar o saldo ou o nível. Vida, fome e XP ficam sempre na tela.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.
@@ -48,6 +49,8 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `contracts.json` | Nível mínimo, taxa, prazo e limites dos contratos |
 | `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
 | `season.json` | Dimensões e força dos monstros em cada semana |
+
+O tempo da hotbar é de cada jogador: `hotbarSeconds` em `config/servidorsurvival/client.json`, na pasta do jogo dele. Com `0`, ela nunca some. Vale ao abrir o jogo de novo.
 
 O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaims-server.toml`. O bônus do coração é gravado pelo nosso mod no `bonusChunkClaims` de cada jogador, então um valor posto ali à mão é substituído. Um `clans.json` criado antes do `claimsPerLevel` não dá terreno extra até receber esse campo.
 

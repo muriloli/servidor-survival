@@ -12,7 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-/** Nível e moedas à direita da hotbar. */
+/** Nível e moedas à direita da hotbar. Some e volta junto com ela. */
 public final class ProfileHud {
 	/** Metade da hotbar mais o espaço da segunda mão e do indicador de ataque. */
 	private static final int OFFSET_FROM_CENTER = 91 + 32;
@@ -26,7 +26,7 @@ public final class ProfileHud {
 	}
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, ServidorSurvival.id("profile"), ProfileHud::draw);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, ServidorSurvival.id("profile"), HotbarHider.sliding(ProfileHud::draw));
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics, DeltaTracker delta) {

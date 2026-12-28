@@ -30,6 +30,11 @@ public final class ConfigFiles {
 				read(directory, "contracts.json", ContractRules.class));
 	}
 
+	public static ClientSettings loadClient(Path directory) throws IOException {
+		Files.createDirectories(directory);
+		return read(directory, "client.json", ClientSettings.class);
+	}
+
 	public static String toJson(GameConfig config) {
 		return GSON.toJson(config);
 	}
