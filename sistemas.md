@@ -5,7 +5,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 ## Para os jogadores
 - Tecla **G** abre as telas: Perfil, Status, Habilidades, Classe, Mercado, Quests e Clã.
 - Nível e moedas aparecem à direita da hotbar.
-- A hotbar, o nível e as moedas somem depois de 3 segundos sem uso. Voltam ao trocar de espaço, apertar o número de um espaço, mudar um item da hotbar, gastar o item da mão ou mudar o saldo ou o nível. Vida, fome e XP ficam sempre na tela.
+- A hotbar, o nível e as moedas somem depois de 3 segundos sem uso. Voltam ao trocar de espaço, apertar o número de um espaço, mudar um item da hotbar, gastar o item da mão, conjurar magia ou mudar o saldo ou o nível. Vida, fome e XP ficam sempre na tela e descem para o lugar dela.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.

@@ -49,6 +49,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
@@ -97,6 +98,10 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 	private void hotbarHidesWhenIdle() {
 		context.setScreen(() -> null);
+		server.runOnServer(running -> {
+			player(running).setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+			player(running).setExperienceLevels(7);
+		});
 		give(Items.IRON_PICKAXE, 1);
 		give(Items.COBBLESTONE, 10);
 		context.waitTicks(10);
@@ -123,7 +128,10 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		check(!HotbarHider.isHidden(), "Apertar o número do mesmo espaço deveria mostrar a hotbar");
 		context.getInput().pressKey(InputConstants.KEY_1);
-		server.runOnServer(running -> player(running).getInventory().clearContent());
+		server.runOnServer(running -> {
+			player(running).getInventory().clearContent();
+			player(running).setExperienceLevels(0);
+		});
 		context.waitTicks(5);
 	}
 

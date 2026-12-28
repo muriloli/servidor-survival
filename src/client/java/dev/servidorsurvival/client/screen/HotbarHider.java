@@ -1,25 +1,32 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.compat.SpellCasting;
 import dev.servidorsurvival.client.mixin.KeyMappingAccessor;
 import dev.servidorsurvival.network.ServerPayloads;
+import java.util.List;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Desce a hotbar para fora da tela depois de um tempo sem uso. */
+/** Desce a hotbar para fora da tela depois de um tempo sem uso. As barras acima dela ocupam o lugar que sobra. */
 public final class HotbarHider {
-	private static final int HEIGHT = 24;
+	private static final int HEIGHT = 22;
 	private static final float SLIDE_PER_TICK = 0.25F;
+
+	private static final List<Identifier> BARS = List.of(VanillaHudElements.ARMOR_BAR, VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR,
+			VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR, VanillaHudElements.EXPERIENCE_LEVEL);
 
 	private static final Item[] items = new Item[Inventory.getSelectionSize() + 1];
 	private static @Nullable LocalPlayer player;
@@ -41,6 +48,7 @@ public final class HotbarHider {
 		}
 
 		HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, HotbarHider::sliding);
+		BARS.forEach(bar -> HudElementRegistry.replaceElement(bar, HotbarHider::lowering));
 		ClientTickEvents.START_CLIENT_TICK.register(client -> tick(client, visibleSeconds * 20));
 	}
 
@@ -49,18 +57,25 @@ public final class HotbarHider {
 	}
 
 	static HudElement sliding(HudElement element) {
+		HudElement lowered = lowering(element);
 		return (graphics, delta) -> {
-			float amount = Mth.lerp(delta.getGameTimeDeltaPartialTick(true), previousHidden, hidden);
-
-			if (amount == 1) {
-				return;
+			if (amount(delta) < 1) {
+				lowered.extractRenderState(graphics, delta);
 			}
+		};
+	}
 
+	private static HudElement lowering(HudElement element) {
+		return (graphics, delta) -> {
 			graphics.pose().pushMatrix();
-			graphics.pose().translate(0, amount * HEIGHT);
+			graphics.pose().translate(0, amount(delta) * HEIGHT);
 			element.extractRenderState(graphics, delta);
 			graphics.pose().popMatrix();
 		};
+	}
+
+	private static float amount(DeltaTracker delta) {
+		return Mth.lerp(delta.getGameTimeDeltaPartialTick(true), previousHidden, hidden);
 	}
 
 	private static void tick(Minecraft client, int visibleTicks) {
@@ -69,7 +84,7 @@ public final class HotbarHider {
 			return;
 		}
 
-		idleTicks = changed(client.player) || slotKeyPressed(client) ? 0 : idleTicks + 1;
+		idleTicks = changed(client.player) || slotKeyPressed(client) || SpellCasting.isCasting(client.player) ? 0 : idleTicks + 1;
 		previousHidden = hidden;
 		hidden = Mth.clamp(hidden + (idleTicks > visibleTicks ? SLIDE_PER_TICK : -SLIDE_PER_TICK), 0, 1);
 	}
