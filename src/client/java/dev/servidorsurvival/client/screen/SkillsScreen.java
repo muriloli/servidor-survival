@@ -1,6 +1,7 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.ServidorSurvival;
+import dev.servidorsurvival.client.ClassBooks;
 import dev.servidorsurvival.client.ClientState;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.SkillBranch;
@@ -76,8 +77,30 @@ public final class SkillsScreen extends ModScreen {
 	private float panX;
 	private float panY;
 
+	/** Preenchido quando a tela mostra só a árvore da classe de um livro. */
+	private final ClassBooks.@Nullable ClassBook book;
+
 	public SkillsScreen() {
 		super(Tab.SKILLS);
+		book = null;
+	}
+
+	public SkillsScreen(ClassBooks.ClassBook book) {
+		super(Tab.SKILLS);
+		this.book = book;
+	}
+
+	@Override
+	protected ClassBooks.@Nullable ClassBook classTab() {
+		return book;
+	}
+
+	private GameConfig.Skills shown(GameConfig.Skills skills) {
+		// Os ramos de um livro ficam fora da árvore geral.
+		List<SkillBranch> branches = skills.branches().stream()
+				.filter(branch -> book == null ? branch.book() == null : branch.id().equals(book.branch())).toList();
+		return new GameConfig.Skills(branches,
+				skills.nodes().stream().filter(node -> branches.stream().anyMatch(branch -> branch.id().equals(node.branch()))).toList());
 	}
 
 	@Override
@@ -99,7 +122,7 @@ public final class SkillsScreen extends ModScreen {
 		}
 
 		if (layout == null) {
-			layout = SkillTreeLayout.of(config.skills());
+			layout = SkillTreeLayout.of(shown(config.skills()));
 			config.skills().nodes().forEach(node -> icons.put(node.id(), SkillIcons.of(node)));
 			List<SkillBranch> branches = config.skills().branches();
 			branches.forEach(branch -> colors.put(branch.id(), BRANCH_COLORS[branches.indexOf(branch) % BRANCH_COLORS.length]));
@@ -129,7 +152,7 @@ public final class SkillsScreen extends ModScreen {
 			return State.OTHER_CLASS;
 		}
 
-		boolean available = profile.level() >= node.level() && node.reachable(profile.skills()) && points(config, profile) >= node.cost();
+		boolean available = profile.level() >= node.level() && node.reachable(profile.skills()) && !node.blocked(profile.skills()) && points(config, profile) >= node.cost();
 		return available ? State.AVAILABLE : State.LOCKED;
 	}
 
@@ -137,6 +160,14 @@ public final class SkillsScreen extends ModScreen {
 		zoom = fittingZoom();
 		panX = 0;
 		panY = 0;
+
+		// Um ramo sozinho cresce só para cima, então a câmera enquadra o braço em vez do centro.
+		if (book != null) {
+			float highest = (float) layout.spots().stream().mapToDouble(spot -> spot.point().y()).min().orElse(0) - 40;
+			float lowest = SkillTreeLayout.CORE_RADIUS + 12;
+			zoom = Mth.clamp((height - BAR_HEIGHT - 24) / (lowest - highest), fittingZoom(), MAX_ZOOM);
+			panY = -(highest + lowest) / 2 * zoom;
+		}
 	}
 
 	private float fittingZoom() {

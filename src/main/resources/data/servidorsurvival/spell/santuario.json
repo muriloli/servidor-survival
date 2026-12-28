@@ -1,0 +1,45 @@
+{
+  "school": "spell_power:healing",
+  "range": 20.0,
+  "tier": 1,
+  "group": "servidorsurvival",
+  "active": {
+    "cast": {
+      "duration": 5.0,
+      "type": "CHANNEL",
+      "channel": {
+        "ticks": 10
+      },
+      "haste_affected": false,
+      "movement_speed": 0.0,
+      "animation": {
+        "id": "servidorsurvival:holy_pray"
+      },
+      "sound": {
+        "id": "spell_engine:generic_healing_casting"
+      }
+    }
+  },
+  "release": {
+    "sound": {
+      "id": "spell_engine:generic_healing_release"
+    }
+  },
+  "cost": {
+    "exhaust": 0.2,
+    "cooldown": {
+      "duration": 60.0,
+      "haste_affected": false
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:santuario"
+    }
+  },
+  "impacts": []
+}

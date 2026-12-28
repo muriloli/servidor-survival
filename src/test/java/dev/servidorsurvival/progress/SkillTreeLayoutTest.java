@@ -64,7 +64,7 @@ class SkillTreeLayoutTest {
 	void everyBranchEndsInTwoMasters() {
 		SkillTreeLayout layout = SkillTreeLayout.of(skills);
 
-		for (SkillBranch branch : skills.branches()) {
+		for (SkillBranch branch : skills.branches().stream().filter(branch -> branch.book() == null).toList()) {
 			List<SkillTreeLayout.Spot> spots = layout.spots().stream().filter(spot -> spot.node().branch().equals(branch.id())).toList();
 			assertEquals(2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.MASTER).count(), branch.id());
 			assertEquals(branch.classId() == null ? 3 : 2, spots.stream().filter(spot -> spot.rank() == SkillTreeLayout.Rank.NOTABLE).count(), branch.id());

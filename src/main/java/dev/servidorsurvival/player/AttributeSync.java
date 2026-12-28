@@ -24,6 +24,8 @@ public final class AttributeSync {
 
 	public static void apply(ServerPlayer player, PlayerProfile profile, GameConfig config) {
 		removeAll(player);
+		HealingAura.update(player, profile, config);
+		HolySpells.update(player, profile, config);
 
 		profile.statuses().forEach((id, level) -> config.status(id).ifPresent(status ->
 				add(player, "status/" + id, status.effect(), Math.min(level, status.maxLevel()))));

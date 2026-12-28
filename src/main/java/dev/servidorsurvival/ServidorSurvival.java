@@ -16,6 +16,8 @@ import dev.servidorsurvival.network.ModPayloads;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.network.ServerTasks;
 import dev.servidorsurvival.player.AttributeSync;
+import dev.servidorsurvival.player.HealingAura;
+import dev.servidorsurvival.player.HolySpells;
 import dev.servidorsurvival.player.PlayerService;
 import dev.servidorsurvival.progress.ProgressService;
 import dev.servidorsurvival.quest.QuestTracker;
@@ -63,6 +65,8 @@ public final class ServidorSurvival implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> closeDatabase());
 
 		PlayerService.register();
+		HealingAura.register();
+		HolySpells.register();
 		MarketService.register();
 		ProgressService.register();
 		QuestTracker.register();

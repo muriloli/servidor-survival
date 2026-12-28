@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "spell_engine"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:gold_ingot",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "spell_engine:spell_book",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": "Livro de Heiter",
+      "spell_engine:spell_container": {
+        "pool": "servidorsurvival:spell_book/heiter",
+        "access": "NONE"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "school": "spell_power:healing",
+  "range": 20.0,
+  "tier": 1,
+  "group": "servidorsurvival",
+  "active": {
+    "cast": {
+      "duration": 0.4,
+      "haste_affected": false,
+      "animation": {
+        "id": "servidorsurvival:holy_raise_one"
+      },
+      "sound": {
+        "id": "spell_engine:generic_healing_casting"
+      }
+    }
+  },
+  "release": {
+    "sound": {
+      "id": "spell_engine:generic_healing_release"
+    },
+    "animation": {
+      "id": "servidorsurvival:holy_raise_one"
+    }
+  },
+  "cost": {
+    "exhaust": 0.2,
+    "cooldown": {
+      "duration": 10.0,
+      "haste_affected": false
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:pulso_sagrado"
+    }
+  },
+  "impacts": []
+}

@@ -1,0 +1,43 @@
+{
+  "school": "spell_power:healing",
+  "range": 20.0,
+  "tier": 1,
+  "group": "servidorsurvival",
+  "active": {
+    "cast": {
+      "duration": 0.5,
+      "haste_affected": false,
+      "animation": {
+        "id": "spell_engine:one_handed_projectile_charge"
+      },
+      "sound": {
+        "id": "spell_engine:generic_healing_casting"
+      }
+    }
+  },
+  "release": {
+    "sound": {
+      "id": "spell_engine:generic_healing_release"
+    },
+    "animation": {
+      "id": "spell_engine:one_handed_healing_release"
+    }
+  },
+  "cost": {
+    "exhaust": 0.2,
+    "cooldown": {
+      "duration": 5.0,
+      "haste_affected": false
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "servidorsurvival:smite"
+    }
+  },
+  "impacts": []
+}

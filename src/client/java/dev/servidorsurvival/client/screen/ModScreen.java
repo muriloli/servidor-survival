@@ -1,10 +1,12 @@
 package dev.servidorsurvival.client.screen;
 
+import dev.servidorsurvival.client.ClassBooks;
 import dev.servidorsurvival.client.ClientState;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.network.ServerPayloads;
 import java.math.BigDecimal;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -99,15 +101,32 @@ public abstract class ModScreen extends Screen {
 		}
 	}
 
+	/** Livro da classe desta aba, quando a tela é a árvore de um livro. */
+	protected ClassBooks.@Nullable ClassBook classTab() {
+		return null;
+	}
+
+	private record TabButton(Component name, boolean current, Runnable open) {
+	}
+
 	/** O espaço que sobra é dividido por igual, para o nome mais longo caber. */
 	private void addTabs() {
-		int namesWidth = Arrays.stream(Tab.values()).mapToInt(other -> font.width(name(other))).sum();
-		int margin = (PANEL_WIDTH - 2 * PADDING - namesWidth) / Tab.values().length;
-		int x = PADDING;
+		List<TabButton> tabs = new ArrayList<>();
 
 		for (Tab other : Tab.values()) {
-			int tabWidth = font.width(name(other)) + margin;
-			button(name(other), x, 6, tabWidth - 1, () -> minecraft.gui.setScreen(other.factory.get())).active = other != tab;
+			tabs.add(new TabButton(name(other), other == tab && classTab() == null, () -> minecraft.gui.setScreen(other.factory.get())));
+		}
+
+		ClassBooks.equipped(minecraft.player).ifPresent(book -> tabs.add(
+				new TabButton(text("tab." + book.key()), book.equals(classTab()), () -> minecraft.gui.setScreen(new SkillsScreen(book)))));
+
+		int namesWidth = tabs.stream().mapToInt(entry -> font.width(entry.name())).sum();
+		int margin = (PANEL_WIDTH - 2 * PADDING - namesWidth) / tabs.size();
+		int x = PADDING;
+
+		for (TabButton entry : tabs) {
+			int tabWidth = font.width(entry.name()) + margin;
+			button(entry.name(), x, 6, tabWidth - 1, entry.open()).active = !entry.current();
 			x += tabWidth;
 		}
 	}

@@ -3,6 +3,9 @@
 	"package": "dev.servidorsurvival.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BlockDisplayAccessor",
+		"DisplayAccessor",
+		"ItemDisplayAccessor",
 		"PlayerListAccessor",
 		"ServerPlayerMixin"
 	],

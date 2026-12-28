@@ -7,6 +7,7 @@ public record Effect(String attribute, String operation, String perk, double amo
 	public static final String PERK_QUEST_MONEY = "quest_money";
 	public static final String PERK_CONTRACT_FEE = "contract_fee";
 	public static final String PERK_LISTING_HOURS = "listing_hours";
+	public static final String PERK_HEALING_AURA = "healing_aura";
 
 	public Effect {
 		Checks.require((attribute == null) != (perk == null), "Cada efeito precisa de attribute ou perk, e só um deles");
