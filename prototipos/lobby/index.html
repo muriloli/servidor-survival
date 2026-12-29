@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobby do servidor</title>
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	html, body { height: 100%; overflow: hidden; background: #9fc0de; font: 15px/1.4 "Segoe UI", system-ui, sans-serif; color: #fff; }
+	canvas { image-rendering: pixelated; }
+	#tela { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+	#tela:focus { outline: none; }
+	.barra { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; }
+	button { font: inherit; color: #fff; background: rgb(18 20 24 / .72); border: 1px solid rgb(255 255 255 / .22); padding: 7px 14px; cursor: pointer; }
+	button:hover { background: rgb(18 20 24 / .9); }
+	button:focus-visible, #comando:focus-visible { outline: 2px solid #f6d264; outline-offset: 2px; }
+	#mira { position: fixed; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; background: linear-gradient(#fff, #fff) 50% / 14px 2px no-repeat, linear-gradient(#fff, #fff) 50% / 2px 14px no-repeat; mix-blend-mode: difference; }
+	#aviso { position: fixed; left: 50%; bottom: 15%; transform: translateX(-50%); }
+	#aviso canvas, #conversa canvas, #fora canvas { display: block; }
+	#chat { position: fixed; left: 12px; bottom: 12px; width: min(560px, calc(100vw - 24px)); }
+	#conversa canvas { background: rgb(0 0 0 / .5); padding: 3px 6px; box-sizing: content-box; }
+	#comando { width: 100%; margin-top: 6px; font: 16px/1.4 Consolas, monospace; color: #fff; background: rgb(0 0 0 / .6); border: 0; padding: 6px 8px; }
+	#fora { position: fixed; inset: 0; background: #14171c; display: grid; place-content: center; justify-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+	#fora.visivel { opacity: 1; pointer-events: auto; }
+	#chat, .barra { z-index: 2; }
+	[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="tela" tabindex="0" aria-label="Lobby em 3D"></canvas>
+<div id="mira"></div>
+<div id="aviso" role="status"></div>
+<div id="fora"></div>
+<nav class="barra">
+	<button id="vista">Vista geral</button>
+	<button id="hora">Noite</button>
+	<button id="chegada">Voltar à chegada</button>
+</nav>
+<div id="chat">
+	<div id="conversa" role="log"></div>
+	<input id="comando" aria-label="Chat" placeholder="/sair ou /lobby" autocomplete="off" spellcheck="false" hidden>
+</div>
+<script src="local/jogo.js" onerror="this.remove()"></script>
+<script src="dados.js"></script>
+<script src="texturas.js"></script>
+<script src="mundo.js"></script>
+<script src="desenho.js"></script>
+<script src="lobby.js"></script>
+</body>
+</html>
