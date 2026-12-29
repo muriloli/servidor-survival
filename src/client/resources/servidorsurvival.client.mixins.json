@@ -25,7 +25,8 @@
 		"ClientLevelAccessor",
 		"CloudRendererMixin",
 		"SkyRendererMixin",
-		"OptionsMixin"
+		"OptionsMixin",
+		"KeyMappingAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

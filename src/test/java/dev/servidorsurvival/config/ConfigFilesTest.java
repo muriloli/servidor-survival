@@ -48,6 +48,11 @@ class ConfigFilesTest {
 	}
 
 	@Test
+	void playerSettingsStartWithTheDefault() throws IOException {
+		assertEquals(ClientSettings.DEFAULT, ConfigFiles.loadClient(directory));
+	}
+
+	@Test
 	void warOnlyOpensOnTheScheduledHours() throws IOException {
 		ClanRules.War war = ConfigFiles.load(directory).clans().war();
 		ZonedDateTime saturday = ZonedDateTime.parse("2027-01-02T19:00:00-03:00");

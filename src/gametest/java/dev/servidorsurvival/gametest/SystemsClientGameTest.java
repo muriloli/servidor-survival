@@ -9,6 +9,7 @@ import dev.servidorsurvival.client.screen.ClanScreen;
 import dev.servidorsurvival.client.screen.ClassScreen;
 import dev.servidorsurvival.client.screen.ContractsScreen;
 import dev.servidorsurvival.client.screen.GraphicsScreen;
+import dev.servidorsurvival.client.screen.HotbarHider;
 import dev.servidorsurvival.client.screen.MarketScreen;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.client.screen.QuestsScreen;
@@ -53,6 +54,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
@@ -83,6 +85,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 			opensWithTheKey();
 			graphicsPresetsThroughTheScreen();
+			hotbarHidesWhenIdle();
 			storyQuestCountsBlocksAndPaysOnce();
 			killsCountForQuests();
 			sellingBelowTheLevelReturnsTheItem();
@@ -97,6 +100,45 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		}
 
 		check(context.computeOnClient(client -> ClientState.profile() == null && ClientState.config() == null), "Os dados deveriam ser esquecidos ao sair");
+	}
+
+	private void hotbarHidesWhenIdle() {
+		context.setScreen(() -> null);
+		server.runOnServer(running -> {
+			player(running).setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+			player(running).setExperienceLevels(7);
+		});
+		give(Items.IRON_PICKAXE, 1);
+		give(Items.COBBLESTONE, 10);
+		context.waitTicks(10);
+		check(!HotbarHider.isHidden(), "Um item novo deveria mostrar a hotbar");
+		screenshot("hotbar_visivel");
+		context.waitFor(client -> HotbarHider.isHidden());
+		screenshot("hotbar_escondida");
+
+		give(Items.COBBLESTONE, 5);
+		context.waitTicks(10);
+		check(HotbarHider.isHidden(), "Juntar blocos fora da mão não deveria mostrar a hotbar");
+
+		context.getInput().pressKey(InputConstants.KEY_2);
+		context.waitTicks(5);
+		check(!HotbarHider.isHidden(), "Trocar de espaço deveria mostrar a hotbar");
+		context.waitFor(client -> HotbarHider.isHidden());
+
+		give(Items.COBBLESTONE, 5);
+		context.waitTicks(10);
+		check(!HotbarHider.isHidden(), "A quantidade do item na mão deveria mostrar a hotbar");
+		context.waitFor(client -> HotbarHider.isHidden());
+
+		context.getInput().pressKey(InputConstants.KEY_2);
+		context.waitTicks(3);
+		check(!HotbarHider.isHidden(), "Apertar o número do mesmo espaço deveria mostrar a hotbar");
+		context.getInput().pressKey(InputConstants.KEY_1);
+		server.runOnServer(running -> {
+			player(running).getInventory().clearContent();
+			player(running).setExperienceLevels(0);
+		});
+		context.waitTicks(5);
 	}
 
 	private void opensWithTheKey() {

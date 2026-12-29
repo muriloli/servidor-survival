@@ -13,15 +13,20 @@ import dev.servidorsurvival.client.map.Surveyor;
 import dev.servidorsurvival.client.rain.Rain;
 import dev.servidorsurvival.client.screen.BookScreen;
 import dev.servidorsurvival.client.screen.ClosingBook;
+import dev.servidorsurvival.client.screen.HotbarHider;
 import dev.servidorsurvival.client.screen.ProfileHud;
+import dev.servidorsurvival.config.ClientSettings;
+import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.network.HelloPayload;
 import dev.servidorsurvival.network.HelloReplyPayload;
 import dev.servidorsurvival.network.ModPayloads;
+import java.io.IOException;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -56,6 +61,7 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		Thread.ofPlatform().daemon().name("Book paper").start(BookArt::prepare);
 		VolumetricClouds.register();
 		Rain.register();
+		HotbarHider.register(settings().hotbarSeconds());
 
 		KeyMapping.Category category = KeyMapping.Category.register(ServidorSurvival.id("main"));
 		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R, category));
@@ -84,6 +90,15 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 			mute.setKey(InputConstants.Type.KEYSYM.getOrCreate(InputConstants.KEY_J));
 			KeyMapping.resetMapping();
 			client.options.save();
+		}
+	}
+
+	private static ClientSettings settings() {
+		try {
+			return ConfigFiles.loadClient(FabricLoader.getInstance().getConfigDir().resolve(ServidorSurvival.MOD_ID));
+		} catch (IOException e) {
+			ServidorSurvival.LOGGER.error("Preferências do jogador não puderam ser lidas, usando o padrão", e);
+			return ClientSettings.DEFAULT;
 		}
 	}
 }

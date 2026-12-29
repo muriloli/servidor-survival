@@ -9,7 +9,8 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - Vídeo, no livro: quatro níveis de gráficos, do Leve ao Máximo, e um botão para cada efeito. Muda com o jogo aberto e só no computador de quem mexeu.
 - Tecla **E** abre a mochila, que ocupa a tela toda no lugar do inventário do jogo. São 121 espaços: 9 da barra e 112 da mochila, em 4 páginas. A roda do mouse, as setas brancas e PageUp e PageDown passam as páginas, e os ícones de cima (ou A e D) filtram por categoria.
 - Na mochila, **H** mostra todos os comandos, **O** organiza por categoria sem mexer na barra e **T** busca uma receita. O livro verde abre as receitas de 2 por 2. A seta ao lado do capacete mostra os espaços do Trinkets. Arrastar no fundo gira o personagem, que segura o que está nos espaços de fabricação e depois o item pronto.
-- Nível e moedas aparecem sempre à direita da hotbar.
+- Nível e moedas aparecem à direita da hotbar.
+- A hotbar, o nível e as moedas somem depois de 3 segundos sem uso. Voltam ao trocar de espaço, apertar o número de um espaço, mudar um item da hotbar, gastar o item da mão, conjurar magia ou mudar o saldo ou o nível. Vida, fome e XP ficam sempre na tela e descem para o lugar dela.
 - Forja: a página do livro leva até ela. Arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
 - Teleporte de clã: `/cla tp <jogador>` leva até um colega depois de 5 segundos parado.
@@ -120,6 +121,8 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
 | `map.json` | Endereço, porta e tempos do site, e distância em volta do terreno (`surroundingChunks`, de 0 a 32) no mapa. Só vale depois de reiniciar |
 | `season.json` | Dimensões e força dos monstros em cada semana |
+
+O tempo da hotbar é de cada jogador: `hotbarSeconds` em `config/servidorsurvival/client.json`, na pasta do jogo dele. Com `0`, ela nunca some. Vale ao abrir o jogo de novo.
 
 O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaims-server.toml`. O bônus do coração é gravado pelo nosso mod no `bonusChunkClaims` de cada jogador, então um valor posto ali à mão é substituído. Um `clans.json` criado antes do `claimsPerLevel` não dá terreno extra até receber esse campo.
 
