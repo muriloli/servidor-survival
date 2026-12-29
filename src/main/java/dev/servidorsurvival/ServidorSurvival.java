@@ -8,6 +8,9 @@ import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.dungeon.play.Runs;
+import dev.servidorsurvival.dungeon.portal.Portals;
+import dev.servidorsurvival.dungeon.world.DungeonDimension;
 import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.Handshake;
@@ -69,6 +72,9 @@ public final class ServidorSurvival implements ModInitializer {
 		ClanService.register();
 		SeasonService.register();
 		ContractService.register();
+		DungeonDimension.register();
+		Runs.register();
+		Portals.register();
 		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
 			switch (payload.request()) {
@@ -77,6 +83,7 @@ public final class ServidorSurvival implements ModInitializer {
 				case CLAN -> ClanService.send(player);
 				case CLAIM_MAILBOX -> MarketService.claimMailbox(player);
 				case RESET_SKILLS -> ProgressService.resetSkills(player);
+				case DRINK_FLASK -> Runs.drink(player);
 			}
 		});
 	}

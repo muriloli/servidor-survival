@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "dev.servidorsurvival.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientLevelMixin",
+		"FrozenSeatMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

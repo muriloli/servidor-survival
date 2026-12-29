@@ -69,6 +69,10 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		if (System.getenv("MASMORRAS") != null || System.getenv("PORTAIS") != null) {
+			return;
+		}
+
 		this.context = context;
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {

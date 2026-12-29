@@ -1,0 +1,6164 @@
+{
+	"rarities": [
+		{
+			"phases": 0,
+			"id": "comum",
+			"name": "Comum",
+			"color": "#c9c9c9",
+			"chance": 46,
+			"rooms": [
+				8,
+				9
+			],
+			"levels": [
+				1,
+				15
+			],
+			"affixes": 0,
+			"waves": 2,
+			"elites": 0,
+			"bossRadius": 12,
+			"secrets": 1,
+			"minutes": 8,
+			"seals": 0,
+			"budget": 1
+		},
+		{
+			"phases": 0,
+			"id": "incomum",
+			"name": "Incomum",
+			"color": "#5fc45f",
+			"chance": 27,
+			"rooms": [
+				10,
+				12
+			],
+			"levels": [
+				10,
+				25
+			],
+			"affixes": 1,
+			"waves": 2,
+			"elites": 0.12,
+			"bossRadius": 12,
+			"secrets": 1,
+			"minutes": 11,
+			"seals": 2,
+			"budget": 1.15
+		},
+		{
+			"phases": 0,
+			"id": "rara",
+			"name": "Rara",
+			"color": "#4d8fe0",
+			"chance": 15,
+			"rooms": [
+				13,
+				15
+			],
+			"levels": [
+				20,
+				40
+			],
+			"affixes": 2,
+			"waves": 3,
+			"elites": 0.2,
+			"bossRadius": 13,
+			"secrets": 2,
+			"minutes": 15,
+			"seals": 2,
+			"budget": 1.3
+		},
+		{
+			"phases": 3,
+			"id": "epica",
+			"name": "Épica",
+			"color": "#a45ee0",
+			"chance": 8,
+			"rooms": [
+				16,
+				19
+			],
+			"levels": [
+				35,
+				55
+			],
+			"affixes": 3,
+			"waves": 3,
+			"elites": 0.28,
+			"bossRadius": 13,
+			"secrets": 2,
+			"minutes": 19,
+			"seals": 3,
+			"budget": 1.5
+		},
+		{
+			"phases": 3,
+			"id": "lendaria",
+			"name": "Lendária",
+			"color": "#e8a33a",
+			"chance": 3,
+			"rooms": [
+				20,
+				24
+			],
+			"levels": [
+				50,
+				65
+			],
+			"affixes": 4,
+			"waves": 4,
+			"elites": 0.36,
+			"bossRadius": 14,
+			"secrets": 3,
+			"minutes": 24,
+			"seals": 3,
+			"budget": 1.7
+		},
+		{
+			"phases": 4,
+			"id": "mitica",
+			"name": "Mítica",
+			"color": "#e0503f",
+			"chance": 1,
+			"rooms": [
+				25,
+				30
+			],
+			"levels": [
+				60,
+				70
+			],
+			"affixes": 5,
+			"waves": 4,
+			"elites": 0.45,
+			"bossRadius": 14,
+			"secrets": 3,
+			"minutes": 30,
+			"seals": 4,
+			"budget": 2
+		}
+	],
+	"affixes": [
+		{
+			"id": "tiranica",
+			"name": "Tirânica",
+			"text": "O chefe e os minichefes têm mais vida e batem mais forte.",
+			"boss": true
+		},
+		{
+			"id": "fortificada",
+			"name": "Fortificada",
+			"text": "Os mobs comuns têm mais vida.",
+			"boss": false
+		},
+		{
+			"id": "uniao",
+			"name": "União",
+			"text": "Quando um mob morre, os vizinhos ficam mais fortes. Espalhe o dano.",
+			"boss": false
+		},
+		{
+			"id": "estouro",
+			"name": "Estouro",
+			"text": "Mobs mortos deixam uma explosão atrasada no chão.",
+			"boss": false
+		},
+		{
+			"id": "sangue",
+			"name": "Poças de sangue",
+			"text": "Mobs mortos deixam uma poça que cura os outros. Puxe a luta para longe.",
+			"boss": false
+		},
+		{
+			"id": "furia",
+			"name": "Fúria",
+			"text": "Com pouca vida, os mobs ficam mais rápidos.",
+			"boss": false
+		},
+		{
+			"id": "rancor",
+			"name": "Rancor",
+			"text": "De vez em quando, um vex sai do corpo de quem morreu.",
+			"boss": false
+		},
+		{
+			"id": "vulcanica",
+			"name": "Vulcânica",
+			"text": "Jatos de fogo saem do chão perto de quem fica parado.",
+			"boss": false
+		},
+		{
+			"id": "tempestade",
+			"name": "Tempestade",
+			"text": "Raios caem durante as lutas. Eles também acertam os mobs.",
+			"boss": false
+		},
+		{
+			"id": "veloz",
+			"name": "Veloz",
+			"text": "Os mobs andam e atacam mais rápido.",
+			"boss": false
+		},
+		{
+			"id": "escudos",
+			"name": "Escudos",
+			"text": "Os mobs chegam com uma camada extra de proteção que some com três golpes.",
+			"boss": false
+		},
+		{
+			"id": "penumbra",
+			"name": "Penumbra",
+			"text": "A visão encurta e as luzes enfraquecem.",
+			"boss": false
+		},
+		{
+			"id": "fome",
+			"name": "Fome",
+			"text": "As poções curam metade, mas os mobs soltam mais corações.",
+			"boss": false
+		},
+		{
+			"id": "sombra",
+			"name": "Sombra à espreita",
+			"text": "Uma sombra que não morre segue o grupo. Ela é lenta, mas não para.",
+			"boss": false
+		},
+		{
+			"id": "tesouro",
+			"name": "Fartura",
+			"text": "Os mobs são mais numerosos e os baús, mais generosos.",
+			"boss": false
+		},
+		{
+			"id": "elites",
+			"name": "Realeza",
+			"text": "Mais elites aparecem, e cada uma deixa recompensa.",
+			"boss": false
+		}
+	],
+	"blessings": [
+		{
+			"id": "lamina",
+			"name": "Fio cortante",
+			"icon": "iron_sword",
+			"text": "+25% de dano corpo a corpo"
+		},
+		{
+			"id": "arco",
+			"name": "Corda firme",
+			"icon": "bow",
+			"text": "+35% de dano com flechas"
+		},
+		{
+			"id": "vida",
+			"name": "Fôlego",
+			"icon": "golden_apple",
+			"text": "+6 de vida máxima e cura completa"
+		},
+		{
+			"id": "passos",
+			"name": "Passos leves",
+			"icon": "feather",
+			"text": "+15% de velocidade"
+		},
+		{
+			"id": "sanguessuga",
+			"name": "Sede",
+			"icon": "ghast_tear",
+			"text": "Recupera vida a cada mob derrotado"
+		},
+		{
+			"id": "esquiva",
+			"name": "Esquiva longa",
+			"icon": "rabbit_foot",
+			"text": "15% de chance de escapar de um golpe"
+		},
+		{
+			"id": "espinhos",
+			"name": "Espinhos",
+			"icon": "cactus",
+			"text": "Quem acerta você leva parte do dano"
+		},
+		{
+			"id": "critico",
+			"name": "Olho treinado",
+			"icon": "spyglass",
+			"text": "20% de chance de dano dobrado"
+		},
+		{
+			"id": "escudo",
+			"name": "Casca grossa",
+			"icon": "shield",
+			"text": "Recebe 18% menos dano"
+		},
+		{
+			"id": "pocao",
+			"name": "Frasco extra",
+			"icon": "potion",
+			"text": "Mais duas poções"
+		},
+		{
+			"id": "corrente",
+			"name": "Corrente",
+			"icon": "lightning_rod",
+			"text": "Cada golpe salta para outro mob próximo"
+		},
+		{
+			"id": "gelo",
+			"name": "Toque frio",
+			"icon": "blue_ice",
+			"text": "Seus golpes deixam os mobs lentos"
+		},
+		{
+			"id": "segunda",
+			"name": "Segunda chance",
+			"icon": "totem_of_undying",
+			"text": "Levanta uma vez depois de cair"
+		},
+		{
+			"id": "moeda",
+			"name": "Bolso fundo",
+			"icon": "gold_nugget",
+			"text": "+50% de moedas até o fim"
+		}
+	],
+	"pacts": [
+		{
+			"id": "vidro",
+			"name": "Pacto de vidro",
+			"text": "Você recebe 30% mais dano",
+			"reward": 30,
+			"boss": false
+		},
+		{
+			"id": "pressa",
+			"name": "Pacto da pressa",
+			"text": "Os mobs ficam 20% mais rápidos",
+			"reward": 25,
+			"boss": false
+		},
+		{
+			"id": "multidao",
+			"name": "Pacto da multidão",
+			"text": "As hordas têm 30% mais mobs",
+			"reward": 30,
+			"boss": false
+		},
+		{
+			"id": "sede",
+			"name": "Pacto da sede",
+			"text": "Você perde uma poção agora",
+			"reward": 15,
+			"boss": false
+		},
+		{
+			"id": "tirano",
+			"name": "Pacto do tirano",
+			"text": "O chefe ganha 35% de vida",
+			"reward": 35,
+			"boss": true
+		},
+		{
+			"id": "elite",
+			"name": "Pacto da coroa",
+			"text": "O dobro de elites",
+			"reward": 30,
+			"boss": false
+		}
+	],
+	"traits": [
+		{
+			"id": "gelido",
+			"name": "Gélido",
+			"color": "#8fd3ff",
+			"text": "deixa lento quem acerta"
+		},
+		{
+			"id": "ardente",
+			"name": "Ardente",
+			"color": "#ff8a3c",
+			"text": "deixa fogo por onde passa"
+		},
+		{
+			"id": "vampiro",
+			"name": "Vampiro",
+			"color": "#d8455a",
+			"text": "cura-se ao acertar"
+		},
+		{
+			"id": "blindado",
+			"name": "Blindado",
+			"color": "#b8c4cc",
+			"text": "resiste a flechas"
+		},
+		{
+			"id": "veloz",
+			"name": "Veloz",
+			"color": "#f5e06b",
+			"text": "corre muito"
+		},
+		{
+			"id": "cascata",
+			"name": "Explosivo",
+			"color": "#ff6a4d",
+			"text": "explode ao morrer"
+		},
+		{
+			"id": "pastor",
+			"name": "Comandante",
+			"color": "#c78cff",
+			"text": "fortalece os que estão perto"
+		},
+		{
+			"id": "magnetico",
+			"name": "Magnético",
+			"color": "#7be0c3",
+			"text": "puxa você de tempos em tempos"
+		}
+	],
+	"mobs": {
+		"zombie": {
+			"role": "corpo",
+			"hp": 20,
+			"damage": 3,
+			"speed": 2.3,
+			"cost": 2
+		},
+		"husk": {
+			"role": "corpo",
+			"hp": 22,
+			"damage": 3.5,
+			"speed": 2.3,
+			"cost": 2,
+			"onHit": "slow"
+		},
+		"drowned": {
+			"role": "corpo",
+			"hp": 20,
+			"damage": 3,
+			"speed": 2.3,
+			"cost": 2
+		},
+		"zombie_villager": {
+			"role": "corpo",
+			"hp": 20,
+			"damage": 3,
+			"speed": 2.3,
+			"cost": 2
+		},
+		"zombified_piglin": {
+			"role": "corpo",
+			"hp": 20,
+			"damage": 5,
+			"speed": 2.6,
+			"cost": 3
+		},
+		"skeleton": {
+			"role": "distancia",
+			"hp": 16,
+			"damage": 3,
+			"speed": 2.4,
+			"cost": 3
+		},
+		"stray": {
+			"role": "distancia",
+			"hp": 16,
+			"damage": 3,
+			"speed": 2.4,
+			"cost": 3,
+			"onHit": "slow"
+		},
+		"bogged": {
+			"role": "distancia",
+			"hp": 14,
+			"damage": 3,
+			"speed": 2.4,
+			"cost": 3,
+			"onHit": "poison"
+		},
+		"parched": {
+			"role": "distancia",
+			"hp": 16,
+			"damage": 3,
+			"speed": 2.3,
+			"cost": 3,
+			"onHit": "weak"
+		},
+		"wither_skeleton": {
+			"role": "bruto",
+			"hp": 28,
+			"damage": 6,
+			"speed": 2.6,
+			"cost": 5,
+			"onHit": "wither"
+		},
+		"spider": {
+			"role": "corpo",
+			"hp": 16,
+			"damage": 2.5,
+			"speed": 3,
+			"cost": 2
+		},
+		"cave_spider": {
+			"role": "enxame",
+			"hp": 12,
+			"damage": 2,
+			"speed": 3.1,
+			"cost": 2,
+			"onHit": "poison"
+		},
+		"creeper": {
+			"role": "especial",
+			"hp": 20,
+			"damage": 12,
+			"speed": 2.4,
+			"cost": 4
+		},
+		"silverfish": {
+			"role": "enxame",
+			"hp": 8,
+			"damage": 1.5,
+			"speed": 3,
+			"cost": 1
+		},
+		"endermite": {
+			"role": "enxame",
+			"hp": 8,
+			"damage": 1.5,
+			"speed": 3,
+			"cost": 1
+		},
+		"slime": {
+			"role": "corpo",
+			"hp": 16,
+			"damage": 3,
+			"speed": 2.4,
+			"cost": 2
+		},
+		"magma_cube": {
+			"role": "corpo",
+			"hp": 18,
+			"damage": 4,
+			"speed": 2.6,
+			"cost": 3
+		},
+		"sulfur_cube": {
+			"role": "corpo",
+			"hp": 18,
+			"damage": 3,
+			"speed": 2.5,
+			"cost": 3
+		},
+		"witch": {
+			"role": "apoio",
+			"hp": 26,
+			"damage": 3,
+			"speed": 2,
+			"cost": 5
+		},
+		"vindicator": {
+			"role": "bruto",
+			"hp": 24,
+			"damage": 7,
+			"speed": 2.8,
+			"cost": 5
+		},
+		"pillager": {
+			"role": "distancia",
+			"hp": 22,
+			"damage": 4,
+			"speed": 2.4,
+			"cost": 3
+		},
+		"evoker": {
+			"role": "apoio",
+			"hp": 24,
+			"damage": 5,
+			"speed": 2,
+			"cost": 7
+		},
+		"illusioner": {
+			"role": "especial",
+			"hp": 28,
+			"damage": 4,
+			"speed": 2.4,
+			"cost": 7
+		},
+		"vex": {
+			"role": "enxame",
+			"hp": 10,
+			"damage": 3.5,
+			"speed": 3.4,
+			"cost": 2
+		},
+		"ravager": {
+			"role": "bruto",
+			"hp": 70,
+			"damage": 9,
+			"speed": 2.5,
+			"cost": 12
+		},
+		"blaze": {
+			"role": "distancia",
+			"hp": 20,
+			"damage": 4,
+			"speed": 2.4,
+			"cost": 4
+		},
+		"breeze": {
+			"role": "especial",
+			"hp": 30,
+			"damage": 3,
+			"speed": 3,
+			"cost": 6
+		},
+		"ghast": {
+			"role": "especial",
+			"hp": 16,
+			"damage": 8,
+			"speed": 1.6,
+			"cost": 6
+		},
+		"guardian": {
+			"role": "distancia",
+			"hp": 26,
+			"damage": 5,
+			"speed": 2,
+			"cost": 4
+		},
+		"elder_guardian": {
+			"role": "bruto",
+			"hp": 70,
+			"damage": 8,
+			"speed": 1.6,
+			"cost": 12
+		},
+		"enderman": {
+			"role": "bruto",
+			"hp": 36,
+			"damage": 7,
+			"speed": 3,
+			"cost": 6
+		},
+		"shulker": {
+			"role": "distancia",
+			"hp": 28,
+			"damage": 3,
+			"speed": 0,
+			"cost": 5,
+			"onHit": "levitate"
+		},
+		"phantom": {
+			"role": "enxame",
+			"hp": 14,
+			"damage": 3.5,
+			"speed": 4.2,
+			"cost": 3
+		},
+		"piglin": {
+			"role": "distancia",
+			"hp": 16,
+			"damage": 4,
+			"speed": 2.6,
+			"cost": 3
+		},
+		"piglin_brute": {
+			"role": "bruto",
+			"hp": 45,
+			"damage": 9,
+			"speed": 2.8,
+			"cost": 8
+		},
+		"hoglin": {
+			"role": "bruto",
+			"hp": 40,
+			"damage": 6,
+			"speed": 2.8,
+			"cost": 7
+		},
+		"zoglin": {
+			"role": "bruto",
+			"hp": 42,
+			"damage": 7,
+			"speed": 2.9,
+			"cost": 8
+		},
+		"bee": {
+			"role": "enxame",
+			"hp": 9,
+			"damage": 2,
+			"speed": 3.4,
+			"cost": 1,
+			"onHit": "poison"
+		},
+		"wolf": {
+			"role": "enxame",
+			"hp": 14,
+			"damage": 3,
+			"speed": 3.4,
+			"cost": 2
+		},
+		"fox": {
+			"role": "enxame",
+			"hp": 10,
+			"damage": 2,
+			"speed": 3.6,
+			"cost": 1
+		},
+		"polar_bear": {
+			"role": "bruto",
+			"hp": 40,
+			"damage": 7,
+			"speed": 2.6,
+			"cost": 7
+		},
+		"goat": {
+			"role": "corpo",
+			"hp": 16,
+			"damage": 4,
+			"speed": 2.8,
+			"cost": 3
+		},
+		"panda": {
+			"role": "bruto",
+			"hp": 36,
+			"damage": 6,
+			"speed": 2.2,
+			"cost": 6
+		},
+		"creaking": {
+			"role": "especial",
+			"hp": 30,
+			"damage": 6,
+			"speed": 3.4,
+			"cost": 5
+		},
+		"warden": {
+			"role": "bruto",
+			"hp": 180,
+			"damage": 14,
+			"speed": 2.6,
+			"cost": 30
+		},
+		"iron_golem": {
+			"role": "bruto",
+			"hp": 70,
+			"damage": 9,
+			"speed": 2,
+			"cost": 12
+		},
+		"copper_golem": {
+			"role": "enxame",
+			"hp": 12,
+			"damage": 2,
+			"speed": 2.6,
+			"cost": 2
+		},
+		"camel_husk": {
+			"role": "bruto",
+			"hp": 40,
+			"damage": 6,
+			"speed": 2.6,
+			"cost": 7
+		},
+		"zombie_nautilus": {
+			"role": "bruto",
+			"hp": 30,
+			"damage": 5,
+			"speed": 3,
+			"cost": 5
+		},
+		"pufferfish": {
+			"role": "enxame",
+			"hp": 8,
+			"damage": 2,
+			"speed": 1.8,
+			"cost": 1,
+			"onHit": "poison"
+		},
+		"mooshroom": {
+			"role": "bruto",
+			"hp": 34,
+			"damage": 5,
+			"speed": 2.2,
+			"cost": 5
+		},
+		"snow_golem": {
+			"role": "distancia",
+			"hp": 12,
+			"damage": 2,
+			"speed": 2,
+			"cost": 2,
+			"onHit": "slow"
+		},
+		"wither": {
+			"role": "bruto",
+			"hp": 200,
+			"damage": 8,
+			"speed": 2.4,
+			"cost": 40
+		},
+		"wroughtnaut": {
+			"role": "bruto",
+			"hp": 200,
+			"damage": 9,
+			"speed": 2.2,
+			"cost": 40,
+			"own": true
+		},
+		"frostmaw": {
+			"role": "bruto",
+			"hp": 200,
+			"damage": 9,
+			"speed": 2.6,
+			"cost": 40,
+			"onHit": "slow",
+			"own": true
+		},
+		"fire_dragon": {
+			"role": "bruto",
+			"hp": 200,
+			"damage": 9,
+			"speed": 2.4,
+			"cost": 40,
+			"own": true
+		},
+		"mimic": {
+			"role": "bruto",
+			"hp": 46,
+			"damage": 6,
+			"speed": 3,
+			"cost": 6
+		}
+	},
+	"types": [
+		{
+			"id": "cripta",
+			"name": "Cripta do Rei Esquecido",
+			"form": "catacumba",
+			"dimension": "overworld",
+			"biomes": [
+				"plains",
+				"sunflower_plains"
+			],
+			"pitch": "Sob a planície mais tranquila do mapa, um exército ainda obedece ao rei.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"zombie_villager"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish"
+				],
+				"brute": [
+					"wither_skeleton"
+				],
+				"special": [
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "rise",
+				"name": "Os que se levantam",
+				"danger": "Enquanto a lanterna das almas da sala estiver acesa, cada morto se ergue de novo uma vez.",
+				"trick": "Quebre a lanterna primeiro e os mortos ficam no chão."
+			},
+			"theme": {
+				"floor": [
+					[
+						"stone_bricks",
+						5
+					],
+					[
+						"cracked_stone_bricks",
+						2
+					],
+					[
+						"mossy_stone_bricks",
+						2
+					],
+					[
+						"cobblestone",
+						1
+					]
+				],
+				"wall": [
+					[
+						"stone_bricks",
+						5
+					],
+					[
+						"mossy_stone_bricks",
+						2
+					],
+					[
+						"cobblestone",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"cobblestone",
+						3
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"base": "polished_andesite",
+				"path": [
+					[
+						"gravel",
+						1
+					],
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"cracked_stone_bricks",
+						2
+					]
+				],
+				"stairs": "stone_brick_stairs",
+				"pillar": "chiseled_stone_bricks",
+				"accent": "polished_deepslate",
+				"fog": "#0b0d10",
+				"ambient": 3,
+				"decor": [
+					[
+						"tombs",
+						3
+					],
+					[
+						"pillars",
+						2
+					],
+					[
+						"webs",
+						1
+					],
+					[
+						"skulls",
+						1
+					],
+					[
+						"brokenPillars",
+						1
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "carvalho",
+			"name": "Coração do Carvalho-Mãe",
+			"form": "tronco",
+			"dimension": "overworld",
+			"biomes": [
+				"forest"
+			],
+			"pitch": "Uma árvore oca tão alta que cada galho abriga uma clareira.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"bee",
+					"fox"
+				],
+				"brute": [
+					"creaking"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "sap",
+				"name": "Seiva elástica",
+				"danger": "Os mobs também saltam na seiva e caem em cima de você.",
+				"trick": "Pule na seiva para golpear do alto: o golpe em queda dá o dobro de dano."
+			},
+			"theme": {
+				"floor": [
+					[
+						"moss_block",
+						4
+					],
+					[
+						"rooted_dirt",
+						2
+					],
+					[
+						"podzol",
+						2
+					]
+				],
+				"wall": [
+					[
+						"oak_wood",
+						5
+					],
+					[
+						"stripped_oak_wood",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"oak_wood",
+						3
+					],
+					[
+						"oak_leaves",
+						2
+					]
+				],
+				"path": [
+					[
+						"oak_planks",
+						3
+					],
+					[
+						"moss_block",
+						2
+					]
+				],
+				"stairs": "oak_stairs",
+				"pillar": "oak_log",
+				"accent": "stripped_oak_wood",
+				"fog": "#1a2412",
+				"ambient": 5,
+				"tint": {
+					"leaves": "#59ae30",
+					"grass": "#79c05a"
+				},
+				"decor": [
+					[
+						"plants",
+						3,
+						[
+							"fern",
+							"short_grass",
+							"brown_mushroom",
+							"azure_bluet"
+						]
+					],
+					[
+						"roots",
+						2
+					],
+					[
+						"mushroomGiant",
+						1
+					],
+					[
+						"logs",
+						2
+					]
+				],
+				"light": "ochre_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "sebes",
+			"name": "Labirinto das Sebes Vivas",
+			"form": "labirinto",
+			"dimension": "overworld",
+			"biomes": [
+				"flower_forest"
+			],
+			"pitch": "O jardineiro morreu há séculos. O jardim continuou se podando sozinho.",
+			"mobs": {
+				"melee": [
+					"vindicator",
+					"zombie_villager"
+				],
+				"ranged": [
+					"pillager"
+				],
+				"swarm": [
+					"bee"
+				],
+				"brute": [
+					"creaking"
+				],
+				"special": [
+					"witch",
+					"evoker"
+				]
+			},
+			"week": 1,
+			"params": {
+				"sky": "roofless"
+			},
+			"mechanic": {
+				"id": "livingWalls",
+				"name": "Sebes que andam",
+				"danger": "De tempos em tempos, as sebes das clareiras sobem e mudam o campo de luta.",
+				"trick": "Prenda parte da horda do outro lado e lute contra metade de cada vez."
+			},
+			"theme": {
+				"floor": [
+					[
+						"grass_block",
+						6
+					],
+					[
+						"dirt_path",
+						1
+					],
+					[
+						"coarse_dirt",
+						1
+					]
+				],
+				"wall": [
+					[
+						"oak_leaves",
+						4
+					],
+					[
+						"azalea_leaves",
+						2
+					],
+					[
+						"flowering_azalea_leaves",
+						2
+					]
+				],
+				"path": [
+					[
+						"dirt_path",
+						4
+					],
+					[
+						"grass_block",
+						2
+					]
+				],
+				"stairs": "mossy_stone_brick_stairs",
+				"pillar": "quartz_pillar",
+				"accent": "polished_diorite",
+				"fog": "#b9d9ef",
+				"ambient": 9,
+				"sky": "#7fb8ee",
+				"tint": {
+					"leaves": "#59ae30",
+					"grass": "#79c05a"
+				},
+				"decor": [
+					[
+						"plants",
+						5,
+						[
+							"allium",
+							"poppy",
+							"orange_tulip",
+							"pink_tulip",
+							"cornflower",
+							"oxeye_daisy",
+							"azure_bluet"
+						]
+					],
+					[
+						"statues",
+						2
+					],
+					[
+						"fountain",
+						1
+					],
+					[
+						"hedges",
+						2
+					]
+				],
+				"light": "lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "colmeia",
+			"name": "Colmeia Dourada",
+			"form": "colmeia",
+			"dimension": "overworld",
+			"biomes": [
+				"birch_forest",
+				"old_growth_birch_forest",
+				"meadow"
+			],
+			"pitch": "Cada favo é uma sala, e todas zumbem.",
+			"mobs": {
+				"melee": [
+					"zombie"
+				],
+				"ranged": [
+					"bogged"
+				],
+				"swarm": [
+					"bee",
+					"bee",
+					"silverfish"
+				],
+				"brute": [
+					"iron_golem"
+				],
+				"special": [
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "honey",
+				"name": "Mel e fumaça",
+				"danger": "O chão de mel prende os pés de quem luta em cima dele.",
+				"trick": "Acenda a fogueira da sala: a fumaça deixa as abelhas lentas e mansas."
+			},
+			"theme": {
+				"floor": [
+					[
+						"honeycomb_block",
+						5
+					],
+					[
+						"honey_block",
+						1
+					],
+					[
+						"stripped_birch_wood",
+						1
+					]
+				],
+				"wall": [
+					[
+						"honeycomb_block",
+						6
+					],
+					[
+						"yellow_terracotta",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"honeycomb_block",
+						5
+					],
+					[
+						"yellow_terracotta",
+						1
+					]
+				],
+				"base": "stripped_birch_wood",
+				"stairs": "birch_stairs",
+				"pillar": "birch_log",
+				"accent": "waxed_copper_block",
+				"fog": "#3a2606",
+				"ambient": 6,
+				"decor": [
+					[
+						"honey",
+						4
+					],
+					[
+						"hives",
+						3
+					],
+					[
+						"plants",
+						1,
+						[
+							"dandelion",
+							"oxeye_daisy"
+						]
+					]
+				],
+				"light": "ochre_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "mansao",
+			"name": "Mansão do Ilusionista",
+			"form": "mansao",
+			"dimension": "overworld",
+			"biomes": [
+				"dark_forest"
+			],
+			"pitch": "Metade do que você vê aqui existe. A outra metade também machuca.",
+			"mobs": {
+				"melee": [
+					"vindicator"
+				],
+				"ranged": [
+					"pillager",
+					"illusioner"
+				],
+				"swarm": [
+					"vex"
+				],
+				"brute": [
+					"ravager"
+				],
+				"special": [
+					"evoker",
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "illusion",
+				"name": "Cópias",
+				"danger": "Os mobs aparecem com duplicatas que atacam de verdade.",
+				"trick": "A cópia não faz sombra e some com um golpe só."
+			},
+			"theme": {
+				"floor": [
+					[
+						"dark_oak_planks",
+						6
+					],
+					[
+						"spruce_planks",
+						1
+					]
+				],
+				"wall": [
+					[
+						"dark_oak_planks",
+						3
+					],
+					[
+						"birch_planks",
+						4
+					]
+				],
+				"ceil": "dark_oak_planks",
+				"base": "cobblestone",
+				"stairs": "dark_oak_stairs",
+				"pillar": "dark_oak_log",
+				"accent": "red_wool",
+				"fog": "#120c0a",
+				"ambient": 4,
+				"decor": [
+					[
+						"shelves",
+						4
+					],
+					[
+						"rugs",
+						3,
+						"red_carpet"
+					],
+					[
+						"tables",
+						2
+					],
+					[
+						"statues",
+						1
+					],
+					[
+						"pots",
+						1
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "palido",
+			"name": "Jardim que Range",
+			"form": "jardim",
+			"dimension": "overworld",
+			"biomes": [
+				"pale_garden"
+			],
+			"pitch": "Tudo está parado. Até você virar as costas.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"spider"
+				],
+				"brute": [
+					"creaking",
+					"creaking"
+				],
+				"special": [
+					"creaking",
+					"witch"
+				]
+			},
+			"week": 1,
+			"params": {
+				"sky": "roofless"
+			},
+			"mechanic": {
+				"id": "gaze",
+				"name": "Não desvie o olhar",
+				"danger": "Os rangedores só andam quando ninguém olha para eles, e não morrem enquanto o coração da sala bater.",
+				"trick": "Uma pessoa vigia, outra procura e quebra o coração rangente."
+			},
+			"theme": {
+				"floor": [
+					[
+						"pale_moss_block",
+						6
+					],
+					[
+						"podzol",
+						1
+					]
+				],
+				"wall": [
+					[
+						"pale_oak_leaves",
+						3
+					],
+					[
+						"pale_oak_wood",
+						3
+					]
+				],
+				"path": [
+					[
+						"pale_moss_block",
+						3
+					],
+					[
+						"coarse_dirt",
+						1
+					]
+				],
+				"stairs": "pale_oak_stairs",
+				"pillar": "pale_oak_log",
+				"accent": "resin_block",
+				"fog": "#77807d",
+				"ambient": 6,
+				"sky": "#8c9592",
+				"fogDistance": 34,
+				"tint": {
+					"leaves": "#878d76"
+				},
+				"decor": [
+					[
+						"trees",
+						4,
+						[
+							"pale_oak_log",
+							"pale_oak_leaves"
+						]
+					],
+					[
+						"plants",
+						2,
+						[
+							"open_eyeblossom",
+							"closed_eyeblossom"
+						]
+					],
+					[
+						"hanging",
+						3,
+						"pale_hanging_moss"
+					],
+					[
+						"carpetPatch",
+						2,
+						"pale_moss_carpet"
+					]
+				],
+				"light": "open_eyeblossom",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "cerejeiras",
+			"name": "Santuário das Cerejeiras",
+			"form": "terracos",
+			"dimension": "overworld",
+			"biomes": [
+				"cherry_grove"
+			],
+			"pitch": "Uma escadaria sem fim, onde o vento escolhe quem sobe.",
+			"mobs": {
+				"melee": [
+					"vindicator",
+					"zombie"
+				],
+				"ranged": [
+					"pillager",
+					"stray"
+				],
+				"swarm": [
+					"fox",
+					"bee"
+				],
+				"brute": [
+					"breeze"
+				],
+				"special": [
+					"breeze"
+				]
+			},
+			"week": 1,
+			"params": {
+				"sky": "roofless"
+			},
+			"mechanic": {
+				"id": "wind",
+				"name": "Rajadas",
+				"danger": "O vento sopra de lado e empurra tudo, inclusive para fora do caminho certo.",
+				"trick": "Lute a favor dele: a rajada também carrega os mobs e acelera seus passos."
+			},
+			"theme": {
+				"floor": [
+					[
+						"cherry_planks",
+						3
+					],
+					[
+						"smooth_stone",
+						2
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"wall": [
+					[
+						"white_terracotta",
+						4
+					],
+					[
+						"cherry_wood",
+						2
+					]
+				],
+				"path": [
+					[
+						"polished_andesite",
+						3
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"base": "cherry_wood",
+				"stairs": "cherry_stairs",
+				"pillar": "cherry_log",
+				"accent": "red_concrete",
+				"fog": "#e9c9d8",
+				"ambient": 10,
+				"sky": "#a9cdf0",
+				"tint": {
+					"grass": "#b6db61"
+				},
+				"decor": [
+					[
+						"trees",
+						3,
+						[
+							"cherry_log",
+							"cherry_leaves"
+						]
+					],
+					[
+						"torii",
+						3
+					],
+					[
+						"carpetPatch",
+						4,
+						"pink_petals"
+					],
+					[
+						"lanternPosts",
+						1
+					]
+				],
+				"light": "lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "alfa",
+			"name": "Covil do Alfa",
+			"form": "caverna",
+			"dimension": "overworld",
+			"biomes": [
+				"taiga",
+				"old_growth_pine_taiga",
+				"old_growth_spruce_taiga"
+			],
+			"pitch": "Os uivos começam atrás de você, e a resposta vem da frente.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"skeleton",
+					"stray"
+				],
+				"swarm": [
+					"wolf",
+					"wolf",
+					"fox"
+				],
+				"brute": [
+					"polar_bear"
+				],
+				"special": [
+					"witch"
+				]
+			},
+			"week": 1,
+			"params": {
+				"depth": 10
+			},
+			"mechanic": {
+				"id": "pack",
+				"name": "Líder da matilha",
+				"danger": "Enquanto o líder de cada horda estiver vivo, os outros correm mais e batem mais forte.",
+				"trick": "O líder tem a coleira vermelha. Sem ele, a matilha se assusta e apanha mais."
+			},
+			"theme": {
+				"floor": [
+					[
+						"podzol",
+						4
+					],
+					[
+						"coarse_dirt",
+						3
+					],
+					[
+						"stone",
+						2
+					]
+				],
+				"wall": [
+					[
+						"stone",
+						5
+					],
+					[
+						"mossy_cobblestone",
+						2
+					],
+					[
+						"andesite",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"stone",
+						4
+					],
+					[
+						"andesite",
+						2
+					]
+				],
+				"stairs": "cobblestone_stairs",
+				"pillar": "spruce_log",
+				"accent": "bone_block",
+				"fog": "#11161a",
+				"ambient": 4,
+				"tint": {
+					"grass": "#86b783",
+					"leaves": "#619961"
+				},
+				"decor": [
+					[
+						"bones",
+						3
+					],
+					[
+						"logs",
+						2
+					],
+					[
+						"plants",
+						3,
+						[
+							"fern",
+							"sweet_berry_bush",
+							"brown_mushroom"
+						]
+					],
+					[
+						"boulders",
+						2,
+						"mossy_cobblestone"
+					]
+				],
+				"light": "campfire",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "cacada",
+			"name": "Caçada Branca",
+			"form": "serpente",
+			"dimension": "overworld",
+			"biomes": [
+				"snowy_taiga",
+				"grove"
+			],
+			"pitch": "A nevasca entrou na caverna com você. Ela está logo atrás.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"goat"
+				],
+				"ranged": [
+					"stray",
+					"snow_golem"
+				],
+				"swarm": [
+					"wolf",
+					"fox"
+				],
+				"brute": [
+					"polar_bear"
+				],
+				"special": [
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "pursuit",
+				"name": "A nevasca persegue",
+				"danger": "Uma parede de neve avança pelo caminho e congela quem fica para trás.",
+				"trick": "Cada sala limpa segura a nevasca por um tempo. Atraia a horda para dentro dela."
+			},
+			"theme": {
+				"floor": [
+					[
+						"snow_block",
+						5
+					],
+					[
+						"packed_ice",
+						2
+					],
+					[
+						"stone",
+						1
+					]
+				],
+				"wall": [
+					[
+						"snow_block",
+						3
+					],
+					[
+						"stone",
+						3
+					],
+					[
+						"packed_ice",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"stone",
+						3
+					],
+					[
+						"packed_ice",
+						2
+					]
+				],
+				"stairs": "stone_stairs",
+				"pillar": "spruce_log",
+				"accent": "blue_ice",
+				"fog": "#c4d6e4",
+				"ambient": 7,
+				"fogDistance": 40,
+				"tint": {
+					"leaves": "#619961"
+				},
+				"decor": [
+					[
+						"iceSpikes",
+						3
+					],
+					[
+						"logs",
+						1
+					],
+					[
+						"bones",
+						1
+					],
+					[
+						"carpetPatch",
+						3,
+						"snow"
+					]
+				],
+				"light": "campfire",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "gelo",
+			"name": "Palácio do Floco Eterno",
+			"form": "floco",
+			"dimension": "overworld",
+			"biomes": [
+				"snowy_plains",
+				"ice_spikes"
+			],
+			"pitch": "Visto de cima, o palácio é um floco de neve. Visto de dentro, um rinque.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"goat"
+				],
+				"ranged": [
+					"stray",
+					"snow_golem"
+				],
+				"swarm": [
+					"wolf",
+					"silverfish"
+				],
+				"brute": [
+					"polar_bear",
+					"iron_golem"
+				],
+				"special": [
+					"breeze"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "ice",
+				"name": "Chão de gelo",
+				"danger": "Seus pés deslizam e parar leva tempo.",
+				"trick": "Embale antes de golpear: bater em velocidade causa mais dano e lança o mob longe."
+			},
+			"theme": {
+				"floor": [
+					[
+						"packed_ice",
+						4
+					],
+					[
+						"blue_ice",
+						2
+					],
+					[
+						"snow_block",
+						1
+					]
+				],
+				"wall": [
+					[
+						"packed_ice",
+						4
+					],
+					[
+						"snow_block",
+						3
+					]
+				],
+				"ceil": [
+					[
+						"blue_ice",
+						2
+					],
+					[
+						"packed_ice",
+						3
+					]
+				],
+				"base": "polished_diorite",
+				"stairs": "polished_diorite_stairs",
+				"pillar": "quartz_pillar",
+				"accent": "light_blue_stained_glass",
+				"fog": "#a9d4ee",
+				"ambient": 8,
+				"decor": [
+					[
+						"iceSpikes",
+						4
+					],
+					[
+						"pillars",
+						2
+					],
+					[
+						"statues",
+						2
+					]
+				],
+				"light": "sea_lantern",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "mosteiro",
+			"name": "Mosteiro do Pico",
+			"form": "torre",
+			"dimension": "overworld",
+			"biomes": [
+				"jagged_peaks",
+				"frozen_peaks",
+				"snowy_slopes",
+				"stony_peaks"
+			],
+			"pitch": "Os monges subiram para ficar em silêncio. O frio terminou o serviço.",
+			"mobs": {
+				"melee": [
+					"zombie_villager",
+					"goat"
+				],
+				"ranged": [
+					"stray"
+				],
+				"swarm": [
+					"silverfish"
+				],
+				"brute": [
+					"iron_golem"
+				],
+				"special": [
+					"breeze",
+					"witch"
+				]
+			},
+			"week": 1,
+			"params": {
+				"shape": "rect"
+			},
+			"mechanic": {
+				"id": "cold",
+				"name": "Frio cortante",
+				"danger": "O frio aumenta aos poucos. No limite, ele tira vida.",
+				"trick": "Fogueiras zeram o frio. Lutar aquece, ficar parado não."
+			},
+			"theme": {
+				"floor": [
+					[
+						"spruce_planks",
+						4
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"wall": [
+					[
+						"calcite",
+						3
+					],
+					[
+						"stone_bricks",
+						4
+					]
+				],
+				"ceil": "spruce_planks",
+				"base": "spruce_wood",
+				"path": [
+					[
+						"stone",
+						2
+					],
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"snow_block",
+						1
+					]
+				],
+				"stairs": "spruce_stairs",
+				"pillar": "stripped_spruce_log",
+				"accent": "orange_wool",
+				"fog": "#8fa6b8",
+				"ambient": 5,
+				"decor": [
+					[
+						"rugs",
+						3,
+						"orange_carpet"
+					],
+					[
+						"shelves",
+						2
+					],
+					[
+						"bells",
+						2
+					],
+					[
+						"pots",
+						2
+					],
+					[
+						"candles",
+						2
+					]
+				],
+				"light": "campfire",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "navio",
+			"name": "Navio Preso no Gelo",
+			"form": "navio",
+			"dimension": "overworld",
+			"biomes": [
+				"frozen_ocean",
+				"deep_frozen_ocean",
+				"frozen_river",
+				"snowy_beach"
+			],
+			"pitch": "O casco rangeu por cem anos. Hoje ele começou a ceder.",
+			"mobs": {
+				"melee": [
+					"drowned",
+					"zombie"
+				],
+				"ranged": [
+					"stray",
+					"pillager"
+				],
+				"swarm": [
+					"silverfish"
+				],
+				"brute": [
+					"polar_bear"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "tide",
+				"name": "Porão alagando",
+				"danger": "A água sobe e desce dentro do casco. Lutar dentro dela é lento.",
+				"trick": "Na maré baixa aparecem baús. Na alta, dá para nadar até as plataformas."
+			},
+			"theme": {
+				"floor": [
+					[
+						"spruce_planks",
+						5
+					],
+					[
+						"oak_planks",
+						2
+					],
+					[
+						"ice",
+						1
+					]
+				],
+				"wall": [
+					[
+						"spruce_wood",
+						3
+					],
+					[
+						"oak_planks",
+						3
+					],
+					[
+						"packed_ice",
+						1
+					]
+				],
+				"ceil": "spruce_planks",
+				"base": "dark_oak_wood",
+				"stairs": "spruce_stairs",
+				"pillar": "spruce_log",
+				"accent": "dark_oak_planks",
+				"fog": "#1b2a36",
+				"ambient": 4,
+				"liquid": "water",
+				"decor": [
+					[
+						"barrels",
+						4
+					],
+					[
+						"hammocks",
+						2
+					],
+					[
+						"iceSpikes",
+						2
+					],
+					[
+						"chains",
+						2
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "chuva",
+			"name": "Templo da Chuva",
+			"form": "piramide",
+			"dimension": "overworld",
+			"biomes": [
+				"jungle",
+				"sparse_jungle"
+			],
+			"pitch": "Quem construiu este templo não queria visitas.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"bogged",
+					"skeleton"
+				],
+				"swarm": [
+					"cave_spider"
+				],
+				"brute": [
+					"vindicator"
+				],
+				"special": [
+					"creeper",
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "darts",
+				"name": "Piso traiçoeiro",
+				"danger": "Placas no chão disparam dardos das paredes.",
+				"trick": "Os dardos não escolhem alvo: atraia a horda para cima das placas."
+			},
+			"theme": {
+				"floor": [
+					[
+						"mossy_cobblestone",
+						4
+					],
+					[
+						"cobblestone",
+						2
+					],
+					[
+						"moss_block",
+						1
+					]
+				],
+				"wall": [
+					[
+						"mossy_cobblestone",
+						4
+					],
+					[
+						"cobblestone",
+						2
+					],
+					[
+						"mossy_stone_bricks",
+						2
+					]
+				],
+				"base": "chiseled_stone_bricks",
+				"stairs": "mossy_cobblestone_stairs",
+				"pillar": "jungle_log",
+				"accent": "gold_block",
+				"fog": "#142012",
+				"ambient": 4,
+				"tint": {
+					"leaves": "#30bb0b",
+					"grass": "#59c93c"
+				},
+				"decor": [
+					[
+						"hanging",
+						4,
+						"vine"
+					],
+					[
+						"pillars",
+						2
+					],
+					[
+						"plants",
+						3,
+						[
+							"fern",
+							"short_grass",
+							"blue_orchid"
+						]
+					],
+					[
+						"statues",
+						2
+					],
+					[
+						"trees",
+						1,
+						[
+							"jungle_log",
+							"jungle_leaves"
+						]
+					]
+				],
+				"light": "torch",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "dojo",
+			"name": "Torre das Mil Lâminas",
+			"form": "torre",
+			"dimension": "overworld",
+			"biomes": [
+				"bamboo_jungle"
+			],
+			"pitch": "Um mestre por andar, e nenhum aceita empate.",
+			"mobs": {
+				"melee": [
+					"vindicator",
+					"zombie_villager"
+				],
+				"ranged": [
+					"pillager"
+				],
+				"swarm": [
+					"fox",
+					"silverfish"
+				],
+				"brute": [
+					"panda"
+				],
+				"special": [
+					"breeze"
+				]
+			},
+			"week": 1,
+			"params": {
+				"taper": true,
+				"shape": "oct"
+			},
+			"mechanic": {
+				"id": "focus",
+				"name": "Foco",
+				"danger": "Levar um golpe zera o seu foco.",
+				"trick": "Cada acerto sem apanhar soma foco e aumenta o dano, até dobrar."
+			},
+			"theme": {
+				"floor": [
+					[
+						"bamboo_mosaic",
+						4
+					],
+					[
+						"bamboo_planks",
+						3
+					]
+				],
+				"wall": [
+					[
+						"bamboo_planks",
+						4
+					],
+					[
+						"stripped_bamboo_block",
+						2
+					]
+				],
+				"ceil": "bamboo_mosaic",
+				"base": "bamboo_block",
+				"path": [
+					[
+						"bamboo_planks",
+						3
+					],
+					[
+						"moss_block",
+						1
+					]
+				],
+				"stairs": "bamboo_stairs",
+				"pillar": "bamboo_block",
+				"accent": "red_terracotta",
+				"fog": "#22301a",
+				"ambient": 6,
+				"decor": [
+					[
+						"rugs",
+						3,
+						"green_carpet"
+					],
+					[
+						"bambooClump",
+						4
+					],
+					[
+						"dummies",
+						2
+					],
+					[
+						"banners",
+						2,
+						"red_wool"
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "piramide",
+			"name": "Pirâmide Soterrada",
+			"form": "piramide",
+			"dimension": "overworld",
+			"biomes": [
+				"desert"
+			],
+			"pitch": "O deserto cobriu a ponta. O resto desce de cabeça para baixo.",
+			"mobs": {
+				"melee": [
+					"husk"
+				],
+				"ranged": [
+					"parched"
+				],
+				"swarm": [
+					"silverfish",
+					"cave_spider"
+				],
+				"brute": [
+					"camel_husk"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"params": {
+				"inverted": true
+			},
+			"mechanic": {
+				"id": "sandfill",
+				"name": "Areia que enche",
+				"danger": "Durante as hordas, a areia entra pelo teto e sobe devagar.",
+				"trick": "Areia alta leva você às plataformas. Limpe a sala e ela escorre."
+			},
+			"theme": {
+				"floor": [
+					[
+						"smooth_sandstone",
+						4
+					],
+					[
+						"cut_sandstone",
+						2
+					],
+					[
+						"sand",
+						2
+					]
+				],
+				"wall": [
+					[
+						"sandstone",
+						3
+					],
+					[
+						"cut_sandstone",
+						4
+					]
+				],
+				"base": "chiseled_sandstone",
+				"stairs": "sandstone_stairs",
+				"pillar": "chiseled_sandstone",
+				"accent": "blue_terracotta",
+				"fog": "#2b2010",
+				"ambient": 4,
+				"decor": [
+					[
+						"pillars",
+						3
+					],
+					[
+						"pots",
+						3
+					],
+					[
+						"tombs",
+						2,
+						"gold_block"
+					],
+					[
+						"statues",
+						2
+					],
+					[
+						"rubble",
+						2,
+						"sand"
+					]
+				],
+				"light": "torch",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "mina",
+			"name": "Mina do Ouro Perdido",
+			"form": "mina",
+			"dimension": "overworld",
+			"biomes": [
+				"badlands",
+				"wooded_badlands"
+			],
+			"pitch": "A companhia fechou. Os carrinhos não foram avisados.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"zombie_villager"
+				],
+				"ranged": [
+					"skeleton",
+					"pillager"
+				],
+				"swarm": [
+					"cave_spider",
+					"silverfish"
+				],
+				"brute": [
+					"vindicator"
+				],
+				"special": [
+					"creeper",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "carts",
+				"name": "Carrinhos desgovernados",
+				"danger": "Carrinhos cruzam as salas pelos trilhos sem parar para ninguém.",
+				"trick": "O apito avisa. Atraia os mobs para o trilho e deixe o carrinho trabalhar."
+			},
+			"theme": {
+				"floor": [
+					[
+						"terracotta",
+						3
+					],
+					[
+						"orange_terracotta",
+						2
+					],
+					[
+						"coarse_dirt",
+						2
+					]
+				],
+				"wall": [
+					[
+						"terracotta",
+						3
+					],
+					[
+						"orange_terracotta",
+						2
+					],
+					[
+						"brown_terracotta",
+						1
+					],
+					[
+						"gold_ore",
+						0.4
+					]
+				],
+				"ceil": [
+					[
+						"terracotta",
+						3
+					],
+					[
+						"red_terracotta",
+						1
+					]
+				],
+				"stairs": "dark_oak_stairs",
+				"pillar": "dark_oak_log",
+				"accent": "dark_oak_planks",
+				"fog": "#1e110a",
+				"ambient": 3,
+				"decor": [
+					[
+						"beams",
+						4,
+						[
+							"dark_oak_log",
+							"dark_oak_fence"
+						]
+					],
+					[
+						"barrels",
+						2
+					],
+					[
+						"webs",
+						2
+					],
+					[
+						"ores",
+						3,
+						"gold_ore"
+					],
+					[
+						"rails",
+						2
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "agulhas",
+			"name": "Desfiladeiro das Agulhas",
+			"form": "ravina",
+			"dimension": "overworld",
+			"biomes": [
+				"eroded_badlands"
+			],
+			"pitch": "O chão daqui já foi mais confiável.",
+			"mobs": {
+				"melee": [
+					"husk",
+					"zombie"
+				],
+				"ranged": [
+					"parched",
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"phantom"
+				],
+				"brute": [
+					"camel_husk"
+				],
+				"special": [
+					"breeze"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "crumble",
+				"name": "Pontes que desabam",
+				"danger": "O piso das pontes cai logo depois de pisado e demora a voltar.",
+				"trick": "Atravesse correndo com a horda atrás. Só um de vocês chega."
+			},
+			"theme": {
+				"floor": [
+					[
+						"red_sandstone",
+						3
+					],
+					[
+						"red_sand",
+						2
+					],
+					[
+						"orange_terracotta",
+						2
+					]
+				],
+				"wall": [
+					[
+						"orange_terracotta",
+						2
+					],
+					[
+						"yellow_terracotta",
+						1
+					],
+					[
+						"terracotta",
+						3
+					],
+					[
+						"white_terracotta",
+						1
+					]
+				],
+				"bridge": [
+					[
+						"spruce_planks",
+						3
+					],
+					[
+						"dark_oak_planks",
+						1
+					]
+				],
+				"stairs": "red_sandstone_stairs",
+				"pillar": "chiseled_red_sandstone",
+				"accent": "cut_red_sandstone",
+				"fog": "#c98a5a",
+				"ambient": 7,
+				"decor": [
+					[
+						"boulders",
+						3,
+						"terracotta"
+					],
+					[
+						"plants",
+						2,
+						[
+							"dead_bush",
+							"short_dry_grass",
+							"tall_dry_grass"
+						]
+					],
+					[
+						"bones",
+						1
+					],
+					[
+						"brokenPillars",
+						2
+					]
+				],
+				"light": "torch",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "coliseu",
+			"name": "Coliseu da Savana",
+			"form": "coliseu",
+			"dimension": "overworld",
+			"biomes": [
+				"savanna",
+				"savanna_plateau"
+			],
+			"pitch": "A plateia é feita de ossos, mas ainda sabe vaiar.",
+			"mobs": {
+				"melee": [
+					"husk",
+					"vindicator"
+				],
+				"ranged": [
+					"pillager",
+					"parched"
+				],
+				"swarm": [
+					"wolf",
+					"silverfish"
+				],
+				"brute": [
+					"ravager",
+					"hoglin"
+				],
+				"special": [
+					"evoker",
+					"breeze"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "wager",
+				"name": "A plateia",
+				"danger": "Ficar muito tempo sem acertar ninguém irrita a plateia, que joga pedras.",
+				"trick": "Lutar com ousadia anima a plateia: ela joga poções e corações."
+			},
+			"theme": {
+				"floor": [
+					[
+						"sand",
+						3
+					],
+					[
+						"smooth_sandstone",
+						2
+					],
+					[
+						"packed_mud",
+						1
+					]
+				],
+				"wall": [
+					[
+						"mud_bricks",
+						4
+					],
+					[
+						"packed_mud",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"mud_bricks",
+						3
+					],
+					[
+						"acacia_planks",
+						1
+					]
+				],
+				"base": "acacia_wood",
+				"stairs": "mud_brick_stairs",
+				"pillar": "acacia_log",
+				"accent": "red_terracotta",
+				"fog": "#5a3d22",
+				"ambient": 6,
+				"decor": [
+					[
+						"pillars",
+						3
+					],
+					[
+						"banners",
+						3,
+						"orange_wool"
+					],
+					[
+						"cages",
+						3
+					],
+					[
+						"skulls",
+						2
+					]
+				],
+				"light": "torch",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "tita",
+			"name": "Ossada do Titã",
+			"form": "ossada",
+			"dimension": "overworld",
+			"biomes": [
+				"windswept_savanna"
+			],
+			"pitch": "Uma montanha com costelas. O coração não parou por completo.",
+			"mobs": {
+				"melee": [
+					"husk",
+					"zombie"
+				],
+				"ranged": [
+					"parched",
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"silverfish"
+				],
+				"brute": [
+					"zoglin"
+				],
+				"special": [
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "heartbeat",
+				"name": "Batimento",
+				"danger": "A cada batida, uma onda corre pelo chão da sala.",
+				"trick": "Pule no tempo da batida: quem acerta o ritmo devolve a onda contra os mobs."
+			},
+			"theme": {
+				"floor": [
+					[
+						"packed_mud",
+						3
+					],
+					[
+						"bone_block",
+						2
+					],
+					[
+						"coarse_dirt",
+						2
+					]
+				],
+				"wall": [
+					[
+						"bone_block",
+						4
+					],
+					[
+						"calcite",
+						2
+					],
+					[
+						"white_terracotta",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"bone_block",
+						3
+					],
+					[
+						"calcite",
+						1
+					]
+				],
+				"stairs": "diorite_stairs",
+				"pillar": "bone_block",
+				"accent": "red_nether_bricks",
+				"fog": "#33211a",
+				"ambient": 5,
+				"decor": [
+					[
+						"ribs",
+						4
+					],
+					[
+						"bones",
+						3
+					],
+					[
+						"boulders",
+						2,
+						"calcite"
+					],
+					[
+						"plants",
+						1,
+						[
+							"dead_bush",
+							"short_dry_grass"
+						]
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "palafitas",
+			"name": "Palafitas da Bruxa",
+			"form": "arquipelago",
+			"dimension": "overworld",
+			"biomes": [
+				"swamp"
+			],
+			"pitch": "Doze cabanas, doze caldeirões e uma receita que pede visitas.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"slime"
+				],
+				"ranged": [
+					"bogged",
+					"bogged"
+				],
+				"swarm": [
+					"cave_spider"
+				],
+				"brute": [
+					"zombie_villager",
+					"vindicator"
+				],
+				"special": [
+					"witch",
+					"witch"
+				]
+			},
+			"week": 1,
+			"params": {
+				"spread": 1
+			},
+			"mechanic": {
+				"id": "brew",
+				"name": "Caldeirões",
+				"danger": "A névoa verde se espalha pelo chão enquanto o caldeirão ferve.",
+				"trick": "Use o caldeirão: ele limpa a névoa e dá uma poção forte ao acaso."
+			},
+			"theme": {
+				"floor": [
+					[
+						"mud",
+						3
+					],
+					[
+						"moss_block",
+						2
+					],
+					[
+						"mangrove_planks",
+						2
+					]
+				],
+				"wall": [
+					[
+						"mud",
+						3
+					],
+					[
+						"packed_mud",
+						2
+					]
+				],
+				"bridge": [
+					[
+						"spruce_planks",
+						3
+					],
+					[
+						"oak_planks",
+						2
+					]
+				],
+				"stairs": "spruce_stairs",
+				"pillar": "oak_log",
+				"accent": "spruce_planks",
+				"fog": "#4a5a3a",
+				"ambient": 5,
+				"sky": "#5d6b4c",
+				"fogDistance": 42,
+				"liquid": "water",
+				"liquidLevel": -3,
+				"tint": {
+					"grass": "#6a7039",
+					"leaves": "#6a7039",
+					"water": "#617b64"
+				},
+				"decor": [
+					[
+						"huts",
+						3
+					],
+					[
+						"plants",
+						3,
+						[
+							"blue_orchid",
+							"fern",
+							"red_mushroom",
+							"brown_mushroom"
+						]
+					],
+					[
+						"cauldrons",
+						2
+					],
+					[
+						"mushroomGiant",
+						2
+					]
+				],
+				"light": "lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "mangue",
+			"name": "Raízes Afogadas",
+			"form": "raizes",
+			"dimension": "overworld",
+			"biomes": [
+				"mangrove_swamp"
+			],
+			"pitch": "As raízes bebem o rio por uma ponta e devolvem por outra.",
+			"mobs": {
+				"melee": [
+					"drowned",
+					"slime"
+				],
+				"ranged": [
+					"bogged"
+				],
+				"swarm": [
+					"cave_spider",
+					"silverfish"
+				],
+				"brute": [
+					"drowned",
+					"creaking"
+				],
+				"special": [
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "waterLevel",
+				"name": "O nível da água",
+				"danger": "Parte das salas está alagada e cheia de afogados.",
+				"trick": "As alavancas mudam o nível em três alturas. Seque para lutar, encha para alcançar o alto."
+			},
+			"theme": {
+				"floor": [
+					[
+						"mud",
+						4
+					],
+					[
+						"muddy_mangrove_roots",
+						2
+					],
+					[
+						"moss_block",
+						1
+					]
+				],
+				"wall": [
+					[
+						"muddy_mangrove_roots",
+						3
+					],
+					[
+						"mangrove_wood",
+						3
+					],
+					[
+						"mud",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"mangrove_wood",
+						3
+					],
+					[
+						"muddy_mangrove_roots",
+						2
+					]
+				],
+				"stairs": "mangrove_stairs",
+				"pillar": "mangrove_log",
+				"accent": "stripped_mangrove_wood",
+				"fog": "#1c2a1e",
+				"ambient": 4,
+				"liquid": "water",
+				"tint": {
+					"grass": "#6a7039",
+					"leaves": "#8db127",
+					"water": "#3a7a6a"
+				},
+				"decor": [
+					[
+						"roots",
+						4
+					],
+					[
+						"hanging",
+						2,
+						"hanging_roots"
+					],
+					[
+						"plants",
+						2,
+						[
+							"fern",
+							"brown_mushroom"
+						]
+					],
+					[
+						"carpetPatch",
+						2,
+						"moss_carpet"
+					]
+				],
+				"light": "verdant_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "saqueadores",
+			"name": "Fortaleza dos Saqueadores",
+			"form": "fortaleza",
+			"dimension": "overworld",
+			"biomes": [
+				"windswept_hills",
+				"windswept_gravelly_hills",
+				"windswept_forest"
+			],
+			"pitch": "Um sino, duzentos ouvidos.",
+			"mobs": {
+				"melee": [
+					"vindicator"
+				],
+				"ranged": [
+					"pillager",
+					"pillager"
+				],
+				"swarm": [
+					"vex",
+					"wolf"
+				],
+				"brute": [
+					"ravager"
+				],
+				"special": [
+					"evoker",
+					"illusioner"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "alarm",
+				"name": "O alarme",
+				"danger": "O sentinela corre até o sino. Se tocar, chega uma onda a mais.",
+				"trick": "Derrube o sentinela primeiro, ou chegue ao sino antes e toque você: eles vão para a porta errada."
+			},
+			"theme": {
+				"floor": [
+					[
+						"cobblestone",
+						3
+					],
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"dark_oak_planks",
+						1
+					]
+				],
+				"wall": [
+					[
+						"cobblestone",
+						4
+					],
+					[
+						"stone_bricks",
+						3
+					]
+				],
+				"ceil": "dark_oak_planks",
+				"base": "polished_andesite",
+				"stairs": "cobblestone_stairs",
+				"pillar": "dark_oak_log",
+				"accent": "gray_wool",
+				"fog": "#20262b",
+				"ambient": 5,
+				"decor": [
+					[
+						"barrels",
+						3
+					],
+					[
+						"banners",
+						3,
+						"white_wool"
+					],
+					[
+						"cages",
+						2
+					],
+					[
+						"tables",
+						2
+					],
+					[
+						"dummies",
+						2
+					]
+				],
+				"light": "torch",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "micelio",
+			"name": "Reino do Micélio",
+			"form": "colonia",
+			"dimension": "overworld",
+			"biomes": [
+				"mushroom_fields"
+			],
+			"pitch": "Na ilha onde nenhum monstro nasce, eles brotam embaixo.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"slime"
+				],
+				"ranged": [
+					"bogged"
+				],
+				"swarm": [
+					"silverfish",
+					"endermite"
+				],
+				"brute": [
+					"mooshroom"
+				],
+				"special": [
+					"creeper",
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "spores",
+				"name": "Esporos",
+				"danger": "Os bolsões de esporos estouram e curam os mobs por perto.",
+				"trick": "Estoure um bolsão com flecha antes da luta: sem mobs por perto, a cura vai para você."
+			},
+			"theme": {
+				"floor": [
+					[
+						"mycelium",
+						5
+					],
+					[
+						"dirt",
+						1
+					],
+					[
+						"mushroom_stem",
+						1
+					]
+				],
+				"wall": [
+					[
+						"mushroom_stem",
+						3
+					],
+					[
+						"brown_mushroom_block",
+						3
+					],
+					[
+						"dirt",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"red_mushroom_block",
+						3
+					],
+					[
+						"brown_mushroom_block",
+						2
+					]
+				],
+				"stairs": "birch_stairs",
+				"pillar": "mushroom_stem",
+				"accent": "red_mushroom_block",
+				"fog": "#2a1f2c",
+				"ambient": 5,
+				"decor": [
+					[
+						"mushroomGiant",
+						5
+					],
+					[
+						"plants",
+						4,
+						[
+							"red_mushroom",
+							"brown_mushroom"
+						]
+					],
+					[
+						"sporePods",
+						2
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "monumento",
+			"name": "Monumento Afundado",
+			"form": "cubo",
+			"dimension": "overworld",
+			"biomes": [
+				"ocean",
+				"deep_ocean",
+				"cold_ocean",
+				"deep_cold_ocean"
+			],
+			"pitch": "Câmaras iguais, empilhadas no escuro. O mar decide qual delas é a saída.",
+			"mobs": {
+				"melee": [
+					"drowned"
+				],
+				"ranged": [
+					"guardian"
+				],
+				"swarm": [
+					"pufferfish"
+				],
+				"brute": [
+					"zombie_nautilus"
+				],
+				"special": [
+					"guardian",
+					"elder_guardian"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "breath",
+				"name": "Fôlego",
+				"danger": "Tudo está debaixo d’água e o fôlego acaba.",
+				"trick": "As colunas de bolhas devolvem o ar e empurram para cima. Nade para lutar em três dimensões."
+			},
+			"theme": {
+				"floor": [
+					[
+						"prismarine_bricks",
+						4
+					],
+					[
+						"prismarine",
+						2
+					]
+				],
+				"wall": [
+					[
+						"prismarine",
+						3
+					],
+					[
+						"prismarine_bricks",
+						4
+					]
+				],
+				"ceil": "prismarine_bricks",
+				"base": "dark_prismarine",
+				"stairs": "prismarine_brick_stairs",
+				"pillar": "dark_prismarine",
+				"accent": "dark_prismarine",
+				"fog": "#0b3a4a",
+				"ambient": 6,
+				"fogDistance": 30,
+				"flooded": true,
+				"liquid": "water",
+				"tint": {
+					"water": "#2f7f9f"
+				},
+				"decor": [
+					[
+						"pillars",
+						3
+					],
+					[
+						"sponges",
+						1
+					],
+					[
+						"plants",
+						3,
+						[
+							"seagrass",
+							"kelp"
+						]
+					],
+					[
+						"statues",
+						1
+					]
+				],
+				"light": "sea_lantern",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "nautilo",
+			"name": "Concha do Náutilo",
+			"form": "espiral",
+			"dimension": "overworld",
+			"biomes": [
+				"warm_ocean",
+				"lukewarm_ocean",
+				"deep_lukewarm_ocean"
+			],
+			"pitch": "Você entra pela câmara mais antiga e sai pela que ainda tem dono.",
+			"mobs": {
+				"melee": [
+					"drowned"
+				],
+				"ranged": [
+					"guardian",
+					"bogged"
+				],
+				"swarm": [
+					"pufferfish",
+					"silverfish"
+				],
+				"brute": [
+					"zombie_nautilus"
+				],
+				"special": [
+					"breeze"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "current",
+				"name": "Correnteza",
+				"danger": "A corrente da espiral empurra tudo em uma direção e muda de sentido.",
+				"trick": "A favor da corrente você corre e bate mais forte. Lute esperando a virada."
+			},
+			"theme": {
+				"floor": [
+					[
+						"sand",
+						3
+					],
+					[
+						"smooth_sandstone",
+						2
+					],
+					[
+						"brain_coral_block",
+						1
+					]
+				],
+				"wall": [
+					[
+						"white_terracotta",
+						3
+					],
+					[
+						"calcite",
+						3
+					],
+					[
+						"pink_terracotta",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"calcite",
+						3
+					],
+					[
+						"white_terracotta",
+						2
+					]
+				],
+				"stairs": "sandstone_stairs",
+				"pillar": "tube_coral_block",
+				"accent": "pink_terracotta",
+				"fog": "#1f6a7a",
+				"ambient": 7,
+				"tint": {
+					"water": "#43d5ee"
+				},
+				"decor": [
+					[
+						"corals",
+						5
+					],
+					[
+						"pots",
+						1
+					],
+					[
+						"pools",
+						2,
+						"water"
+					],
+					[
+						"plants",
+						1,
+						[
+							"sea_pickle"
+						]
+					]
+				],
+				"light": "pearlescent_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "comportas",
+			"name": "Comportas do Rio Velho",
+			"form": "canais",
+			"dimension": "overworld",
+			"biomes": [
+				"river"
+			],
+			"pitch": "A represa quebrou ao contrário: ela só abre para quem não quer.",
+			"mobs": {
+				"melee": [
+					"drowned",
+					"zombie"
+				],
+				"ranged": [
+					"bogged",
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"pufferfish"
+				],
+				"brute": [
+					"copper_golem",
+					"drowned"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "sluice",
+				"name": "Comportas",
+				"danger": "Uma enxurrada varre a sala de um lado ao outro quando a comporta abre.",
+				"trick": "A alavanca da sala solta a enxurrada na hora que você quiser. Suba em algo e lave a horda."
+			},
+			"theme": {
+				"floor": [
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"mossy_stone_bricks",
+						3
+					],
+					[
+						"clay",
+						1
+					]
+				],
+				"wall": [
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"mossy_stone_bricks",
+						3
+					],
+					[
+						"mud_bricks",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"mossy_cobblestone",
+						2
+					]
+				],
+				"base": "waxed_oxidized_cut_copper",
+				"bridge": [
+					[
+						"waxed_oxidized_cut_copper",
+						2
+					],
+					[
+						"waxed_weathered_cut_copper",
+						2
+					]
+				],
+				"stairs": "mossy_stone_brick_stairs",
+				"pillar": "waxed_weathered_copper",
+				"accent": "waxed_oxidized_copper",
+				"fog": "#16262a",
+				"ambient": 4,
+				"liquid": "water",
+				"liquidLevel": -6,
+				"decor": [
+					[
+						"pipes",
+						4
+					],
+					[
+						"barrels",
+						1
+					],
+					[
+						"pools",
+						2,
+						"water"
+					],
+					[
+						"gears",
+						2
+					],
+					[
+						"hanging",
+						1,
+						"vine"
+					]
+				],
+				"light": "copper_lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "farol",
+			"name": "Farol Apagado",
+			"form": "torre",
+			"dimension": "overworld",
+			"biomes": [
+				"beach",
+				"stony_shore"
+			],
+			"pitch": "O farol apagou e alguma coisa gostou do escuro.",
+			"mobs": {
+				"melee": [
+					"drowned",
+					"zombie"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"phantom",
+					"silverfish"
+				],
+				"brute": [
+					"drowned",
+					"vindicator"
+				],
+				"special": [
+					"phantom",
+					"witch"
+				]
+			},
+			"week": 1,
+			"params": {
+				"shape": "circle",
+				"slim": true,
+				"cellar": true
+			},
+			"mechanic": {
+				"id": "lighthouse",
+				"name": "O feixe",
+				"danger": "No escuro, os mobs ficam translúcidos e quase não sofrem dano.",
+				"trick": "O feixe do farol gira pela sala. O que ele toca fica sólido e leva dano dobrado."
+			},
+			"theme": {
+				"floor": [
+					[
+						"stone_bricks",
+						3
+					],
+					[
+						"smooth_stone",
+						2
+					],
+					[
+						"oak_planks",
+						1
+					]
+				],
+				"wall": [
+					[
+						"white_concrete",
+						4
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"ceil": "oak_planks",
+				"base": "red_concrete",
+				"path": [
+					[
+						"stone",
+						2
+					],
+					[
+						"stone_bricks",
+						3
+					]
+				],
+				"stairs": "stone_brick_stairs",
+				"pillar": "stone_bricks",
+				"accent": "red_concrete",
+				"fog": "#0a1018",
+				"ambient": 2,
+				"decor": [
+					[
+						"barrels",
+						3
+					],
+					[
+						"chains",
+						2
+					],
+					[
+						"shelves",
+						1
+					],
+					[
+						"webs",
+						1
+					],
+					[
+						"pots",
+						1
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "enterrado",
+			"name": "Jardim Enterrado",
+			"form": "caverna",
+			"dimension": "overworld",
+			"biomes": [
+				"lush_caves"
+			],
+			"pitch": "Nenhum sol chega aqui. As flores aprenderam a viver de outra coisa.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"bogged"
+				],
+				"swarm": [
+					"bee",
+					"cave_spider"
+				],
+				"brute": [
+					"creaking",
+					"panda"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"params": {
+				"depth": 16
+			},
+			"mechanic": {
+				"id": "dripleaf",
+				"name": "Folhas que cedem",
+				"danger": "Partes do piso são folhas grandes: seguram um instante e tombam sobre espinhos.",
+				"trick": "As folhas também tombam sob os mobs. As flores de esporos curam quem espera embaixo."
+			},
+			"theme": {
+				"floor": [
+					[
+						"moss_block",
+						5
+					],
+					[
+						"clay",
+						2
+					],
+					[
+						"rooted_dirt",
+						1
+					]
+				],
+				"wall": [
+					[
+						"stone",
+						3
+					],
+					[
+						"moss_block",
+						3
+					],
+					[
+						"rooted_dirt",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"moss_block",
+						4
+					],
+					[
+						"azalea_leaves",
+						1
+					],
+					[
+						"stone",
+						1
+					]
+				],
+				"stairs": "mossy_cobblestone_stairs",
+				"pillar": "oak_log",
+				"accent": "flowering_azalea_leaves",
+				"fog": "#1a2b18",
+				"ambient": 5,
+				"tint": {
+					"grass": "#79c05a",
+					"leaves": "#59ae30"
+				},
+				"decor": [
+					[
+						"hanging",
+						5,
+						"cave_vines"
+					],
+					[
+						"plants",
+						4,
+						[
+							"short_grass",
+							"fern",
+							"bush",
+							"firefly_bush"
+						]
+					],
+					[
+						"pools",
+						3,
+						"water"
+					],
+					[
+						"carpetPatch",
+						3,
+						"moss_carpet"
+					],
+					[
+						"trees",
+						1,
+						[
+							"oak_log",
+							"flowering_azalea_leaves"
+						]
+					]
+				],
+				"light": "verdant_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "garganta",
+			"name": "Garganta de Pedra",
+			"form": "ravina",
+			"dimension": "overworld",
+			"biomes": [
+				"dripstone_caves"
+			],
+			"pitch": "A caverna tem dentes em cima e embaixo, e está com fome.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"skeleton",
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"cave_spider"
+				],
+				"brute": [
+					"wither_skeleton",
+					"iron_golem"
+				],
+				"special": [
+					"creeper"
+				]
+			},
+			"week": 1,
+			"params": {},
+			"mechanic": {
+				"id": "stalactite",
+				"name": "Dentes que caem",
+				"danger": "Estalactites despencam. A poeira no chão mostra onde.",
+				"trick": "Golpes pesados fazem mais delas caírem. Escolha embaixo de quem."
+			},
+			"theme": {
+				"floor": [
+					[
+						"dripstone_block",
+						4
+					],
+					[
+						"stone",
+						2
+					],
+					[
+						"granite",
+						1
+					]
+				],
+				"wall": [
+					[
+						"dripstone_block",
+						5
+					],
+					[
+						"stone",
+						2
+					]
+				],
+				"bridge": [
+					[
+						"spruce_planks",
+						3
+					],
+					[
+						"stripped_spruce_wood",
+						1
+					]
+				],
+				"stairs": "granite_stairs",
+				"pillar": "dripstone_block",
+				"accent": "polished_granite",
+				"fog": "#1f1712",
+				"ambient": 3,
+				"decor": [
+					[
+						"stalagmites",
+						5,
+						"dripstone_block"
+					],
+					[
+						"hanging",
+						4,
+						"pointed_dripstone"
+					],
+					[
+						"pools",
+						2,
+						"water"
+					],
+					[
+						"ores",
+						2,
+						"copper_ore"
+					]
+				],
+				"light": "lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "enxofre",
+			"name": "Caldeira de Enxofre",
+			"form": "poco",
+			"dimension": "overworld",
+			"biomes": [
+				"sulfur_caves"
+			],
+			"pitch": "O poço respira. Quando ele puxa o ar, corra.",
+			"mobs": {
+				"melee": [
+					"sulfur_cube",
+					"zombie"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"cave_spider",
+					"silverfish"
+				],
+				"brute": [
+					"iron_golem",
+					"sulfur_cube"
+				],
+				"special": [
+					"creeper",
+					"witch"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "geyser",
+				"name": "Gêiseres",
+				"danger": "Jatos quentes saem do chão em sequência e lançam quem estiver em cima.",
+				"trick": "Suba no jato certo para alcançar o alto, ou espere a horda se alinhar."
+			},
+			"theme": {
+				"floor": [
+					[
+						"sulfur",
+						4
+					],
+					[
+						"tuff",
+						2
+					],
+					[
+						"cinnabar",
+						1
+					]
+				],
+				"wall": [
+					[
+						"tuff",
+						3
+					],
+					[
+						"sulfur",
+						3
+					],
+					[
+						"cinnabar",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"tuff",
+						3
+					],
+					[
+						"sulfur",
+						2
+					]
+				],
+				"base": "sulfur_bricks",
+				"bridge": [
+					[
+						"sulfur_bricks",
+						3
+					],
+					[
+						"cinnabar_bricks",
+						2
+					]
+				],
+				"stairs": "sulfur_brick_stairs",
+				"pillar": "chiseled_sulfur",
+				"accent": "cinnabar_bricks",
+				"fog": "#5f7a22",
+				"ambient": 5,
+				"liquid": "water",
+				"liquidLevel": -30,
+				"tint": {
+					"water": "#34bf89"
+				},
+				"decor": [
+					[
+						"stalagmites",
+						4,
+						"sulfur"
+					],
+					[
+						"plants",
+						2,
+						[
+							"sulfur_spike"
+						]
+					],
+					[
+						"pools",
+						3,
+						"water"
+					],
+					[
+						"ores",
+						1,
+						"potent_sulfur"
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "silencio",
+			"name": "Cidade do Silêncio",
+			"form": "simetrica",
+			"dimension": "warden",
+			"biomes": [
+				"deep_dark"
+			],
+			"pitch": "Uma cidade inteira prendendo a respiração. Faça o mesmo.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"husk"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"endermite"
+				],
+				"brute": [
+					"wither_skeleton",
+					"enderman"
+				],
+				"special": [
+					"creeper"
+				]
+			},
+			"week": 3,
+			"mechanic": {
+				"id": "noise",
+				"name": "Ruído",
+				"danger": "Correr e golpear fazem barulho. No limite, algo enorme acorda e vem.",
+				"trick": "Andar agachado quase não soa. Toque o sino longe de você para mandar o Warden embora."
+			},
+			"theme": {
+				"floor": [
+					[
+						"deepslate_tiles",
+						4
+					],
+					[
+						"polished_deepslate",
+						2
+					],
+					[
+						"gray_wool",
+						1
+					],
+					[
+						"sculk",
+						1
+					]
+				],
+				"wall": [
+					[
+						"deepslate_bricks",
+						4
+					],
+					[
+						"cobbled_deepslate",
+						2
+					],
+					[
+						"sculk",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"deepslate",
+						4
+					],
+					[
+						"sculk",
+						1
+					]
+				],
+				"base": "polished_deepslate",
+				"stairs": "deepslate_tile_stairs",
+				"pillar": "polished_basalt",
+				"accent": "gray_wool",
+				"fog": "#04090c",
+				"ambient": 1,
+				"fogDistance": 26,
+				"decor": [
+					[
+						"pillars",
+						3
+					],
+					[
+						"sculkPatches",
+						4
+					],
+					[
+						"candles",
+						3
+					],
+					[
+						"rugs",
+						2,
+						"gray_carpet"
+					],
+					[
+						"chains",
+						1
+					]
+				],
+				"light": "soul_lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "brasa",
+			"name": "Pontes em Brasa",
+			"form": "pontes",
+			"dimension": "the_nether",
+			"biomes": [
+				"nether_wastes"
+			],
+			"pitch": "Uma fortaleza sem paredes, com vista para a lava.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"magma_cube"
+				],
+				"ranged": [
+					"blaze",
+					"skeleton"
+				],
+				"swarm": [
+					"magma_cube"
+				],
+				"brute": [
+					"wither_skeleton"
+				],
+				"special": [
+					"ghast",
+					"blaze"
+				]
+			},
+			"week": 2,
+			"mechanic": {
+				"id": "fireballs",
+				"name": "Bombardeio",
+				"danger": "Ghasts atiram de longe em quem atravessa as pontes.",
+				"trick": "Rebata a bola de fogo com um golpe. Ela derruba quem estiver na outra ponta."
+			},
+			"theme": {
+				"floor": [
+					[
+						"nether_bricks",
+						5
+					],
+					[
+						"cracked_nether_bricks",
+						2
+					]
+				],
+				"wall": [
+					[
+						"netherrack",
+						4
+					],
+					[
+						"nether_bricks",
+						2
+					]
+				],
+				"bridge": [
+					[
+						"nether_bricks",
+						4
+					],
+					[
+						"red_nether_bricks",
+						1
+					]
+				],
+				"stairs": "nether_brick_stairs",
+				"pillar": "nether_bricks",
+				"accent": "red_nether_bricks",
+				"fog": "#330808",
+				"ambient": 6,
+				"sky": "#2a0606",
+				"fogDistance": 70,
+				"liquid": "lava",
+				"liquidLevel": -8,
+				"islandDepth": 0.9,
+				"decor": [
+					[
+						"pillars",
+						4
+					],
+					[
+						"brazier",
+						3
+					],
+					[
+						"plants",
+						1,
+						[
+							"nether_wart"
+						]
+					],
+					[
+						"skulls",
+						1
+					]
+				],
+				"light": "glowstone",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "bastiao",
+			"name": "Bastião Carmesim",
+			"form": "fortaleza",
+			"dimension": "the_nether",
+			"biomes": [
+				"crimson_forest"
+			],
+			"pitch": "Todo o ouro do Nether, e um dono para cada pepita.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"piglin"
+				],
+				"ranged": [
+					"piglin"
+				],
+				"swarm": [
+					"magma_cube"
+				],
+				"brute": [
+					"piglin_brute",
+					"hoglin"
+				],
+				"special": [
+					"piglin_brute"
+				]
+			},
+			"week": 2,
+			"params": {},
+			"mechanic": {
+				"id": "greed",
+				"name": "Ganância",
+				"danger": "Cada pilha de ouro que você pega aumenta a fúria dos piglins.",
+				"trick": "A fúria também aumenta o prêmio final. Decida até onde aguenta."
+			},
+			"theme": {
+				"floor": [
+					[
+						"polished_blackstone_bricks",
+						4
+					],
+					[
+						"blackstone",
+						2
+					],
+					[
+						"crimson_nylium",
+						1
+					]
+				],
+				"wall": [
+					[
+						"blackstone",
+						3
+					],
+					[
+						"polished_blackstone_bricks",
+						3
+					],
+					[
+						"gilded_blackstone",
+						0.6
+					]
+				],
+				"ceil": [
+					[
+						"blackstone",
+						3
+					],
+					[
+						"basalt",
+						1
+					]
+				],
+				"base": "chiseled_polished_blackstone",
+				"stairs": "polished_blackstone_brick_stairs",
+				"pillar": "crimson_stem",
+				"accent": "gold_block",
+				"fog": "#3a0a0c",
+				"ambient": 4,
+				"decor": [
+					[
+						"goldPiles",
+						3
+					],
+					[
+						"chains",
+						3
+					],
+					[
+						"plants",
+						3,
+						[
+							"crimson_fungus",
+							"crimson_roots"
+						]
+					],
+					[
+						"trees",
+						1,
+						[
+							"crimson_stem",
+							"nether_wart_block"
+						]
+					],
+					[
+						"cages",
+						1
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "avesso",
+			"name": "Floresta do Avesso",
+			"form": "espelho",
+			"dimension": "the_nether",
+			"biomes": [
+				"warped_forest"
+			],
+			"pitch": "Dois lugares no mesmo endereço. O caminho só existe somando os dois.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"husk"
+				],
+				"ranged": [
+					"skeleton"
+				],
+				"swarm": [
+					"endermite",
+					"endermite"
+				],
+				"brute": [
+					"enderman"
+				],
+				"special": [
+					"enderman",
+					"witch"
+				]
+			},
+			"week": 2,
+			"mechanic": {
+				"id": "twin",
+				"name": "Mundo duplo",
+				"danger": "O caminho interrompido em um lado continua no outro, mais hostil.",
+				"trick": "Atravessar o portal deixa a horda para trás e cura um pouco."
+			},
+			"theme": {
+				"floor": [
+					[
+						"warped_nylium",
+						5
+					],
+					[
+						"warped_wart_block",
+						1
+					]
+				],
+				"wall": [
+					[
+						"warped_hyphae",
+						3
+					],
+					[
+						"warped_wart_block",
+						2
+					],
+					[
+						"blackstone",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"warped_wart_block",
+						3
+					],
+					[
+						"blackstone",
+						1
+					]
+				],
+				"base": "stripped_warped_hyphae",
+				"stairs": "warped_stairs",
+				"pillar": "warped_stem",
+				"accent": "stripped_warped_hyphae",
+				"fog": "#0d2a2c",
+				"ambient": 4,
+				"decor": [
+					[
+						"trees",
+						3,
+						[
+							"warped_stem",
+							"warped_wart_block"
+						]
+					],
+					[
+						"plants",
+						4,
+						[
+							"warped_fungus",
+							"warped_roots",
+							"nether_sprouts"
+						]
+					],
+					[
+						"hanging",
+						2,
+						"twisting_vines"
+					],
+					[
+						"crystals",
+						1,
+						"crying_obsidian"
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "almas",
+			"name": "Ossuário das Almas",
+			"form": "ossada",
+			"dimension": "the_nether",
+			"biomes": [
+				"soul_sand_valley"
+			],
+			"pitch": "Os gritos vêm do chão. Alguns ainda pedem ajuda.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"husk"
+				],
+				"ranged": [
+					"skeleton",
+					"skeleton"
+				],
+				"swarm": [
+					"vex"
+				],
+				"brute": [
+					"wither_skeleton",
+					"wither_skeleton"
+				],
+				"special": [
+					"ghast",
+					"enderman"
+				]
+			},
+			"week": 2,
+			"params": {},
+			"mechanic": {
+				"id": "souls",
+				"name": "Almas soltas",
+				"danger": "As almas dos mobs mortos voltam para os corpos se ninguém as recolher.",
+				"trick": "Recolha as almas passando por elas: cada dez carregam um golpe que atravessa a sala."
+			},
+			"theme": {
+				"floor": [
+					[
+						"soul_soil",
+						4
+					],
+					[
+						"soul_sand",
+						2
+					],
+					[
+						"basalt",
+						1
+					]
+				],
+				"wall": [
+					[
+						"bone_block",
+						3
+					],
+					[
+						"basalt",
+						3
+					],
+					[
+						"soul_soil",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"basalt",
+						3
+					],
+					[
+						"blackstone",
+						1
+					]
+				],
+				"stairs": "blackstone_stairs",
+				"pillar": "bone_block",
+				"accent": "polished_basalt",
+				"fog": "#123036",
+				"ambient": 4,
+				"decor": [
+					[
+						"ribs",
+						4
+					],
+					[
+						"bones",
+						3
+					],
+					[
+						"skulls",
+						2
+					],
+					[
+						"soulFire",
+						3
+					]
+				],
+				"light": "soul_lantern",
+				"lightMode": "hang"
+			}
+		},
+		{
+			"id": "basalto",
+			"name": "Forja de Basalto",
+			"form": "vulcao",
+			"dimension": "the_nether",
+			"biomes": [
+				"basalt_deltas"
+			],
+			"pitch": "A forja foi acesa por baixo. Só há uma saída, e é para cima.",
+			"mobs": {
+				"melee": [
+					"magma_cube",
+					"zombified_piglin"
+				],
+				"ranged": [
+					"blaze"
+				],
+				"swarm": [
+					"magma_cube",
+					"silverfish"
+				],
+				"brute": [
+					"wither_skeleton",
+					"zoglin"
+				],
+				"special": [
+					"blaze",
+					"creeper"
+				]
+			},
+			"week": 2,
+			"mechanic": {
+				"id": "risingLava",
+				"name": "A lava sobe",
+				"danger": "De tempos em tempos a lava invade as bordas da sala e encolhe o espaço.",
+				"trick": "Empurre os mobs para a lava. Nos blocos altos você está a salvo."
+			},
+			"theme": {
+				"floor": [
+					[
+						"smooth_basalt",
+						3
+					],
+					[
+						"basalt",
+						3
+					],
+					[
+						"magma_block",
+						0.7
+					]
+				],
+				"wall": [
+					[
+						"basalt",
+						4
+					],
+					[
+						"blackstone",
+						3
+					]
+				],
+				"ceil": [
+					[
+						"blackstone",
+						3
+					],
+					[
+						"basalt",
+						2
+					]
+				],
+				"base": "polished_basalt",
+				"bridge": [
+					[
+						"polished_blackstone_bricks",
+						3
+					],
+					[
+						"polished_basalt",
+						1
+					]
+				],
+				"stairs": "blackstone_stairs",
+				"pillar": "polished_basalt",
+				"accent": "magma_block",
+				"fog": "#2a120a",
+				"ambient": 4,
+				"liquid": "lava",
+				"liquidLevel": -6,
+				"decor": [
+					[
+						"forge",
+						4
+					],
+					[
+						"chains",
+						3
+					],
+					[
+						"pools",
+						3,
+						"lava"
+					],
+					[
+						"pillars",
+						1
+					]
+				],
+				"light": "glowstone",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "obeliscos",
+			"name": "Prisão dos Obeliscos",
+			"form": "obeliscos",
+			"dimension": "the_end",
+			"biomes": [
+				"the_end"
+			],
+			"pitch": "Os pilares não seguram cristais. Seguram o que está no meio.",
+			"mobs": {
+				"melee": [
+					"enderman",
+					"zombie"
+				],
+				"ranged": [
+					"shulker",
+					"skeleton"
+				],
+				"swarm": [
+					"endermite",
+					"phantom"
+				],
+				"brute": [
+					"enderman"
+				],
+				"special": [
+					"shulker",
+					"breeze"
+				]
+			},
+			"week": 5,
+			"mechanic": {
+				"id": "crystals",
+				"name": "Cristais",
+				"danger": "Um cristal no alto cura a horda inteira enquanto existir.",
+				"trick": "Uma flecha basta. A explosão também acerta quem está embaixo."
+			},
+			"theme": {
+				"floor": [
+					[
+						"obsidian",
+						3
+					],
+					[
+						"end_stone_bricks",
+						3
+					],
+					[
+						"crying_obsidian",
+						0.5
+					]
+				],
+				"wall": [
+					[
+						"obsidian",
+						5
+					],
+					[
+						"end_stone",
+						1
+					]
+				],
+				"bridge": [
+					[
+						"end_stone_bricks",
+						4
+					],
+					[
+						"purpur_block",
+						1
+					]
+				],
+				"stairs": "end_stone_brick_stairs",
+				"pillar": "obsidian",
+				"accent": "purpur_block",
+				"fog": "#120b1a",
+				"ambient": 7,
+				"sky": "#0b0712",
+				"fogDistance": 90,
+				"islandDepth": 2.6,
+				"decor": [
+					[
+						"crystals",
+						3,
+						"amethyst_block"
+					],
+					[
+						"cages",
+						3
+					],
+					[
+						"brokenPillars",
+						2
+					]
+				],
+				"light": "end_rod",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "partida",
+			"name": "Cidade Partida",
+			"form": "torres",
+			"dimension": "the_end",
+			"biomes": [
+				"end_highlands",
+				"end_midlands"
+			],
+			"pitch": "As torres crescem para cima porque embaixo não sobrou nada.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"enderman"
+				],
+				"ranged": [
+					"shulker"
+				],
+				"swarm": [
+					"endermite",
+					"vex"
+				],
+				"brute": [
+					"enderman"
+				],
+				"special": [
+					"shulker",
+					"phantom"
+				]
+			},
+			"week": 5,
+			"mechanic": {
+				"id": "levitation",
+				"name": "Levitação",
+				"danger": "Os projéteis dos shulkers fazem você flutuar sem controle.",
+				"trick": "Flutuando, você golpeia o que voa e cai em cima do resto com dano dobrado."
+			},
+			"theme": {
+				"floor": [
+					[
+						"purpur_block",
+						4
+					],
+					[
+						"end_stone_bricks",
+						2
+					]
+				],
+				"wall": [
+					[
+						"purpur_block",
+						4
+					],
+					[
+						"end_stone_bricks",
+						2
+					]
+				],
+				"ceil": "purpur_block",
+				"base": "purpur_pillar",
+				"bridge": [
+					[
+						"end_stone_bricks",
+						3
+					],
+					[
+						"purpur_block",
+						2
+					]
+				],
+				"stairs": "purpur_stairs",
+				"pillar": "purpur_pillar",
+				"accent": "magenta_stained_glass",
+				"fog": "#1a1022",
+				"ambient": 6,
+				"decor": [
+					[
+						"pillars",
+						2
+					],
+					[
+						"banners",
+						3,
+						"magenta_wool"
+					],
+					[
+						"chorus",
+						3
+					],
+					[
+						"crystals",
+						1,
+						"purple_stained_glass"
+					]
+				],
+				"light": "end_rod",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "vazio",
+			"name": "Ilhas do Vazio",
+			"form": "arquipelago",
+			"dimension": "the_end",
+			"biomes": [
+				"end_barrens",
+				"small_end_islands"
+			],
+			"pitch": "Pedaços de um lugar que esqueceu a própria forma.",
+			"mobs": {
+				"melee": [
+					"enderman",
+					"husk"
+				],
+				"ranged": [
+					"shulker",
+					"skeleton"
+				],
+				"swarm": [
+					"endermite",
+					"phantom",
+					"phantom"
+				],
+				"brute": [
+					"enderman"
+				],
+				"special": [
+					"breeze",
+					"shulker"
+				]
+			},
+			"week": 5,
+			"params": {
+				"spread": 9
+			},
+			"mechanic": {
+				"id": "gravity",
+				"name": "Gravidade incerta",
+				"danger": "A gravidade enfraquece de repente e um salto comum vira voo.",
+				"trick": "Na fase leve, golpes lançam os mobs para fora da ilha."
+			},
+			"theme": {
+				"floor": [
+					[
+						"end_stone",
+						5
+					],
+					[
+						"end_stone_bricks",
+						1
+					]
+				],
+				"wall": [
+					[
+						"end_stone",
+						5
+					]
+				],
+				"bridge": [
+					[
+						"end_stone_bricks",
+						4
+					],
+					[
+						"end_stone",
+						1
+					]
+				],
+				"stairs": "end_stone_brick_stairs",
+				"pillar": "purpur_pillar",
+				"accent": "purpur_block",
+				"fog": "#0d0814",
+				"ambient": 7,
+				"sky": "#07040d",
+				"fogDistance": 100,
+				"islandDepth": 1.3,
+				"decor": [
+					[
+						"chorus",
+						4
+					],
+					[
+						"boulders",
+						3,
+						"end_stone"
+					],
+					[
+						"crystals",
+						2,
+						"amethyst_block"
+					]
+				],
+				"light": "end_rod",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "relojoaria",
+			"name": "Relojoaria Partida",
+			"form": "relogio",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Aparece em qualquer bioma, sempre atrasada. Ninguém sabe quem dá corda.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"husk"
+				],
+				"ranged": [
+					"skeleton",
+					"bogged"
+				],
+				"swarm": [
+					"copper_golem",
+					"silverfish"
+				],
+				"brute": [
+					"iron_golem"
+				],
+				"special": [
+					"breeze",
+					"creeper"
+				]
+			},
+			"week": 1,
+			"mechanic": {
+				"id": "clock",
+				"name": "Os ponteiros",
+				"danger": "Dois ponteiros de lâmina giram pela sala sem parar.",
+				"trick": "Acerte a alavanca do tempo: ponteiros e mobs param por quatro segundos, você não."
+			},
+			"theme": {
+				"floor": [
+					[
+						"tuff_bricks",
+						4
+					],
+					[
+						"polished_tuff",
+						2
+					],
+					[
+						"waxed_cut_copper",
+						1
+					]
+				],
+				"wall": [
+					[
+						"tuff_bricks",
+						4
+					],
+					[
+						"waxed_cut_copper",
+						2
+					],
+					[
+						"chiseled_tuff_bricks",
+						1
+					]
+				],
+				"ceil": [
+					[
+						"tuff_bricks",
+						3
+					],
+					[
+						"waxed_exposed_cut_copper",
+						1
+					]
+				],
+				"base": "waxed_copper_block",
+				"stairs": "tuff_brick_stairs",
+				"pillar": "waxed_chiseled_copper",
+				"accent": "waxed_copper_block",
+				"fog": "#1a1712",
+				"ambient": 5,
+				"decor": [
+					[
+						"gears",
+						5
+					],
+					[
+						"pipes",
+						2
+					],
+					[
+						"chains",
+						2
+					],
+					[
+						"pillars",
+						1
+					]
+				],
+				"light": "waxed_copper_bulb",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "arrancada",
+			"name": "Terra Arrancada",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "A mão puxou um pedaço do mundo para cá. A mata veio junto.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"zombie_villager"
+				],
+				"ranged": [
+					"skeleton",
+					"pillager"
+				],
+				"swarm": [
+					"endermite",
+					"vex"
+				],
+				"brute": [
+					"enderman",
+					"vindicator"
+				],
+				"special": [
+					"creeper",
+					"witch"
+				]
+			},
+			"boss": {
+				"name": "O Dono da Mão",
+				"mob": "enderman",
+				"scale": 3,
+				"attacks": [
+					"shock",
+					"rain",
+					"blink",
+					"pull",
+					"charge",
+					"clones"
+				],
+				"text": "Luta entre os próprios dedos. A mão esmaga o que estiver embaixo, inclusive ele."
+			},
+			"rarity": "epica",
+			"portal": "epica",
+			"week": 1,
+			"minutes": 26,
+			"mechanic": {
+				"id": "slam",
+				"name": "A mão procura",
+				"danger": "Uma sombra cresce no chão e os dedos descem em cima dela.",
+				"trick": "A mão não escolhe quem esmaga: leve a horda para debaixo da sombra."
+			},
+			"areas": [
+				"A Mata Puxada",
+				"A Terra Rasgada",
+				"As Pedras Soltas"
+			],
+			"theme": {
+				"floor": [
+					[
+						"polished_deepslate",
+						3
+					],
+					[
+						"deepslate_tiles",
+						3
+					],
+					[
+						"cracked_deepslate_tiles",
+						2
+					]
+				],
+				"wall": [
+					[
+						"deepslate_bricks",
+						4
+					],
+					[
+						"cracked_deepslate_bricks",
+						2
+					],
+					[
+						"cobbled_deepslate",
+						2
+					],
+					[
+						"obsidian",
+						1
+					]
+				],
+				"ceil": "deepslate_tiles",
+				"base": "polished_blackstone",
+				"path": [
+					[
+						"polished_deepslate",
+						2
+					],
+					[
+						"gravel",
+						1
+					]
+				],
+				"stairs": "deepslate_brick_stairs",
+				"pillar": "polished_blackstone",
+				"accent": "crying_obsidian",
+				"post": "polished_blackstone_wall",
+				"fog": "#241a38",
+				"ambient": 6,
+				"sky": "#8f7fc0",
+				"fogDistance": 190,
+				"far": 300,
+				"storm": 0.6,
+				"tint": {
+					"grass": "#6f8a4a",
+					"leaves": "#4f7a3a"
+				},
+				"decor": [
+					[
+						"brokenPillars",
+						3
+					],
+					[
+						"crystals",
+						3,
+						"amethyst_block"
+					],
+					[
+						"tombs",
+						1
+					],
+					[
+						"skulls",
+						1
+					],
+					[
+						"roots",
+						2
+					]
+				],
+				"light": "soul_lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "mata",
+			"name": "Mata Sem Fim",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Troncos do tamanho de torres. Entre eles, alguma coisa anda quando a luz acaba.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"spider"
+				],
+				"ranged": [
+					"bogged",
+					"skeleton"
+				],
+				"swarm": [
+					"cave_spider",
+					"wolf"
+				],
+				"brute": [
+					"creaking",
+					"ravager"
+				],
+				"special": [
+					"witch",
+					"creeper"
+				]
+			},
+			"boss": {
+				"name": "O Coração da Mata",
+				"mob": "creaking",
+				"scale": 3,
+				"attacks": [
+					"shock",
+					"summon",
+					"puddles",
+					"charge",
+					"wall",
+					"rain"
+				],
+				"text": "A árvore da entrada tem raízes aqui dentro. Ele é uma delas."
+			},
+			"rarity": "epica",
+			"portal": "arvore",
+			"week": 1,
+			"minutes": 27,
+			"mechanic": {
+				"id": "dark",
+				"name": "Longe da luz",
+				"danger": "No escuro, a mata percebe você. Quando o medidor enche, ela manda os rangedores.",
+				"trick": "As lanternas das estradas esvaziam o medidor. Saia da trilha em trechos curtos."
+			},
+			"areas": [
+				"Os Troncos Velhos",
+				"O Brejo dos Cogumelos",
+				"A Mata Pálida"
+			],
+			"theme": {
+				"floor": [
+					[
+						"moss_block",
+						3
+					],
+					[
+						"rooted_dirt",
+						3
+					],
+					[
+						"podzol",
+						2
+					]
+				],
+				"wall": [
+					[
+						"dark_oak_wood",
+						5
+					],
+					[
+						"stripped_dark_oak_wood",
+						1
+					],
+					[
+						"mossy_cobblestone",
+						1
+					]
+				],
+				"ceil": "dark_oak_wood",
+				"base": "mossy_cobblestone",
+				"path": [
+					[
+						"rooted_dirt",
+						2
+					],
+					[
+						"coarse_dirt",
+						2
+					]
+				],
+				"stairs": "mossy_cobblestone_stairs",
+				"pillar": "dark_oak_log",
+				"accent": "stripped_dark_oak_wood",
+				"fog": "#16211a",
+				"ambient": 4,
+				"sky": "#5f7f78",
+				"fogDistance": 105,
+				"far": 190,
+				"tint": {
+					"grass": "#5a7d3a",
+					"leaves": "#3f6b2a",
+					"water": "#2f5a4a"
+				},
+				"decor": [
+					[
+						"plants",
+						4,
+						[
+							"fern",
+							"brown_mushroom",
+							"red_mushroom"
+						]
+					],
+					[
+						"roots",
+						3
+					],
+					[
+						"mushroomGiant",
+						3
+					],
+					[
+						"logs",
+						2
+					],
+					[
+						"webs",
+						1
+					]
+				],
+				"light": "ochre_froglight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "serra",
+			"name": "Serra Adormecida",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Os caçadores construíram a vila em volta do morro mais alto. Foi o único que se mexeu.",
+			"mobs": {
+				"melee": [
+					"zombie",
+					"goat"
+				],
+				"ranged": [
+					"stray",
+					"snow_golem"
+				],
+				"swarm": [
+					"wolf",
+					"fox"
+				],
+				"brute": [
+					"polar_bear",
+					"vindicator"
+				],
+				"special": [
+					"breeze",
+					"witch"
+				]
+			},
+			"boss": {
+				"name": "Frostmaw",
+				"mob": "frostmaw",
+				"scale": 1.6,
+				"attacks": [
+					"frost",
+					"leap",
+					"shock",
+					"charge"
+				],
+				"text": "A montanha é a mãe. Este é só o filhote, e o sopro dela não o congela. Bata depois de cada salto."
+			},
+			"rarity": "epica",
+			"portal": "montanha",
+			"week": 1,
+			"minutes": 27,
+			"mechanic": {
+				"id": "exhale",
+				"name": "O sopro da montanha",
+				"danger": "Ela puxa o ar e depois sopra a serra inteira. Quem estiver longe do fogo vira gelo.",
+				"trick": "Espere ao lado de uma fogueira ou debaixo de um teto. A horda também congela, e gelo quebra com o dobro do dano."
+			},
+			"areas": [
+				"Os Pinheiros Enterrados",
+				"O Lago Parado",
+				"As Presas de Gelo"
+			],
+			"theme": {
+				"floor": [
+					[
+						"spruce_planks",
+						6
+					],
+					[
+						"stripped_spruce_wood",
+						1
+					]
+				],
+				"wall": [
+					[
+						"stone_bricks",
+						4
+					],
+					[
+						"cobblestone",
+						3
+					],
+					[
+						"andesite",
+						2
+					]
+				],
+				"ceil": "spruce_planks",
+				"base": "cobblestone",
+				"path": [
+					[
+						"cobblestone",
+						3
+					],
+					[
+						"gravel",
+						1
+					]
+				],
+				"stairs": "spruce_stairs",
+				"pillar": "spruce_log",
+				"accent": "stripped_spruce_wood",
+				"fog": "#a9bccb",
+				"ambient": 6,
+				"sky": "#a8bccd",
+				"fogDistance": 150,
+				"far": 260,
+				"storm": 0.45,
+				"tint": {
+					"leaves": "#619961"
+				},
+				"decor": [
+					[
+						"iceSpikes",
+						2
+					],
+					[
+						"barrels",
+						2
+					],
+					[
+						"logs",
+						2
+					],
+					[
+						"bones",
+						2
+					],
+					[
+						"carpetPatch",
+						2,
+						"snow"
+					]
+				],
+				"light": "campfire",
+				"lightMode": "floor"
+			}
+		},
+		{
+			"id": "vale",
+			"name": "Vale do Olho",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Ele fica no alto, no meio de tudo. De qualquer lugar do vale dá para vê-lo. O contrário também.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"husk"
+				],
+				"ranged": [
+					"parched",
+					"blaze"
+				],
+				"swarm": [
+					"magma_cube",
+					"vex"
+				],
+				"brute": [
+					"wither_skeleton",
+					"piglin_brute"
+				],
+				"special": [
+					"evoker",
+					"creeper"
+				]
+			},
+			"boss": {
+				"name": "Ferrous Wroughtnaut",
+				"mob": "wroughtnaut",
+				"scale": 1.5,
+				"attacks": [
+					"cleave",
+					"whirl",
+					"shock",
+					"charge"
+				],
+				"text": "A armadura segura tudo pela frente. Quando o machado prender no chão, bata pelas costas."
+			},
+			"rarity": "lendaria",
+			"portal": "lendaria",
+			"week": 2,
+			"minutes": 34,
+			"mechanic": {
+				"id": "watched",
+				"name": "O olhar",
+				"danger": "Quando a pálpebra abre, quem estiver à vista do olho é marcado e o raio desce.",
+				"trick": "Fique atrás de pedra, muro ou dentro de uma construção até ele fechar."
+			},
+			"areas": [
+				"A Muralha",
+				"O Primeiro Olho",
+				"Os Chifres",
+				"O Cerco",
+				"O Olho Cego"
+			],
+			"theme": {
+				"floor": [
+					[
+						"polished_blackstone_bricks",
+						4
+					],
+					[
+						"cracked_polished_blackstone_bricks",
+						2
+					],
+					[
+						"blackstone",
+						1
+					]
+				],
+				"wall": [
+					[
+						"polished_blackstone_bricks",
+						4
+					],
+					[
+						"blackstone",
+						3
+					],
+					[
+						"cracked_polished_blackstone_bricks",
+						2
+					]
+				],
+				"ceil": "blackstone",
+				"base": "gilded_blackstone",
+				"path": [
+					[
+						"polished_blackstone",
+						2
+					],
+					[
+						"gravel",
+						1
+					]
+				],
+				"stairs": "polished_blackstone_brick_stairs",
+				"pillar": "polished_blackstone",
+				"accent": "gilded_blackstone",
+				"fog": "#2c1a10",
+				"ambient": 5,
+				"sky": "#b08a5c",
+				"fogDistance": 230,
+				"far": 340,
+				"storm": 0.8,
+				"decor": [
+					[
+						"chains",
+						3
+					],
+					[
+						"brazier",
+						3
+					],
+					[
+						"brokenPillars",
+						2
+					],
+					[
+						"cages",
+						2
+					],
+					[
+						"skulls",
+						1
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "cidade",
+			"name": "Cidade em Cinzas",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Um reino inteiro queimou em uma noite. O dragão ainda não foi embora.",
+			"mobs": {
+				"melee": [
+					"zombie_villager",
+					"husk"
+				],
+				"ranged": [
+					"pillager",
+					"skeleton"
+				],
+				"swarm": [
+					"silverfish",
+					"phantom"
+				],
+				"brute": [
+					"vindicator",
+					"ravager"
+				],
+				"special": [
+					"evoker",
+					"illusioner"
+				]
+			},
+			"boss": {
+				"name": "Dragão de Fogo",
+				"mob": "fire_dragon",
+				"scale": 3.8,
+				"attacks": [
+					"firestream",
+					"flyby",
+					"wingblast",
+					"charge",
+					"leap"
+				],
+				"text": "O mesmo que queimou as ruas até aqui. Depois de cada voo ele pousa cansado: é a hora de bater."
+			},
+			"rarity": "lendaria",
+			"portal": "dragao",
+			"week": 2,
+			"minutes": 34,
+			"mechanic": {
+				"id": "dragonfire",
+				"name": "Voo rasante",
+				"danger": "O dragão cruza o céu e queima uma faixa inteira da rua.",
+				"trick": "Debaixo de um teto o fogo não chega. Na rua, saia da faixa e deixe a horda dentro dela."
+			},
+			"areas": [
+				"O Portão de Baixo",
+				"A Praça da Estátua",
+				"A Catedral",
+				"O Quartel",
+				"O Bairro Alto"
+			],
+			"theme": {
+				"floor": [
+					[
+						"stone_bricks",
+						4
+					],
+					[
+						"cracked_stone_bricks",
+						3
+					],
+					[
+						"cobblestone",
+						1
+					]
+				],
+				"wall": [
+					[
+						"stone_bricks",
+						4
+					],
+					[
+						"cracked_stone_bricks",
+						3
+					],
+					[
+						"cobbled_deepslate",
+						2
+					]
+				],
+				"ceil": "dark_oak_planks",
+				"roof": [
+					[
+						"deepslate_tiles",
+						4
+					],
+					[
+						"cracked_deepslate_tiles",
+						2
+					]
+				],
+				"base": "deepslate_bricks",
+				"path": [
+					[
+						"cobblestone",
+						2
+					],
+					[
+						"stone_bricks",
+						2
+					]
+				],
+				"stairs": "stone_brick_stairs",
+				"pillar": "dark_oak_log",
+				"accent": "polished_deepslate",
+				"fog": "#3a2620",
+				"ambient": 6,
+				"sky": "#c78a5f",
+				"fogDistance": 170,
+				"far": 270,
+				"storm": 0.35,
+				"decor": [
+					[
+						"barrels",
+						3
+					],
+					[
+						"tables",
+						2
+					],
+					[
+						"shelves",
+						2
+					],
+					[
+						"brazier",
+						2
+					],
+					[
+						"banners",
+						2,
+						"red_wool"
+					],
+					[
+						"rubble",
+						2,
+						"cobblestone"
+					]
+				],
+				"light": "lantern",
+				"lightMode": "post"
+			}
+		},
+		{
+			"id": "corpo",
+			"name": "Dentro do Soberano",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "Costelas, pulmões, estômago, medula. No fim do caminho, um coração do tamanho de um castelo.",
+			"mobs": {
+				"melee": [
+					"zombified_piglin",
+					"zombie"
+				],
+				"ranged": [
+					"blaze",
+					"skeleton"
+				],
+				"swarm": [
+					"magma_cube",
+					"silverfish"
+				],
+				"brute": [
+					"zoglin",
+					"wither_skeleton"
+				],
+				"special": [
+					"ghast",
+					"evoker"
+				]
+			},
+			"boss": {
+				"name": "O Guardião do Coração",
+				"mob": "warden",
+				"scale": 2.6,
+				"attacks": [
+					"shock",
+					"charge",
+					"pull",
+					"rain",
+					"beam",
+					"summon"
+				],
+				"text": "Cada batida acima de vocês o deixa mais rápido. Espere ela passar."
+			},
+			"rarity": "mitica",
+			"portal": "mitica",
+			"week": 4,
+			"minutes": 44,
+			"mechanic": {
+				"id": "beat",
+				"name": "A batida",
+				"danger": "A cada batida do coração, tudo o que vive aqui corre mais por alguns segundos.",
+				"trick": "Logo depois eles perdem o fôlego: ficam lentos e sofrem muito mais dano."
+			},
+			"areas": [
+				"As Costelas",
+				"Os Pulmões",
+				"O Estômago",
+				"A Medula",
+				"As Veias do Coração"
+			],
+			"theme": {
+				"floor": [
+					[
+						"red_nether_bricks",
+						3
+					],
+					[
+						"nether_wart_block",
+						3
+					],
+					[
+						"red_terracotta",
+						2
+					]
+				],
+				"wall": [
+					[
+						"nether_wart_block",
+						4
+					],
+					[
+						"red_terracotta",
+						3
+					],
+					[
+						"netherrack",
+						2
+					]
+				],
+				"ceil": [
+					[
+						"nether_wart_block",
+						3
+					],
+					[
+						"red_terracotta",
+						2
+					]
+				],
+				"base": "red_nether_bricks",
+				"path": [
+					[
+						"bone_block",
+						2
+					],
+					[
+						"packed_mud",
+						1
+					]
+				],
+				"stairs": "red_nether_brick_stairs",
+				"pillar": "bone_block",
+				"accent": "bone_block",
+				"fog": "#2a0a0a",
+				"ambient": 7,
+				"fogDistance": 120,
+				"far": 210,
+				"liquid": "lava",
+				"decor": [
+					[
+						"ribs",
+						3
+					],
+					[
+						"bones",
+						3
+					],
+					[
+						"skulls",
+						2
+					],
+					[
+						"pools",
+						1,
+						"lava"
+					],
+					[
+						"hanging",
+						2,
+						"weeping_vines"
+					]
+				],
+				"light": "shroomlight",
+				"lightMode": "embed"
+			}
+		},
+		{
+			"id": "fundo",
+			"name": "O Fundo",
+			"form": "vastidao",
+			"dimension": "any",
+			"biomes": [],
+			"pitch": "O mar inteiro está em cima de você, parado, segurado por alguma coisa. Ela tem oito braços.",
+			"mobs": {
+				"melee": [
+					"drowned",
+					"drowned",
+					"zombie"
+				],
+				"ranged": [
+					"guardian",
+					"bogged"
+				],
+				"swarm": [
+					"pufferfish",
+					"silverfish"
+				],
+				"brute": [
+					"zombie_nautilus",
+					"elder_guardian"
+				],
+				"special": [
+					"witch",
+					"breeze"
+				]
+			},
+			"boss": {
+				"name": "O Rei Afogado",
+				"mob": "drowned",
+				"scale": 3.4,
+				"attacks": [
+					"wall",
+					"shock",
+					"summon",
+					"pull",
+					"puddles",
+					"charge"
+				],
+				"text": "Afundou a própria cidade para não a entregar. Os braços lutam por ele."
+			},
+			"rarity": "mitica",
+			"portal": "abissal",
+			"week": 4,
+			"minutes": 44,
+			"mechanic": {
+				"id": "tentacles",
+				"name": "Oito braços",
+				"danger": "A água escurece em uma faixa do chão e um tentáculo cai sobre ela.",
+				"trick": "O tentáculo fica um instante preso no chão: golpeie-o e ele esmaga a horda ao se debater."
+			},
+			"areas": [
+				"O Naufrágio",
+				"A Floresta de Algas",
+				"A Praça Afundada",
+				"O Cemitério de Baleias",
+				"A Beira do Abismo"
+			],
+			"theme": {
+				"floor": [
+					[
+						"prismarine_bricks",
+						4
+					],
+					[
+						"dark_prismarine",
+						2
+					],
+					[
+						"prismarine",
+						2
+					]
+				],
+				"wall": [
+					[
+						"dark_prismarine",
+						3
+					],
+					[
+						"prismarine_bricks",
+						3
+					],
+					[
+						"prismarine",
+						2
+					]
+				],
+				"ceil": "dark_prismarine",
+				"base": "dark_prismarine",
+				"path": [
+					[
+						"prismarine_bricks",
+						2
+					],
+					[
+						"gravel",
+						1
+					]
+				],
+				"stairs": "prismarine_brick_stairs",
+				"pillar": "quartz_pillar",
+				"accent": "waxed_oxidized_cut_copper",
+				"fog": "#0a2c38",
+				"ambient": 7,
+				"sky": "#4fa0b0",
+				"fogDistance": 130,
+				"far": 220,
+				"tint": {
+					"water": "#2f7f9f"
+				},
+				"decor": [
+					[
+						"corals",
+						4
+					],
+					[
+						"sponges",
+						1
+					],
+					[
+						"pots",
+						2
+					],
+					[
+						"brokenPillars",
+						2
+					],
+					[
+						"pipes",
+						1
+					]
+				],
+				"light": "sea_lantern",
+				"lightMode": "embed"
+			}
+		}
+	]
+}

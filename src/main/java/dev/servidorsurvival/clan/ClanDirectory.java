@@ -12,6 +12,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.core.BlockPos;
 
 /** Cópia dos clãs na memória, para consultas que não podem esperar o banco, como a proteção de terrenos. */
 public final class ClanDirectory {
@@ -46,6 +47,11 @@ public final class ClanDirectory {
 
 	public static Optional<Clan> of(UUID player) {
 		return Optional.ofNullable(byMember.get(player));
+	}
+
+	public static boolean hasHeartNear(String dimension, BlockPos at, int distance) {
+		return byMember.values().stream().map(Clan::heart).anyMatch(heart -> heart != null && heart.dimension().equals(dimension)
+				&& at.closerThan(new BlockPos(heart.x(), at.getY(), heart.z()), distance));
 	}
 
 	private static void replace(List<Clan> clans) {

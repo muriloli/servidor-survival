@@ -10,6 +10,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - Contratos: botão na aba Quests. O autor pede itens e paga, e outro jogador entrega.
 - Terreno: `/oclaims claim` reivindica a área (chunk) onde você está e `/oclaims unclaim` libera. Membros do mesmo clã têm acesso ao terreno um do outro.
 - Temporada: `/temporada` mostra a semana e a dificuldade.
+- Masmorras: portais surgem perto dos jogadores e avisam no chat. Chegar à entrada abre a pergunta. Lá dentro, **clique direito** usa o que está na mira, **H** bebe a poção da masmorra e **M** abre o mapa, com o tempo e as regras.
 - Profundezas do Warden: usar um fragmento de eco na ardósia reforçada de uma cidade ancestral. Dentro da dimensão, tocar na ardósia reforçada leva de volta, sem custo.
 
 ## Regras em vigor
@@ -22,6 +23,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Acima do limite**: vale para quem sai do clã ou perde o coração. O terreno continua protegido, mas o dono quase não consegue usá-lo até liberar o excesso. O jogo avisa quantas áreas faltam. Recolher o coração para mudá-lo de lugar também corta o limite na hora.
 - **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
+- **Masmorras**: não dão XP, mas contam como objetivo de quest. Moedas viram dinheiro e os itens ganhos chegam ao inventário na saída, mesmo sem vencer. Quem estiver desconectado recebe pelas entregas do mercado. Cair leva à última fonte e soma 15 segundos. Lá dentro não se quebra, não se constrói e não se usa élitro nem pérola. Quem perde a conexão tem 5 minutos para voltar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
 
 ## Administração
@@ -31,9 +33,13 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 | `/temporada semana <n>` | Pula para uma semana |
 | `/survival moedas <jogador> <valor>` | Dá moedas. Valor negativo retira |
 | `/survival xp <jogador> <valor>` | Dá XP |
+| `/survival masmorra abrir <tipo> [raridade] [nível] [semente]` | Entra direto em uma masmorra |
+| `/survival masmorra portal <portal> [tipo]` | Abre um portal à sua frente, sem olhar o terreno. O tipo só vale da comum à rara |
+| `/survival masmorra sair` | Sai da masmorra |
+| `/survival masmorra fechar-portais` | Fecha todos os portais |
 | `/survival recarregar` | Relê os arquivos de configuração. Se um deles tiver erro, a configuração anterior continua |
 
-Os comandos de `/survival` funcionam com o jogador desligado e também no console.
+Os comandos de `/survival` funcionam com o jogador desligado e também no console, menos os de masmorra, que valem para quem digita.
 
 ## Configuração
 Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servidorsurvival`. Os padrões ficam em `src/main/resources/defaults`. Mudar o padrão não altera um arquivo que já existe.
@@ -47,6 +53,7 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `clans.json` | Custo, membros, divisão de XP, coração, terreno por nível (`claimsPerLevel`) e horário de guerra |
 | `contracts.json` | Nível mínimo, taxa, prazo e limites dos contratos |
 | `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
+| `dungeons.json` | Portais (intervalo, distância, tempo aberto, grupos), partidas ao mesmo tempo, valor da moeda e prêmios por grau |
 | `season.json` | Dimensões e força dos monstros em cada semana |
 
 O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaims-server.toml`. O bônus do coração é gravado pelo nosso mod no `bonusChunkClaims` de cada jogador, então um valor posto ali à mão é substituído. Um `clans.json` criado antes do `claimsPerLevel` não dá terreno extra até receber esse campo.
@@ -68,7 +75,9 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.
+- Os portais são só desenhados: dá para atravessar as paredes deles, e a construção não ocupa blocos do mundo.
+- Se o servidor desligar com alguém dentro de uma masmorra, a partida acaba e a pessoa recebe o que já tinha ganhado. Se o processo for morto à força, isso se perde.
 - Com um só atacante, o coração de nível 1 leva cerca de 5 minutos para cair (100 golpes, um a cada 3 s).
 
 ## Ainda não feito
-Mapa com login e torre de vigia, boss mundial, masmorras, relíquias, recompensa por cabeça, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.
+Mapa com login e torre de vigia, boss mundial, relíquias, recompensa por cabeça, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.

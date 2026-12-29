@@ -1,0 +1,10 @@
+{
+  "pack": { "description": "Mowzie's Mobs: só os chefes", "min_format": [101, 0], "max_format": [200, 0] },
+  "filter": {
+    "block": [
+      { "namespace": "mowziesmobs", "path": "recipe/.*" },
+      { "namespace": "mowziesmobs", "path": "advancement/.*" },
+      { "namespace": "mowziesmobs", "path": "worldgen/structure_set/.*" }
+    ]
+  }
+}

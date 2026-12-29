@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 3 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 4 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -17,7 +17,7 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 ### Cliente para servidor (`ClientPayloads`)
 | Mensagem | Campos | Uso |
 |---|---|---|
-| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas e redistribuir habilidades |
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades e beber a poção da masmorra |
 | `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
 | `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
 | `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |
@@ -43,6 +43,20 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `Quests` | `entries` | Quests e progresso |
 | `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
 | `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
+
+### Masmorras (`DungeonPayloads`)
+| Mensagem | Direção | Uso |
+|---|---|---|
+| `Answer` | cliente para servidor | Resposta a uma `Question`: número dela e opção. Número negativo é pergunta de portal |
+| `Enter`, `Leave` | servidor para cliente | Entrada com nome, nível, regras e cores; saída com o resumo |
+| `Status` | servidor para cliente | Objetivo, medidor, texto do que está na mira e bolsa. Só vai quando muda |
+| `Message`, `Found`, `Question` | servidor para cliente | Aviso no meio da tela, itens ganhos e pergunta com até quatro opções |
+| `MapView` | servidor para cliente | Só as salas e os caminhos já vistos |
+| `Zone`, `ZoneMove`, `ZoneGone` | servidor para cliente | Áreas de perigo. O dano é calculado no servidor |
+| `Titan`, `Mood`, `Push` | servidor para cliente | Pose da criatura gigante, nevasca e empurrão no jogador |
+| `Portals` | servidor para cliente | Portais por perto, para desenhar |
+
+O cliente não informa onde está nem o que usou: o servidor confere a mira, a distância e a sala.
 
 Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
 

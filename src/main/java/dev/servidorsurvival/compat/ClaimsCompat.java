@@ -5,7 +5,9 @@ import dev.servidorsurvival.clan.Clan;
 import dev.servidorsurvival.clan.ClanDirectory;
 import java.util.UUID;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import org.jspecify.annotations.Nullable;
 import xaero.pac.common.event.api.OPACServerAddonRegister;
 import xaero.pac.common.server.parties.system.api.v2.IPlayerPartySystemAPI;
@@ -24,6 +26,10 @@ public final class ClaimsCompat {
 		if (FabricLoader.getInstance().isModLoaded(CLAIMS_MOD)) {
 			Registration.run();
 		}
+	}
+
+	public static boolean isClaimed(ServerLevel level, BlockPos at) {
+		return FabricLoader.getInstance().isModLoaded(CLAIMS_MOD) && ClaimLimits.isClaimed(level, at);
 	}
 
 	// Classe separada para a API do outro mod só ser carregada quando ele existe.

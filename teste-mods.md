@@ -44,6 +44,10 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
 | `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
+| `config/mowziesmobs-common.toml` | Nascimento, construções e roubo do cristal desligados | Do Mowzie's Mobs, só os chefes |
+| `world/datapacks/so-os-chefes-do-mowzie` | Tira receitas, conquistas, construções e itens dos chefes | Do Mowzie's Mobs, só os chefes |
+
+`config/rpg_series/loot_equipment_v2.json` é criado pelos mods de RPG e não é versionado. Em um servidor novo, tirar dele as cinco entradas `mowziesmobs:entities/...`, para os chefes não soltarem itens desses mods.
 
 ## Teste com o nosso mod
 Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo passou:
@@ -57,7 +61,7 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 19 mods por link oficial e o nosso jar. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 21 mods por link oficial e o nosso jar. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.

@@ -2,6 +2,7 @@ package dev.servidorsurvival.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
+import dev.servidorsurvival.client.dungeon.DungeonClient;
 import dev.servidorsurvival.client.screen.ProfileHud;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.network.HelloPayload;
@@ -21,8 +22,9 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		ClientState.register();
 		ProfileHud.register();
 
-		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_G,
-				KeyMapping.Category.register(ServidorSurvival.id("main"))));
+		KeyMapping.Category category = KeyMapping.Category.register(ServidorSurvival.id("main"));
+		DungeonClient.register(category);
+		KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_G, category));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (open.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {

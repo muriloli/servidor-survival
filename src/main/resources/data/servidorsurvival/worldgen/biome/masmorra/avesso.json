@@ -1,0 +1,38 @@
+{
+	"attributes": {
+		"minecraft:audio/ambient_sounds": {
+			"loop": "minecraft:ambient.warped_forest.loop",
+			"additions": {
+				"sound": "minecraft:ambient.warped_forest.additions",
+				"tick_chance": 0.0111
+			}
+		},
+		"minecraft:visual/ambient_light_color": "#1b1f1f",
+		"minecraft:visual/ambient_particles": [
+			{
+				"particle": {
+					"type": "minecraft:warped_spore"
+				},
+				"probability": 0.012
+			}
+		],
+		"minecraft:visual/fog_color": "#0d2a2c",
+		"minecraft:visual/fog_end_distance": 62,
+		"minecraft:visual/fog_start_distance": 7,
+		"minecraft:visual/sky_color": "#0d2a2c",
+		"minecraft:visual/water_fog_color": "#0d2a2c"
+	},
+	"carvers": [],
+	"downfall": 0.5,
+	"effects": {
+		"dry_foliage_color": "#59ae30",
+		"foliage_color": "#59ae30",
+		"grass_color": "#79c05a",
+		"water_color": "#3f76e4"
+	},
+	"features": [],
+	"has_precipitation": false,
+	"spawn_costs": {},
+	"spawners": {},
+	"temperature": 0.5
+}

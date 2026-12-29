@@ -58,8 +58,10 @@ O que já foi feito está em `sistemas.md`.
 ## Para aprofundar depois
 
 ### Masmorras
+Feitas no mod, com plano e protótipo em `masmorras.md`. Falta jogar para validar.
+
 - Local onde um jogador ou grupo entra para enfrentar hordas de monstros.
-- Cada masmorra é uma dimensão própria, acessada por um portal (formato exato a definir).
+- Todas ficam em uma dimensão só, cada partida no seu espaço, com entrada por portal.
 - A raridade define a chance de aparição: comum, incomum, rara, épica, lendária e mítica.
 - Cada raridade é mais difícil que a anterior.
 
