@@ -239,6 +239,7 @@ São quatro conjuntos de quatro peças. Os três primeiros têm a mesma defesa d
 ## Limites conhecidos
 - O núcleo épico depende do Twilight Forest para cair de monstros comuns. Sem ele, só de guardião ancião e evocador.
 - Livros e pergaminhos de magia que já existiam continuam no inventário, sem efeito. No criativo eles ainda aparecem na lista de itens.
+- Com o Lithosphere, não usar `/locate biome`: a busca passa de 60 s e o servidor cai. Procurar um monumento parou o servidor por 5 a 29 s, e o mapa do oceano vendido pelo cartógrafo usa a mesma busca.
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.

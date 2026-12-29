@@ -22,10 +22,31 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | BlueMap | 5.30 | Desenha o mapa das três dimensões. Quem entrega é o nosso mod, com login |
 | Arsenal | 1.5.1 | As 44 armas e escudos entram no saque, e a Forja reconhece as 41 armas. Falta testar os efeitos em combate |
 | Armory | 1.5.3.003 | Um conjunto de cada classe conferido no corpo, com os mods visuais, e saque |
+| Lithosphere | 1.9 | Gera o terreno só com biomas e blocos do jogo. Só no servidor |
 
-Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
+Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171, Forge Config API Port 26.2.1 e Lithostitched 1.8.0.
+
+## Geração de terreno
+Lithosphere testado em 28/12/2026, num mundo novo e separado, com os outros mods. A coluna "Padrão" usou a mesma seed sem ele.
+
+| Medida | Padrão | Lithosphere |
+|---|---|---|
+| Altura máxima para construir | 320 | 512 |
+| Criar o mundo | 3 s | 68 s |
+| Gerar uma área de 2.304 chunks | 43 s | 81 s |
+| `/locate biome` | 0,2 a 4,3 s | Passa de 60 s e derruba o servidor |
+| `/locate structure` do monumento | 1,3 s | 5 a 29 s |
+| `/locate structure` de vila, fortaleza e cidade ancestral | 0,1 a 5,4 s | 0,1 a 6,7 s |
+
+- Um cliente sem o Lithosphere entrou no mundo normalmente.
+- Conferido em 3.679 chunks gerados: nenhum bioma ou bloco de fora do Minecraft.
+- Oceano: o Lithosphere sozinho cobre em média 44% do mapa (12% a 61%, conforme a seed), contra 29% do padrão. O arquivo `smaller_oceans.json` do nosso mod baixa para 21% e mantém praias e mar fundo. Medido em 5 seeds, num raio de 12 mil blocos. Sem o Lithosphere, o arquivo é ignorado.
+- Seed sugerida: `1045308`. Sem oceano num raio de 3 mil blocos do centro, 19% no total. Só dá esse mapa com o ajuste acima.
+- Só vale para chunks novos. Num mundo já explorado, aparecem cortes na divisa.
+- Lithostitched: usar a 1.8.0. Os arquivos 2.0 são para a 26.3 em diante.
 
 ## Falta testar
+- Lithosphere com jogadores explorando ao mesmo tempo.
 - The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
 - Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz e telas dos outros mods.
 - Importar o `.mrpack` no Modrinth App.
