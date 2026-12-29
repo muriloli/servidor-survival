@@ -29,8 +29,8 @@ com/mojang/blaze3d/systems/RenderPass$UniformUploader.setUniform VfxBridge.uploa
 com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer.requestIndexCount VfxBridge.requestIndices
 com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer.getBuffer()Lcom/mojang/blaze3d/buffers/GpuBuffer; VfxBridge.indexBuffer
 net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.isEmpty VfxBridge.isEmpty
-net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeSolid(Lcom/mojang/blaze3d/systems/RenderPass;)V VfxBridge.skipFeatures
-net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeTranslucent(Lcom/mojang/blaze3d/systems/RenderPass;)V VfxBridge.skipFeatures
+net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeSolid(Lcom/mojang/blaze3d/systems/RenderPass;)V ShadowPass.executeSolid
+net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame.executeTranslucent(Lcom/mojang/blaze3d/systems/RenderPass;)V ShadowPass.executeTranslucent
 net/minecraft/client/renderer/RenderPipelines.requiredPipelines VfxBridge.noPipelines
 net/minecraft/client/renderer/RenderPipelines.optionalPipelines VfxBridge.noPipelines
 com/shinyflvres/immersivevfx/client/VfxPlatform.toBuilder VfxBridge.toBuilder

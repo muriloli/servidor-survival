@@ -171,6 +171,8 @@ O ImmersiveVFX 2.4.0 é opcional e também precisa ser baixado à mão, só para
 
 Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant Horizons, sem Sodium, sem ImmersiveVFX e sem nenhum dos três. O jogo abriu e desenhou o mundo em todos os casos.
 
+Sombra de jogadores e mobs e luz na grama: testadas em 28/12/2026 com todos os mods do perfil, e também sem ImmersiveVFX e sem Grassier Grass. O Polytone muda a conta da luz da grama, e o nosso mod já conta com isso.
+
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 
 ## Atenção

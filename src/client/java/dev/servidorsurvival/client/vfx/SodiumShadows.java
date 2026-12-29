@@ -9,14 +9,9 @@ import org.jspecify.annotations.Nullable;
 /** Desenha no mapa de sombras o terreno do Sodium. Não toca em classes dele, que podem não existir. */
 public final class SodiumShadows {
 	private static final boolean LOADED = FabricLoader.getInstance().isModLoaded("sodium");
-	private static @Nullable RenderPass pass;
+	private static boolean drawing;
 
 	private SodiumShadows() {
-	}
-
-	/** A passagem do mapa de sombras, enquanto o Sodium desenha nela. */
-	public static @Nullable RenderPass pass() {
-		return pass;
 	}
 
 	public static @Nullable Object renderer() {
@@ -28,7 +23,7 @@ public final class SodiumShadows {
 	}
 
 	public static boolean drawing() {
-		return pass != null;
+		return drawing;
 	}
 
 	public static boolean prepare(Object renderer, Matrix4fc projection, Matrix4fc view, double x, double y, double z) {
@@ -37,13 +32,13 @@ public final class SodiumShadows {
 
 	public static boolean draw(Object renderer, RenderPass shadowPass, Matrix4fc projection, Matrix4fc view, double x, double y, double z,
 			GpuSampler sampler) {
-		pass = shadowPass;
+		drawing = true;
 
 		try {
-			SodiumTerrain.draw(renderer, projection, view, x, y, z, sampler);
+			ShadowPass.draw(shadowPass, () -> SodiumTerrain.draw(renderer, projection, view, x, y, z, sampler));
 			return true;
 		} finally {
-			pass = null;
+			drawing = false;
 		}
 	}
 

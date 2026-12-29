@@ -4,21 +4,21 @@
 	"plugin": "dev.servidorsurvival.client.vfx.VfxMixinPlugin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"AmbientDirectorMixin",
 		"CloudRendererMixin",
+		"CommandEncoderMixin",
 		"DistantHorizonsFogMixin",
 		"DistantHorizonsLightMixin",
 		"LevelRendererMixin",
 		"RenderPassMixin",
 		"RenderSectionMixin",
 		"ShaderCacheMixin",
-		"SodiumChunkRendererMixin",
 		"SodiumRegionsMixin",
 		"SodiumShaderMixin",
 		"SodiumUniformsAccessor",
 		"SodiumWorldRendererAccessor",
 		"VfxClientMixin",
 		"VfxCloudsAccessor",
+		"VfxConfigMixin",
 		"VfxLodLightMixin"
 	],
 	"injectors": {
