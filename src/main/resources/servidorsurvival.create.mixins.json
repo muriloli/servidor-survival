@@ -10,6 +10,7 @@
 		"DeployerBlockEntityMixin",
 		"DeployerMovementBehaviourMixin",
 		"DropperMovementBehaviourMixin",
+		"FabricEntityDataRegistryMixin",
 		"HosePulleyMixin",
 		"MovementBehavioursMixin",
 		"OpenEndedPipeMixin",

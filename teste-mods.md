@@ -75,6 +75,7 @@ O Twilight Forest não pode ser incluído por link, porque o formato não aceita
 ## Atenção
 - O Create Fly é o Create para Fabric na 26.2. O Create Aeronautics não tem versão para a 26.2: o oficial só existe na 1.21.1 com NeoForge.
 - O Open Parties and Claims 0.34.1 traz desligada a proteção contra o Create. Quem protege os terrenos é o nosso mod (`compat/MachineClaims`), então não use o Create com uma versão do nosso mod sem essa proteção. Ao atualizar o Create, confira se o jogo abre: se um ponto da proteção não encaixar, ele para na abertura em vez de ficar desprotegido.
+- O Create só no cliente derrubava o jogador perto de criaturas do Twilight Forest, com "Failed to decode packet set_entity_data". O nosso mod conserta isso no cliente (`FabricEntityDataRegistryMixin`). Quando o Create for para o servidor, cliente e servidor precisam da mesma versão do nosso mod.
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
 - Quem não tem conta precisa usar um nome que não pertença a uma conta original. Se pertencer, o jogo só mostra "Disconnected" ou sessão inválida.
 - O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.
