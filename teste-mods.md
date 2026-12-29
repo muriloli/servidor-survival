@@ -23,8 +23,14 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | Arsenal | 1.5.1 | As 44 armas e escudos entram no saque, e a Forja reconhece as 41 armas. Falta testar os efeitos em combate |
 | Armory | 1.5.3.003 | Um conjunto de cada classe conferido no corpo, com os mods visuais, e saque |
 | Lithosphere | 1.9 | Gera o terreno só com biomas e blocos do jogo. Só no servidor |
+| Combat Roll | 3.0.1 | Rola 3 blocos e respeita a recarga de 4 s |
+| Better Village | 4.0.1 | Vilas geradas. Só no servidor |
+| Moog's Nether Structures | 3.2.2 | Construções geradas. Só no servidor |
+| Structory | 1.3.17 | Construções geradas. Só no servidor |
+| Ender Dragon Fight Remastered | 5.0.2 | Ataques novos, fase furiosa e minichefe |
+| Shoulder Surfing Reloaded | 5.4.1 | Câmera, golpe e rolamento. Opcional, só no cliente |
 
-Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171, Forge Config API Port 26.2.1 e Lithostitched 1.8.0.
+Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171, Forge Config API Port 26.2.1, Lithostitched 1.8.0, Library Ferret 5.0.1 e Moog's Structure Lib 4.1.1.
 
 ## Geração de terreno
 Lithosphere testado em 28/12/2026, num mundo novo e separado, com os outros mods. A coluna "Padrão" usou a mesma seed sem ele.
@@ -75,6 +81,17 @@ Instalados em 29/12/2026 no `servidor-local`, no perfil do Modrinth e no `.mrpac
 - **Warden, Naga e Lich**: o Warden existe desde a semana 1, então não solta itens dos dois mods. A Naga e o Lich também não, por decisão de 29/12/2026. As entradas `tier_5` dos três foram tiradas de `config/rpg_series/loot_equipment_v2.json`, versionado em `config-servidor`.
 - **Saque medido** com um jogador matando, 80 sorteios por chefe, em itens por morte: Dragão do End 4,0; Yeti Alfa 1,3; Rainha da Neve 1,4; Hidra 0,4; Ur-Ghast 0,4; Wither 0,3. O baú da cidade do End deu 1 por baú.
 - **Cajado `arsenal:unique_staff_damage_4`**: tem fogo e gelo, mas a Forja o trata como arcano, então o bônus dela não serve para as magias dele.
+
+## Mods de RPG e construções
+Testados em 28 e 29/12/2026, em mundos separados, com o servidor e o modpack montados pelos nossos scripts.
+
+- **Ligar o servidor duas vezes depois de instalar.** Na primeira partida, o Spell Engine ainda não tem a lista de itens, e nada de Arsenal ou Armory cai.
+- **Library Ferret**: vai também no cliente. Sem ela, o jogador é recusado na entrada.
+- **Construções**: só aparecem em áreas ainda não exploradas. Instalar antes de criar o mundo da temporada.
+- **Fortaleza do Nether**: o Moog's troca a original por uma maior, também com blazes. Para voltar à original, usar `replace_nether_fortress: false` em `config/moogs_structures.json`.
+- **Teclas**: o Combat Roll usa R. O Shoulder Surfing usa o Alt esquerdo para a visão livre.
+- **Tempo de geração**, medido uma vez com outros jogos abertos: 2.304 chunks do mundo normal passaram de 36 s para 47 s, e 1.024 do Nether, de 15 s para 21 s.
+- **Falta testar**: com vários jogadores e junto com o Lithosphere.
 
 ## Teste com o nosso mod
 Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo passou:
