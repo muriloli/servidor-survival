@@ -65,6 +65,7 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 - Temporada nova: o banco fica dentro da pasta do mundo, então um mundo novo zera tudo. Fazer backup antes.
 
 ## Limites conhecidos
+- Com o Lithosphere, não usar `/locate biome`: a busca passa de 60 s e o servidor cai. Procurar um monumento parou o servidor por 5 a 29 s, e o mapa do oceano vendido pelo cartógrafo usa a mesma busca.
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.

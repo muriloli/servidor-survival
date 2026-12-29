@@ -94,6 +94,26 @@
 			"sha512": "948b8d83de61a11aad2fc0bb0744a8b4848c9b2f0663c9aa015389d9560b3fa78518e609c44ec90278de0e159a92ebd721ccbdebb453aa455c353e5cd19413bf"
 		},
 		{
+			"nome": "lithosphere",
+			"versao": "1.9+mod",
+			"lado": "servidor",
+			"arquivo": "lithosphere-1.9.jar",
+			"tamanho": 1178986,
+			"url": "https://cdn.modrinth.com/data/iv9jp2k9/versions/U5WCfdKO/lithosphere-1.9.jar",
+			"sha1": "1197851f35c71bebf308afa6334ff2f523437d0c",
+			"sha512": "7dc6b4d03091c63dcaf238948120236c72c67167516ae0148c31d371e7d8776c6e62da5e6e8549397b20f78c39f8a4f4c77057eecf4bf135c1bf8da574b0444a"
+		},
+		{
+			"nome": "lithostitched",
+			"versao": "1.8.0-fabric-26.2",
+			"lado": "servidor",
+			"arquivo": "lithostitched-1.8.0-fabric-26.2.jar",
+			"tamanho": 1022295,
+			"url": "https://cdn.modrinth.com/data/XaDC71GB/versions/sGGUpIGT/lithostitched-1.8.0-fabric-26.2.jar",
+			"sha1": "9de54ca37ead8701e533a1b6ae17c529a5322d0b",
+			"sha512": "a1736f1fa4b94ee7eae38ee13f0625f1128523f330e9972ca2f1be3186cf7b8cc4d8003d1d5f4fee7cb186a97723b3bce8e4e3587f92e5ca64fc8b0b9830e4e2"
+		},
+		{
 			"nome": "luckperms",
 			"versao": "v5.5.85-fabric",
 			"lado": "servidor",
