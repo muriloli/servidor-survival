@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Efeitos de outros mods, ligados e desligados com o jogo aberto. As classes de cada mod só são tocadas se ele estiver instalado. */
 public enum GraphicsFeature {
-	GRASS("kjgrass") {
+	GRASS("grassiergrass") {
 		@Override
 		boolean read() {
 			return Grass.enabled();
