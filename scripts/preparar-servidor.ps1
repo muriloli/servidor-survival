@@ -19,6 +19,16 @@ foreach ($mod in $modsDoServidor) {
     Save-Arquivo $mod.url (Join-Path $mods $mod.arquivo) $mod.sha512
 }
 
+$manuaisDoServidor = $Manifesto.manuais | Where-Object lado -ne 'cliente'
+foreach ($mod in $manuaisDoServidor) {
+    $arquivo = Join-Path $mods $mod.arquivo
+    if (-not (Test-Path -LiteralPath $arquivo)) {
+        Write-Warning "Falta baixar à mão $($mod.arquivo) em $($mod.pagina) e colocar em servidor-local\mods."
+    } elseif ((Get-FileHash -LiteralPath $arquivo -Algorithm SHA512).Hash -ne $mod.sha512) {
+        Write-Warning "O arquivo $($mod.arquivo) é diferente do testado. Baixe de novo em $($mod.pagina)."
+    }
+}
+
 Get-ChildItem $mods -Filter 'servidor-survival-*.jar' | Remove-Item
 Copy-Item $jar.FullName $mods
 
@@ -36,7 +46,7 @@ $idioma = Join-Path $Servidor 'config\servidorsurvival'
 New-Item -ItemType Directory -Force $idioma | Out-Null
 Save-Arquivo $Manifesto.idioma.url (Join-Path $idioma $Manifesto.idioma.arquivo) $Manifesto.idioma.sha512
 
-$extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $modsDoServidor.arquivo -and $_.Name -ne $jar.Name }
+$extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $modsDoServidor.arquivo -and $_.Name -notin $manuaisDoServidor.arquivo -and $_.Name -ne $jar.Name }
 if ($extras) { Write-Warning "Mods fora do manifesto: $($extras.Name -join ', ')" }
 
 $eula = Join-Path $Servidor 'eula.txt'

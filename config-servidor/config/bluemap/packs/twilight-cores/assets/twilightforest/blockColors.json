@@ -1,0 +1,19 @@
+{
+	"twilightforest:twilight_oak_leaves": "@foliage",
+	"twilightforest:dark_leaves": "@foliage",
+	"twilightforest:hardened_dark_leaves": "@foliage",
+	"twilightforest:giant_leaves": "@foliage",
+	"twilightforest:fallen_leaves": "@foliage",
+	"twilightforest:rainbow_oak_leaves": "@foliage",
+	"twilightforest:canopy_leaves": "#47a73f",
+	"twilightforest:mangrove_leaves": "#84cd56",
+	"twilightforest:beanstalk_leaves": "#619961",
+	"twilightforest:thorn_leaves": "#619961",
+	"twilightforest:fiddlehead": "@grass",
+	"twilightforest:potted_fiddlehead": "@grass",
+	"twilightforest:huge_lily_pad": "#208030",
+	"twilightforest:time_leaves": "#6a9c17",
+	"twilightforest:transformation_leaves": "#6ccdea",
+	"twilightforest:mining_leaves": "#fcf144",
+	"twilightforest:sorting_leaves": "#364c03"
+}

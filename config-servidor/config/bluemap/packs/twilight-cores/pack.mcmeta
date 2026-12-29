@@ -1,0 +1,7 @@
+{
+	"pack": {
+		"description": "Cores das plantas do Twilight Forest no mapa",
+		"min_format": 88,
+		"max_format": 999
+	}
+}

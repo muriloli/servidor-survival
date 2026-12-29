@@ -7,6 +7,7 @@
 		"InventoryMixin",
 		"LivingEntityMixin",
 		"PackRepositoryMixin",
+		"KeepsakeCasketMixin",
 		"PlayerListAccessor",
 		"ServerPlaceRecipeMixin",
 		"ServerPlayerMixin"

@@ -601,5 +601,16 @@
 			"sha1": "d21c64810215fb90fc1c4bfadaff4dff9831a7c6",
 			"sha512": "9c6681d945cd64d6f6c9e11ddaf30d7b9dfa767f4cc567bc4c11111513eadd984a27cffb490d3eaf40ca4ab51097a983c397b4fb91b8cdaedb3b926a62396032"
 		}
+	],
+	"manuais": [
+		{
+			"nome": "the-twilight-forest",
+			"versao": "4.10.854",
+			"lado": "ambos",
+			"arquivo": "twilightforest-fabric-26.2.0-4.10.854.jar",
+			"tamanho": 26525532,
+			"pagina": "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/10175134",
+			"sha512": "1540a7d42f1a74fd39113ebd5630b993887535aef61db2eafeac7323907eaffb07c579cf8a70969db97167f587a98922b91fd039c0a94f54d27b86b3e17e3729"
+		}
 	]
 }

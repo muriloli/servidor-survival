@@ -23,6 +23,7 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | Arsenal | 1.5.1 | As 44 armas e escudos entram no saque, e a Forja reconhece as 41 armas. Falta testar os efeitos em combate |
 | Armory | 1.5.3.003 | Um conjunto de cada classe conferido no corpo, com os mods visuais, e saque |
 | Lithosphere | 1.9 | Gera o terreno só com biomas e blocos do jogo. Só no servidor |
+| The Twilight Forest | 4.10.854 | Portal, trava da semana, chefes, saque, mapa e terreno protegido, com cliente real |
 | Combat Roll | 3.0.1 | Rola 3 blocos e respeita a recarga de 4 s |
 | Better Village | 4.0.1 | Vilas geradas. Só no servidor |
 | Moog's Nether Structures | 3.2.2 | Construções geradas. Só no servidor |
@@ -53,7 +54,7 @@ Lithosphere testado em 28/12/2026, num mundo novo e separado, com os outros mods
 
 ## Falta testar
 - Lithosphere com jogadores explorando ao mesmo tempo.
-- The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
+- The Twilight Forest com jogadores: lutas completas com os chefes, principalmente Lich e Hydra, e o reforço de vida com mais de uma pessoa.
 - Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz e telas dos outros mods.
 - Importar o `.mrpack` no Modrinth App.
 - Memória com jogadores. Sem ninguém online, o processo usou 2,4 GB.
@@ -71,6 +72,11 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/openpartiesandclaims-server.toml` | `maxPlayerClaims = 25` | Limite de quem joga solo. O coração do clã soma o resto |
 | `config/openpartiesandclaims-server.toml` | `break$servidorsurvival:clan_heart` em `forcedBlockProtectionExceptionList` | Permite atacar o coração dentro de um terreno protegido |
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
+| `config/twilightforest-common.toml` | `destructivePortalLightning = false` | O raio que abre o portal não queima a base |
+| `config/twilightforest-common.toml` | `multiplayerFightAdjuster = "MORE_LOOT_AND_HEALTH"` | Chefes com mais vida e mais saque quando há vários jogadores |
+| `config/twilightforest-common.toml` | `miningCoreRange`, `transformationCoreRange` e `sortingCoreRange` em 0 | Essas árvores puxam minério, trocam o bioma e movem itens entre baús sem olhar de quem é o terreno |
+| `config/twilightforest-server.toml` | Desmontar só receitas do jogo e do Twilight, sem trocar ingredientes | Impede ganhar material caro desmontando itens dos outros mods |
+| `config/bluemap/maps/world_twilight_forest.conf` e `config/bluemap/packs/twilight-cores` | Mapa da dimensão e cor das plantas | Sem as cores, as folhas aparecem cinzas |
 | `config/bluemap/webserver.conf` | `enabled: false` | Ele mostra o mundo inteiro sem login. O nosso mod usa a mesma porta |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
@@ -190,7 +196,9 @@ Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant
 
 Sombra de jogadores e mobs e luz na grama: testadas em 28/12/2026 com todos os mods do perfil, e também sem ImmersiveVFX e sem Grassier Grass. O Polytone muda a conta da luz da grama, e o nosso mod já conta com isso.
 
-O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
+O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge, nem copiado, porque a arte e os sons têm todos os direitos reservados. Cada jogador baixa o arquivo na [página oficial](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/10175134) e coloca na pasta `mods`. A versão testada está em `manuais`, no `mods.json`, e os scripts avisam se ela faltar.
+
+O Create precisa estar nos dois lados ou em nenhum. Com ele só no cliente, o jogador cai com "Failed to decode packet set_entity_data" perto de criaturas do Twilight.
 
 ## Atenção
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
