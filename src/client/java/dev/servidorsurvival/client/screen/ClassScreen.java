@@ -24,11 +24,16 @@ import net.minecraft.world.item.ItemStack;
 /** Um escudo por classe à esquerda e, à direita, o que muda com a que está aberta. */
 public final class ClassScreen extends BookScreen {
 	private static final int SHIELDS_PER_ROW = 3;
+	private static final int SHIELD_STEP = 52;
 	private static final int SHIELD_WIDTH = 46;
-	private static final int SHIELD_HEIGHT = 66;
-	private static final int ACTION_Y = TOP + 158;
+	private static final int SHIELD_HEIGHT = 47;
+	private static final int SHIELD_ART = 30;
+	private static final int ACTION_Y = TOP + 163;
+	private static final int WEAPON_Y = ACTION_Y - 26;
+	private static final int WEAPON_STEP = 24;
 
 	private String viewed = "";
+	private String weapon = "";
 	private boolean confirming;
 
 	public ClassScreen() {
@@ -51,12 +56,14 @@ public final class ClassScreen extends BookScreen {
 
 		for (int i = 0; i < classes.size(); i++) {
 			ClassDefinition type = classes.get(i);
-			area(Component.literal(type.name()), shieldX(i), shieldY(i), SHIELD_WIDTH, SHIELD_HEIGHT, () -> {
+			area(Component.literal(type.name()), shieldX(i, classes.size()), shieldY(i), SHIELD_WIDTH, SHIELD_HEIGHT, () -> {
 				viewed = type.id();
 				confirming = false;
 				rebuildWidgets();
 			});
 		}
+
+		buildWeapons(config);
 
 		if (profile == null || profile.classId().equals(viewed)) {
 			return;
@@ -78,7 +85,7 @@ public final class ClassScreen extends BookScreen {
 		for (int i = 0; i < classes.size(); i++) {
 			String id = classes.get(i).id();
 			boolean lost = profile != null && !profile.classId().isEmpty() && !profile.classId().equals(id) && !viewed.equals(id);
-			PageArt.shield(page, shieldX(i) + 3, shieldY(i), 40, lost ? 0xFFB99C68 : BookLook.of(id).field());
+			PageArt.shield(page, shieldX(i, classes.size()) + (SHIELD_WIDTH - SHIELD_ART) / 2, shieldY(i), SHIELD_ART, lost ? 0xFFB99C68 : BookLook.of(id).field());
 		}
 
 		config.classById(viewed).ifPresent(type -> paintHeading(page, Component.literal(type.name()), RIGHT));
@@ -90,18 +97,24 @@ public final class ClassScreen extends BookScreen {
 
 		for (int i = 0; i < classes.size(); i++) {
 			ClassDefinition type = classes.get(i);
-			boolean picked = viewed.equals(type.id()) || isOver(shieldX(i), shieldY(i), SHIELD_WIDTH, SHIELD_HEIGHT, mouseX, mouseY);
-			drawItem(graphics, stack(type.icon()), shieldX(i) + 7, shieldY(i) + 4, 2, Integer.MIN_VALUE, 0);
-			int y = shieldY(i) + 51;
+			int x = shieldX(i, classes.size());
+			boolean picked = viewed.equals(type.id()) || isOver(x, shieldY(i), SHIELD_WIDTH, SHIELD_HEIGHT, mouseX, mouseY);
+			drawItem(graphics, stack(type.icon()), x + SHIELD_WIDTH / 2 - 11, shieldY(i) + 4, 1.4f, Integer.MIN_VALUE, 0);
+			int y = shieldY(i) + 37;
 
 			for (String word : type.name().split(" ")) {
-				writeCentered(graphics, Component.literal(word), shieldX(i) + SHIELD_WIDTH / 2, y, picked ? Ink.RED : Ink.BLACK);
+				writeCentered(graphics, Component.literal(word), x + SHIELD_WIDTH / 2, y, picked ? Ink.RED : Ink.BLACK);
 				y += 9;
 			}
 		}
 
 		writeParagraph(graphics, text("class_hint", config.progression().unlockLevel(Progression.CLASS)), LEFT, TOP + 170, COLUMN, Ink.SOFT);
 		config.classById(viewed).ifPresent(type -> drawClass(graphics, type));
+
+		if (choosesWeapon(config)) {
+			drawWeapons(graphics, config, mouseX, mouseY);
+		}
+
 		ServerPayloads.Profile profile = ClientState.profile();
 
 		if (profile != null && !viewed.isEmpty() && profile.classId().equals(viewed)) {
@@ -144,20 +157,70 @@ public final class ClassScreen extends BookScreen {
 		return Component.translatableWithFallback("servidorsurvival.screen.bonus." + id.replace(':', '.'), fallback);
 	}
 
+	/** Quem já tem classe não escolhe mais. */
+	private boolean choosesWeapon(GameConfig config) {
+		ServerPayloads.Profile profile = ClientState.profile();
+		return profile != null && profile.classId().isEmpty() && !weapons(config).isEmpty();
+	}
+
+	private List<ClassDefinition.StartingWeapon> weapons(GameConfig config) {
+		return config.classById(viewed).map(ClassDefinition::startingWeapons).orElse(List.of());
+	}
+
+	private void buildWeapons(GameConfig config) {
+		List<ClassDefinition.StartingWeapon> weapons = weapons(config);
+
+		if (weapons.stream().noneMatch(option -> option.item().equals(weapon))) {
+			weapon = weapons.isEmpty() ? "" : weapons.getFirst().item();
+		}
+
+		if (!choosesWeapon(config)) {
+			return;
+		}
+
+		for (int i = 0; i < weapons.size(); i++) {
+			String item = weapons.get(i).item();
+			area(stack(item).getHoverName(), RIGHT + i * WEAPON_STEP, WEAPON_Y, 20, 20, () -> {
+				weapon = item;
+				confirming = false;
+				rebuildWidgets();
+			});
+		}
+	}
+
+	private void drawWeapons(GuiGraphicsExtractor graphics, GameConfig config, int mouseX, int mouseY) {
+		List<ClassDefinition.StartingWeapon> weapons = weapons(config);
+		write(graphics, text("class_weapon"), RIGHT, WEAPON_Y - 12, Ink.RED);
+
+		for (int i = 0; i < weapons.size(); i++) {
+			int x = RIGHT + i * WEAPON_STEP;
+			drawItem(graphics, stack(weapons.get(i).item()), x + 2, WEAPON_Y + 1, 1, mouseX, mouseY);
+
+			if (weapons.get(i).item().equals(weapon)) {
+				graphics.fill(left + x + 1, top + WEAPON_Y + 19, left + x + 19, top + WEAPON_Y + 20, Ink.RED);
+			}
+		}
+
+		int nameX = RIGHT + weapons.size() * WEAPON_STEP + 2;
+		writeParagraph(graphics, stack(weapon).getHoverName(), nameX, WEAPON_Y + 1, RIGHT + COLUMN - nameX, Ink.BLACK);
+	}
+
 	private void choose() {
 		if (confirming) {
-			ClientState.send(new ClientPayloads.ChooseClass(viewed));
+			ClientState.send(new ClientPayloads.ChooseClass(viewed, weapon));
 		}
 
 		confirming = !confirming;
 		rebuildWidgets();
 	}
 
-	private static int shieldX(int index) {
-		return LEFT + index % SHIELDS_PER_ROW * 52;
+	/** A última fileira fica no meio quando não enche. */
+	private static int shieldX(int index, int count) {
+		int inRow = Math.min(SHIELDS_PER_ROW, count - index / SHIELDS_PER_ROW * SHIELDS_PER_ROW);
+		return LEFT + (SHIELDS_PER_ROW - inRow) * SHIELD_STEP / 2 + index % SHIELDS_PER_ROW * SHIELD_STEP;
 	}
 
 	private static int shieldY(int index) {
-		return TOP + 25 + index / SHIELDS_PER_ROW * 70;
+		return TOP + 25 + index / SHIELDS_PER_ROW * 48;
 	}
 }

@@ -9,7 +9,7 @@ A imagem é a prévia usada na aprovação. O desenho no jogo segue o mesmo form
 ## Resumo
 | | Antes | Agora |
 |---|---|---|
-| Habilidades no total | 62 | 112 |
+| Habilidades no total | 62 | 122 |
 | Que um personagem alcança (gerais e a própria classe) | 37 | 62 |
 | Pontos para comprar todas essas | 120 | 193 |
 | Pontos no nível 70 | 69 | 69 |
@@ -179,6 +179,20 @@ Cada jogador usa só o da própria classe.
 | Ponte | Aljava leve * | +2% de velocidade do arco | 3 | 30 | Saque rápido ou Salto seguro |
 | Mestre | Olho de águia | +8% de dano à distância, -1 coração | 10 | 60 | Tiro certeiro |
 | Mestre | Caçador veloz * | +3% de velocidade, +5% de velocidade do arco, -2 de armadura | 10 | 60 | Vento nas costas |
+
+### Atirador
+| Parte | Habilidade | Bônus | Custo | Nível | Vem de |
+|---|---|---|---|---|---|
+| Tronco | Pólvora seca | +3% de dano à distância | 2 | 10 | Centro |
+| Precisão | Cano limpo | +3% de dano à distância | 2 | 16 | Pólvora seca |
+| Precisão | Bala polida | +4% de dano à distância | 3 | 26 | Cano limpo |
+| Precisão | Tiro de mestre | +4% de dano à distância | 5 | 40 | Bala polida ou Bandoleira |
+| Recarga | Dedos ágeis | +3% de velocidade de recarga | 2 | 16 | Pólvora seca |
+| Recarga | Bota firme | +5% de resistência a empurrão | 3 | 26 | Dedos ágeis |
+| Recarga | Recarga na corrida | +1% de velocidade, +4% de velocidade de recarga | 5 | 40 | Bota firme ou Bandoleira |
+| Ponte | Bandoleira | +2% de velocidade de recarga | 3 | 30 | Bala polida ou Bota firme |
+| Mestre | Calibre pesado | +8% de dano à distância, -3% de velocidade | 10 | 60 | Tiro de mestre |
+| Mestre | Gatilho nervoso | +9% de velocidade de recarga, -2 de armadura | 10 | 60 | Recarga na corrida |
 
 ### Ladino
 | Parte | Habilidade | Bônus | Custo | Nível | Vem de |

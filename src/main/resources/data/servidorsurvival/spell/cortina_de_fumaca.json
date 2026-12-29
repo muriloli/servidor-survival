@@ -1,0 +1,100 @@
+{
+	"school": "spell_power:physical_ranged",
+	"range": 0.0,
+	"tier": 3,
+	"active": {},
+	"release": {
+		"animation": {
+			"id": "spell_engine:one_handed_area_release"
+		},
+		"sound": {
+			"id": "entity.generic.extinguish_fire",
+			"pitch": 0.7,
+			"volume": 1.0
+		}
+	},
+	"deliver": {
+		"type": "CLOUD",
+		"clouds": [
+			{
+				"volume": {
+					"radius": 4.5,
+					"area": {
+						"vertical_range_multiplier": 0.6
+					}
+				},
+				"time_to_live_seconds": 6.0,
+				"impact_tick_interval": 10,
+				"client_data": {
+					"particles": [
+						{
+							"id": "campfire_cosy_smoke",
+							"appearance": {},
+							"batch": {
+								"count": 2,
+								"shape": "PILLAR",
+								"anchor": "ENTITY",
+								"min_speed": 0.005,
+								"max_speed": 0.02,
+								"vertical_origin": 0.1
+							}
+						},
+						{
+							"id": "large_smoke",
+							"appearance": {},
+							"batch": {
+								"count": 2,
+								"shape": "PILLAR",
+								"anchor": "ENTITY",
+								"min_speed": 0.01,
+								"max_speed": 0.05,
+								"vertical_origin": 0.2
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"impacts": [
+		{
+			"action": {
+				"type": "STATUS_EFFECT",
+				"status_effect": {
+					"effect_id": "minecraft:slowness",
+					"duration": 2.0,
+					"amplifier": 1,
+					"show_particles": false
+				}
+			}
+		},
+		{
+			"action": {
+				"type": "STATUS_EFFECT",
+				"status_effect": {
+					"effect_id": "minecraft:blindness",
+					"duration": 2.0,
+					"amplifier": 0,
+					"show_particles": false
+				}
+			}
+		},
+		{
+			"action": {
+				"type": "STATUS_EFFECT",
+				"status_effect": {
+					"effect_id": "minecraft:weakness",
+					"duration": 2.0,
+					"amplifier": 0,
+					"show_particles": false
+				}
+			}
+		}
+	],
+	"cost": {
+		"exhaust": 0.2,
+		"cooldown": {
+			"duration": 18.0
+		}
+	}
+}

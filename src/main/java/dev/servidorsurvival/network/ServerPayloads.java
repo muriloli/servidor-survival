@@ -223,4 +223,26 @@ public final class ServerPayloads {
 			return TYPE;
 		}
 	}
+
+	public enum FirearmAction {
+		SHOT, RELOAD, SPIN, STOP
+	}
+
+	/**
+	 * O que um jogador por perto faz com a arma de fogo, para a animação, o clarão e o coice. {@code ticks} é a duração da recarga.
+	 * A bala não serve de aviso do tiro: de perto, ela acerta antes de chegar ao cliente.
+	 */
+	public record FirearmUse(int shooterId, FirearmAction action, int ticks) implements CustomPacketPayload {
+		public static final Type<FirearmUse> TYPE = Codecs.type("firearm_use");
+		public static final StreamCodec<RegistryFriendlyByteBuf, FirearmUse> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, FirearmUse::shooterId,
+				Codecs.enumCodec(FirearmAction.class), FirearmUse::action,
+				ByteBufCodecs.VAR_INT, FirearmUse::ticks,
+				FirearmUse::new);
+
+		@Override
+		public Type<FirearmUse> type() {
+			return TYPE;
+		}
+	}
 }

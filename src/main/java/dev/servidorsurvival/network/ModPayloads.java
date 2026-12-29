@@ -5,7 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 6;
+	public static final int PROTOCOL_VERSION = 7;
 
 	private ModPayloads() {
 	}
@@ -24,6 +24,7 @@ public final class ModPayloads {
 		toClient.register(ServerPayloads.ClanInfo.TYPE, ServerPayloads.ClanInfo.CODEC);
 		toClient.register(ServerPayloads.ContractPage.TYPE, ServerPayloads.ContractPage.CODEC);
 		toClient.register(ServerPayloads.MapInfo.TYPE, ServerPayloads.MapInfo.CODEC);
+		toClient.register(ServerPayloads.FirearmUse.TYPE, ServerPayloads.FirearmUse.CODEC);
 
 		PayloadTypeRegistry<RegistryFriendlyByteBuf> toServer = PayloadTypeRegistry.serverboundPlay();
 		toServer.register(ClientPayloads.SimpleRequest.TYPE, ClientPayloads.SimpleRequest.CODEC);
@@ -42,5 +43,6 @@ public final class ModPayloads {
 		toServer.register(ClientPayloads.ContractCancel.TYPE, ClientPayloads.ContractCancel.CODEC);
 		toServer.register(ClientPayloads.ForgeWeapon.TYPE, ClientPayloads.ForgeWeapon.CODEC);
 		toServer.register(ClientPayloads.ForgeMotion.TYPE, ClientPayloads.ForgeMotion.CODEC);
+		toServer.register(ClientPayloads.FirearmTrigger.TYPE, ClientPayloads.FirearmTrigger.CODEC);
 	}
 }

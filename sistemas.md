@@ -98,7 +98,7 @@ O capítulo Vídeo do livro é só do cliente: não envia nada ao servidor. Os n
 
 ## Árvore de habilidades
 - `SkillTreeLayout` calcula as posições com os ramos e os requisitos do `skills.json`: habilidade nova aparece sozinha no desenho. As do mesmo passo ficam lado a lado, na ordem do arquivo.
-- São 112 habilidades: 13 em cada ramo geral, com três caminhos, e 10 em cada classe, com dois caminhos e uma ponte. Um personagem alcança 62, que custam 193 pontos, e tem 69 no nível 70. A tabela completa está em `proposta-arvore.md`.
+- São 122 habilidades: 13 em cada ramo geral, com três caminhos, e 10 em cada classe, com dois caminhos e uma ponte. Um personagem alcança 62, que custam 193 pontos, e tem 69 no nível 70. A tabela completa está em `proposta-arvore.md`.
 - `requires` lista os caminhos até a habilidade, e basta ter uma delas. `drawback` é o texto da desvantagem, que aparece em vermelho; o efeito negativo vai em `effects`.
 - Quem não leva a nenhuma outra é mestre, e quem só leva a mestres é notável. O desenho destaca as duas.
 - Vantagens das regras do servidor (`perk`): `market_fee`, `market_listings`, `listing_hours`, `contract_fee` e `quest_money`.
@@ -120,11 +120,11 @@ Cada arma sobe seis raridades. Cada uma pede o núcleo dela, moedas e nível, e 
 | Mítico | 30% | 10.000 | 65 | Da semana 6 em diante: Warden (25%), Wither (50%) e dragão (100%) |
 
 - Comum, raro e lendário dão um efeito. Incomum, épico e mítico dão uma magia.
-- São oito grupos de armas, cada um com as próprias opções: guerreiro, paladino, ladino, arqueiro, fogo, gelo, arcano e sacerdote. Vale o primeiro grupo de `weapons` que reconhecer o item.
+- São nove grupos de armas, cada um com as próprias opções: atirador, guerreiro, paladino, ladino, arqueiro, fogo, gelo, arcano e sacerdote. Vale o primeiro grupo de `weapons` que reconhecer o item.
 - O bônus e os poderes só valem com a arma na mão principal e seguem o `forge.json` atual, também nas armas já forjadas. Poder apagado do arquivo deixa de valer.
 - As magias entram no componente `spell_engine:spell_container`, somadas às que o item já tem. Sem o Spell Engine, os efeitos funcionam e as magias não.
 - `ForgeService` valida e cobra. Se o banco recusar, a arma e o núcleo voltam. `ForgeCombat` aplica os efeitos no dano.
-- As magias próprias (`reserva`, `eco` e `manto_frio`) ficam em `data/servidorsurvival/spell`.
+- As magias próprias (`reserva`, `eco`, `manto_frio` e as seis do atirador) ficam em `data/servidorsurvival/spell`.
 
 ### Livros de magia
 - Saíram: as magias vêm só da Forja. Cajados e varinhas mantêm a magia de fábrica.
@@ -139,6 +139,51 @@ Cada arma sobe seis raridades. Cada uma pede o núcleo dela, moedas e nível, e 
 - `AuraField` simula, `AuraTrail` guarda o rastro da corrida, `ItemShape` lê o modelo do item e `HandAuras` desenha na mão. Com a arma colada na câmera, os efeitos encolhem até o contorno para não tapar a visão.
 - Em primeira pessoa a aura é desenhada atrás da arma, com células menores. Assim o contorno acompanha a borda sem vãos e nunca passa por cima da lâmina.
 - O golpe é percebido pela velocidade da arma, porque o Better Combat usa animação própria.
+
+## Armas de fogo
+São da classe atirador, que escolhe uma entre canhão de mão, pederneira longa e espingarda de latão. Qualquer jogador pode fabricar e usar as quatro.
+
+| Arma | Dano | Recarga | Bala | Detalhe |
+|---|---|---|---|---|
+| Canhão de mão | 8 | 1,3 s | 1 leve | Uma mão, quase não deixa lento |
+| Pederneira longa | 14 | 1,9 s | 1 média | A mais precisa e de maior alcance |
+| Espingarda de latão | 6 chumbos de 3 | 2,1 s | 2 de espingarda | Só rende de perto |
+| Gatling de ferro | 2 por tiro, 10 tiros por segundo | 4 s | 80 leves | 80 tiros, 15% mais lento com ela na mão |
+
+- O botão esquerdo atira ou, com a arma vazia, recarrega: basta um clique, e trocar de item cancela. A gatling atira enquanto ele estiver apertado.
+- O botão direito mira: aproxima a visão, espalha menos os tiros e deixa o jogador mais lento. A aproximação e a precisão de cada arma ficam em `Firearm.java`.
+- Com a arma na mão, o botão esquerdo não quebra blocos nem dá soco.
+- A bala parte dos olhos no servidor, para acertar onde a mira aponta. No cliente ela é desenhada saindo da ponta do cano e encosta no caminho verdadeiro 12 blocos à frente.
+- Carregada, a pistola vai com o braço esticado, as longas vão no ombro e a gatling, no quadril. As poses ficam em `FirearmHold.java`.
+- Receitas das balas: cobre, pólvora e pepita de ferro dão 16 leves; cobre, pólvora e barra de ferro dão 8 médias; papel, pólvora e pepita de ferro dão 8 de espingarda.
+- A versão de netherite sai da mesa de ferraria, com 15% mais dano, o dobro da durabilidade e tudo o que a arma já tinha da Forja.
+- O dano e a recarga usam os atributos do Ranged Weapon API (`ranged_weapon:damage` e `haste`), os mesmos do Archers. Classe, árvore, Forja e encantamentos de arco valem para elas.
+- Os números das armas ficam em `Firearm.java`, não na configuração. As armas e balas que a classe entrega ficam em `startingWeapons`, no `classes.json`.
+- As magias da Forja ficam nas teclas 1, 2 e 3. No Spell Engine, projétil com velocidade entre 0,9 e 2 às vezes atravessa o alvo; a partir de 2,4 não aconteceu em 102 tiros.
+- Modelos, texturas e sons vêm do Scorched Guns 2 e do Create: Gunsmithing, os dois sob GPL. `scripts/armas/gerar.py` recria os arquivos a partir do código desses mods, e os créditos ficam em `src/main/resources/licenses`.
+- O `classes.json`, o `forge.json` e o `skills.json` do servidor não são trocados sozinhos: apagar os três de `config/servidorsurvival` antes de ligar com a versão nova.
+
+### Armaduras do atirador
+São quatro conjuntos de quatro peças. Os três primeiros têm a mesma defesa dos conjuntos do Archers (2, 3, 3 e 2), e o traje mecânico tem a do ferro (2, 6, 5 e 2). Qualquer jogador pode usar.
+
+| Conjunto | Como consegue | Dano por peça | Recarga por peça | Completo |
+|---|---|---|---|---|
+| Couro (`shooter_armor`) | O casaco vem com a classe; as peças saem de couro e ferro | 3% | 2,5% | +12% e +10% |
+| Caçador (`hunter_armor`) | Mesa de trabalho: ferro, couro, pele de coelho e escama de tartaruga | 5% | 5% | +20% e +20% |
+| Latão (`brass_armor`) | Mesa de ferraria: peça do caçador, molde de netherite e barra de netherite | 6% | 6% | +24% e +24% |
+| Mecânico (`exo_armor`) | Mesa de ferraria: peça de latão, molde de netherite e estrela do Nether | 7% | 7% | +28% e +28% |
+
+- A de latão e a mecânica mantêm os encantamentos da peça anterior e não queimam na lava.
+- A mochila, a lente e o visor do traje mecânico são só visuais: ele não voa nem dá visão noturna.
+- Os bônus usam os mesmos atributos das armas, então valem também para arco e besta. Sem os mods de RPG, a armadura só protege.
+- Os números ficam em `FirearmArmor.java`. `FirearmArmorRenderer` desenha as peças presas ao corpo.
+- `scripts/armas/armaduras.py` recria modelos, texturas e ícones a partir do Scorched Guns 2. Ele alarga algumas peças para a segunda camada da skin não atravessar.
+
+### Comparação de equipamentos
+- `prototipos/equipamentos/index.html` compara as armas e armaduras de todas as classes, com fotos, receitas, custo e o que mais dá força ao jogador. Fica fora do repositório, porque leva ícones dos mods de RPG.
+- `EquipmentSurveyClientGameTest` exporta os números, as receitas e as fotos. `scripts/equipamentos/gera.py` monta a página a partir deles.
+- `DamageBenchClientGameTest` mede o dano por segundo de verdade. As combinações vêm da variável `BENCH`.
+- Bebês de monstro vestem a armadura, mas ela não aparece neles.
 
 ## Instalação e backup
 | Comando | Efeito |

@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 6 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 7 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -24,9 +24,10 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 | `MarketBuy`, `MarketCancel` | `listingId` | Comprar ou cancelar um anúncio |
 | `BuyStatus` | `statusId` | Comprar um nível de status |
 | `UnlockSkill` | `skillId` | Liberar uma habilidade |
-| `ChooseClass` | `classId` | Escolher a classe |
+| `ChooseClass` | `classId`, `weapon` | Escolher a classe. `weapon` é uma das armas de `startingWeapons` ou vazio nas classes sem essa escolha |
 | `ForgeWeapon` | `slot`, `item`, `level`, `power` | Forjar a arma da barra para o nível seguinte com o poder escolhido |
 | `ForgeMotion` | `slot`, `item`, `motion` | Trocar qual poder dá o movimento da aura |
+| `FirearmTrigger` | `held` | O gatilho da arma na mão foi apertado ou solto. O servidor decide se atira ou recarrega |
 | `DeliverQuest` | `questId`, `period` | Entregar os itens que a quest pede |
 | `ContractSearch` | `onlyOwn`, `page` | Página de contratos |
 | `ContractCreate` | `item`, `count`, `reward` | Publicar um contrato |
@@ -48,8 +49,9 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
 | `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
 | `MapInfo` | `dimension`, `bed`, `heart`, `members`, `ownLand`, `clanLand` | O que é do jogador ou do clã na dimensão em que ele está. O terreno explorado não passa pelo servidor |
+| `FirearmUse` | `shooterId`, `action`, `ticks` | Um jogador por perto atirou, começou a recarregar, girou os canos ou parou. O cliente faz a animação, o clarão no cano e o coice |
 
-Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
+Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado. Só o `FirearmTrigger` fica fora: perder o aviso de que o botão foi solto deixaria a gatling atirando sozinha.
 
 ## Para as telas
 - `ClientState` guarda a última cópia de cada mensagem. Uma página do livro estende `BookScreen`, e um sistema que ocupa a tela inteira estende `WideScreen`. As duas já têm os avisos.

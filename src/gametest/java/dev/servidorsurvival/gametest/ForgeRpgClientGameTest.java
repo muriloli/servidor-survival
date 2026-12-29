@@ -61,6 +61,7 @@ import net.minecraft.world.phys.Vec3;
 public final class ForgeRpgClientGameTest implements FabricClientGameTest {
 	private static final Set<String> MODS = Set.of("wizards", "paladins", "rogues", "archers");
 	private static final Map<String, String> EXAMPLES = new TreeMap<>(Map.of(
+			"atirador", "servidorsurvival:hand_cannon",
 			"arqueiro", "archers:composite_longbow",
 			"sacerdote", "paladins:holy_staff",
 			"fogo", "wizards:staff_fire",

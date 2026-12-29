@@ -6,6 +6,7 @@ import dev.servidorsurvival.client.aura.ForgeStage;
 import dev.servidorsurvival.client.aura.HandAuras;
 import dev.servidorsurvival.client.book.BookArt;
 import dev.servidorsurvival.client.book.PagePress;
+import dev.servidorsurvival.client.firearm.FirearmMotion;
 import dev.servidorsurvival.client.map.Surveyor;
 import dev.servidorsurvival.client.screen.BookScreen;
 import dev.servidorsurvival.client.screen.ClosingBook;
@@ -41,6 +42,7 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 				(payload, context) -> context.responseSender().sendPacket(new HelloReplyPayload(ModPayloads.PROTOCOL_VERSION)));
 		ClientState.register();
 		ProfileHud.register();
+		FirearmMotion.register();
 		HandAuras.register();
 		ForgeStage.register();
 		ForgeTooltip.register();

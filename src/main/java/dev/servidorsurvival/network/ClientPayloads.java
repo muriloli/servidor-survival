@@ -128,10 +128,12 @@ public final class ClientPayloads {
 		}
 	}
 
-	public record ChooseClass(String classId) implements CustomPacketPayload {
+	/** {@code weapon} fica vazio nas classes sem armas para escolher. */
+	public record ChooseClass(String classId, String weapon) implements CustomPacketPayload {
 		public static final Type<ChooseClass> TYPE = Codecs.type("choose_class");
 		public static final StreamCodec<RegistryFriendlyByteBuf, ChooseClass> CODEC = StreamCodec.composite(
 				Codecs.SHORT_TEXT, ChooseClass::classId,
+				Codecs.SHORT_TEXT, ChooseClass::weapon,
 				ChooseClass::new);
 
 		@Override
@@ -232,6 +234,19 @@ public final class ClientPayloads {
 
 		@Override
 		public Type<ForgeMotion> type() {
+			return TYPE;
+		}
+	}
+
+	/** O gatilho da arma de fogo na mão foi apertado ou solto. */
+	public record FirearmTrigger(boolean held) implements CustomPacketPayload {
+		public static final Type<FirearmTrigger> TYPE = Codecs.type("firearm_trigger");
+		public static final StreamCodec<RegistryFriendlyByteBuf, FirearmTrigger> CODEC = StreamCodec.composite(
+				ByteBufCodecs.BOOL, FirearmTrigger::held,
+				FirearmTrigger::new);
+
+		@Override
+		public Type<FirearmTrigger> type() {
 			return TYPE;
 		}
 	}

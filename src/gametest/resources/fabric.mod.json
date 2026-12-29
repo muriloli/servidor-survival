@@ -11,7 +11,11 @@
 			"dev.servidorsurvival.gametest.MapNetherClientGameTest",
 			"dev.servidorsurvival.gametest.ForgeClientGameTest",
 			"dev.servidorsurvival.gametest.ForgeTrailClientGameTest",
-			"dev.servidorsurvival.gametest.ForgeRpgClientGameTest"
+			"dev.servidorsurvival.gametest.ForgeRpgClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmForgeClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmPoseClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmArmorClientGameTest"
 		]
 	},
 	"depends": {

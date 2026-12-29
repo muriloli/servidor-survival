@@ -28,6 +28,7 @@ class PayloadCodecTest {
 		assertRoundTrip(HelloPayload.CODEC, new HelloPayload(1));
 		assertRoundTrip(HelloReplyPayload.CODEC, new HelloReplyPayload(Integer.MAX_VALUE));
 		assertRoundTrip(ServerPayloads.Config.CODEC, new ServerPayloads.Config("{\"nome\": \"ação\"}"));
+		assertRoundTrip(ServerPayloads.FirearmUse.CODEC, new ServerPayloads.FirearmUse(300, ServerPayloads.FirearmAction.RELOAD, 38));
 		assertRoundTrip(ServerPayloads.Season.CODEC, new ServerPayloads.Season(3, true, false));
 		assertRoundTrip(ServerPayloads.Profile.CODEC, new ServerPayloads.Profile(Long.MAX_VALUE, 70, 1, 2, "mago", Map.of("vida", 3), Set.of("folego")));
 		assertRoundTrip(ServerPayloads.Quests.CODEC, new ServerPayloads.Quests(List.of(new ServerPayloads.QuestEntry("h_01", "story", 4, false))));
@@ -44,13 +45,14 @@ class PayloadCodecTest {
 		assertRoundTrip(ClientPayloads.MarketCancel.CODEC, new ClientPayloads.MarketCancel(9));
 		assertRoundTrip(ClientPayloads.BuyStatus.CODEC, new ClientPayloads.BuyStatus("vida"));
 		assertRoundTrip(ClientPayloads.UnlockSkill.CODEC, new ClientPayloads.UnlockSkill("folego"));
-		assertRoundTrip(ClientPayloads.ChooseClass.CODEC, new ClientPayloads.ChooseClass("mago"));
+		assertRoundTrip(ClientPayloads.ChooseClass.CODEC, new ClientPayloads.ChooseClass("atirador", "servidorsurvival:hand_cannon"));
 		assertRoundTrip(ClientPayloads.DeliverQuest.CODEC, new ClientPayloads.DeliverQuest("d_trigo", "2026-12-27"));
 		assertRoundTrip(ClientPayloads.ContractSearch.CODEC, new ClientPayloads.ContractSearch(true, 2));
 		assertRoundTrip(ClientPayloads.ContractCreate.CODEC, new ClientPayloads.ContractCreate(DIAMOND, 128, 900));
 		assertRoundTrip(ClientPayloads.ContractFulfill.CODEC, new ClientPayloads.ContractFulfill(9));
 		assertRoundTrip(ClientPayloads.ContractCancel.CODEC, new ClientPayloads.ContractCancel(9));
 		assertRoundTrip(ClientPayloads.ForgeWeapon.CODEC, new ClientPayloads.ForgeWeapon(4, DIAMOND, 1, "mao_leve"));
+		assertRoundTrip(ClientPayloads.FirearmTrigger.CODEC, new ClientPayloads.FirearmTrigger(true));
 		assertRoundTrip(ClientPayloads.ForgeMotion.CODEC, new ClientPayloads.ForgeMotion(4, DIAMOND, 5));
 		assertRoundTrip(ServerPayloads.ContractPage.CODEC, new ServerPayloads.ContractPage(
 				List.of(new ServerPayloads.ContractEntry(9, "Ana", true, DIAMOND, 128, 900, 60)), 0, 1));

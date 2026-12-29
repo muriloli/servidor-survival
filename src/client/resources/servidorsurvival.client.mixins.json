@@ -3,13 +3,21 @@
 	"package": "dev.servidorsurvival.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractClientPlayerMixin",
+		"AvatarRendererMixin",
 		"BiomeManagerAccessor",
 		"ClientPacketListenerMixin",
 		"GameRendererMixin",
 		"GuiGraphicsExtractorAccessor",
 		"GuiRendererMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
+		"ItemInHandRendererMixin",
 		"ItemModelResolverMixin",
-		"ItemStackRenderStateMixin"
+		"ItemStackRenderStateMixin",
+		"LocalPlayerMixin",
+		"MouseHandlerMixin",
+		"RangeSelectItemModelPropertiesAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

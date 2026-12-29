@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipamentos por classe</title>
+<style>
+:root { --fundo: #17181b; --painel: #1f2125; --linha: #33363c; --texto: #e7e5df; --fraco: #a3a199; --barra: #c99a3f; --barra-fraca: #6d5a34; --vermelho: #d9826b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 80px; }
+h1 { font-size: 26px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 19px; margin: 38px 0 4px; font-weight: 600; }
+p { margin: 0 0 12px; max-width: 78ch; }
+.fraco { color: var(--fraco); }
+nav { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--linha); display: flex; gap: 2px; flex-wrap: wrap; margin: 18px 0 0; }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fraco); font: inherit; padding: 10px 14px; cursor: pointer; }
+nav button:hover { color: var(--texto); }
+nav button[aria-selected=true] { color: var(--texto); border-color: var(--barra); }
+:focus-visible { outline: 2px solid var(--barra); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+th { text-align: left; font-weight: 400; color: var(--fraco); font-size: 13px; padding: 6px 12px 6px 0; }
+td { padding: 9px 12px 9px 0; border-top: 1px solid var(--linha); vertical-align: middle; }
+.num { font-variant-numeric: tabular-nums; }
+.barra { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 8px; }
+.barra i { display: block; height: 8px; background: var(--barra); position: relative; }
+.barra i b { position: absolute; inset: 0 auto 0 0; background: var(--barra-fraca); }
+.item { display: inline-flex; align-items: center; gap: 8px; }
+img.icone { width: 34px; height: 34px; padding: 2px; background: #575a61; image-rendering: pixelated; flex: none; }
+ol.achados { padding-left: 22px; margin: 10px 0 0; max-width: 88ch; }
+ol.achados li { margin-bottom: 10px; }
+ol.achados strong { font-weight: 600; }
+.armaduras { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 12px; align-items: start; }
+.conjunto { background: var(--painel); border: 1px solid var(--linha); padding: 14px 16px; }
+.conjunto h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.fotos { display: flex; justify-content: center; margin: 6px 0; }
+.fotos img { width: 49%; max-width: 165px; height: auto; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+dt { color: var(--fraco); }
+dd { margin: 0; text-align: right; }
+summary { cursor: pointer; }
+.conjunto details { margin-top: 10px; border-top: 1px solid var(--linha); padding-top: 8px; }
+.conjunto summary { color: var(--fraco); }
+.cab, .arma > summary { display: grid; grid-template-columns: 26px 34px minmax(180px, 1.3fr) 74px 82px minmax(220px, 1.6fr) 20px; gap: 12px; align-items: center; }
+.cab { color: var(--fraco); font-size: 13px; padding: 8px 0 6px; }
+.arma { border-top: 1px solid var(--linha); }
+.arma > summary { list-style: none; padding: 7px 0; }
+.arma > summary::-webkit-details-marker { display: none; }
+.arma > summary::after { content: "+"; color: var(--fraco); text-align: center; }
+.arma[open] > summary::after { content: "–"; }
+.arma > summary:hover { background: var(--painel); }
+.dentro { padding: 6px 0 18px 70px; display: flex; gap: 34px; flex-wrap: wrap; }
+.dentro > div { min-width: 180px; max-width: 420px; }
+.marca { color: var(--vermelho); font-size: 13px; }
+.receitas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin: 10px 0; }
+.receita p { margin: 0 0 4px; font-size: 13px; }
+.grade { display: inline-grid; gap: 2px; }
+.grade span { width: 38px; height: 38px; background: #575a61; display: grid; place-items: center; }
+.custo { list-style: none; margin: 4px 0 10px; padding: 0; }
+.custo li { display: flex; align-items: center; gap: 6px; }
+.custo img { width: 24px; height: 24px; }
+.rotulo { color: var(--fraco); font-size: 13px; margin: 0; }
+.fontes { margin: 0; padding: 0; list-style: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Equipamentos por classe</h1>
+<p class="fraco">Números lidos do jogo em 29/12/2026, com os mods na configuração padrão. Nada foi alterado.</p>
+<nav role="tablist" id="abas"></nav>
+<div id="pagina"></div>
+</main>
+<script type="application/json" id="dados">/*DADOS*/</script>
+<script>
+const { classes, nomes, icones, progresso, twilight } = JSON.parse(document.getElementById('dados').textContent)
+const n1 = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const n2 = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const inteiro = v => v.toLocaleString('pt-BR')
+const icone = (id, titulo = '') => `<img class="icone" src="${icones[id]}" alt="${titulo}" title="${titulo}">`
+
+const grade = r => r
+  ? `<p class="fraco">${r.mesa}</p><div class="grade" style="grid-template-columns:repeat(${r.colunas},38px)">${r.grade.map(i => `<span>${i ? icone(i, nomes[i]) : ''}</span>`).join('')}</div>`
+  : '<p class="marca">Não tem receita</p>'
+const custo = lista => lista.length ? `<p class="rotulo">Custo desde o começo</p><ul class="custo">${lista.map(([id, q]) => `<li>${icone(id)}${q} × ${nomes[id]}</li>`).join('')}</ul>` : ''
+const fontes = lista => `<p class="rotulo">Sem fabricar</p>${lista.length ? `<ul class="fontes">${lista.map(f => `<li>${f}</li>`).join('')}</ul>` : '<p>Só fabricando: não aparece em baú nem em vila.</p>'}`
+const barra = (v, max, parte = 0) => `<div class="barra num"><span>${n1(v)}</span><i style="width:${100 * v / max}%">${parte ? `<b style="width:${100 * parte / v}%"></b>` : ''}</i></div>`
+
+function conjunto(a, i, cura) {
+  return `<section class="conjunto"><h3>${i + 1}. ${a.nome}</h3>
+<div class="fotos"><img src="${a.fotos[0]}" alt="${a.nome}, de frente"><img src="${a.fotos[1]}" alt="${a.nome}, de costas"></div>
+<dl class="num"><dt>Força do conjunto</dt><dd><strong>${n2(a.indice)}</strong></dd>
+<dt>Aguenta</dt><dd>${n2(a.resiste)}× o dano</dd>
+<dt>${cura ? 'Cura' : 'Causa'}</dt><dd>${n2(a.ataque)}× ${cura ? 'a vida' : 'o dano'}</dd>
+<dt>Armadura</dt><dd>${a.armadura}${a.dureza ? ` + ${a.dureza} de dureza` : ''}</dd>
+<dt>Bônus</dt><dd>${a.bonus.join('<br>')}</dd></dl>
+<details><summary>Como fazer</summary><div class="receitas">${a.pecas.map(p => `<div class="receita"><p>${p.nome}</p>${grade(p.receita)}</div>`).join('')}</div>${custo(a.custo)}${fontes(a.origens)}
+<p class="rotulo" style="margin-top:8px">Durabilidade do peito: ${inteiro(a.durabilidade)}</p></details></section>`
+}
+
+function arma(a, i, max, cura) {
+  return `<details class="arma"><summary><span class="fraco num">${i + 1}</span>${icone(a.id)}<span>${a.nome}${a.receita || a.efeitos.length ? '' : ' <span class="marca">só achada no End</span>'}</span>
+<span class="num">${n1(a.golpe)}</span><span class="num">${n2(a.tempo)} s</span>${barra(a.cheio, max, a.valor)}</summary>
+<div class="dentro"><div class="receita">${grade(a.receita)}</div><div>${custo(a.custo)}${fontes(a.origens)}</div>
+<div><p class="rotulo">Detalhes</p>${a.especial.length ? `<p>Magia: ${a.especial.join(', ')}</p>` : ''}${a.pico ? `<p>Atirando sem parar: ${n1(a.pico)} por segundo, até o pente acabar.</p>` : ''}${(a.efeitos || []).map(e => `<p>${e}.</p>`).join('')}${a.dano ? `<p>Também causa ${n1(a.dano)} de dano por segundo.</p>` : ''}
+<p>Sozinha ${n1(a.valor)}. Com o conjunto ${a.conjunto}, ${n1(a.cheio)}.</p><p>Durabilidade: ${inteiro(a.durabilidade)}</p></div></div></details>`
+}
+
+function classe(c) {
+  const cura = c.id === 'curandeiro'
+  const max = Math.max(...c.armas.map(a => a.cheio)) * 1.02
+  return `<h2>Armaduras</h2><p class="fraco">Da mais forte para a mais fraca. A força multiplica o quanto o conjunto aguenta pelo quanto ele aumenta ${cura ? 'a cura' : 'o dano'}. Sem armadura, vale 1.</p>
+<div class="armaduras">${c.armaduras.map((a, i) => conjunto(a, i, cura)).join('')}</div>
+<h2>Armas</h2><p class="fraco">Ordenadas por ${cura ? 'vida curada' : 'dano'} por segundo com a melhor armadura da classe. A parte escura da barra é a arma sozinha.${c.id === 'ladino' ? ' Aqui são duas armas iguais, uma em cada mão: o custo mostrado é de uma.' : ''}${c.id === 'arqueiro' ? ' Nas flechas, o golpe já inclui o crítico médio.' : ''}</p>
+<div class="cab"><span></span><span></span><span>Arma</span><span>${cura ? 'Cura' : 'Golpe'}</span><span>A cada</span><span>${cura ? 'Vida' : 'Dano'} por segundo</span><span></span></div>
+${c.armas.map((a, i) => arma(a, i, max, cura)).join('')}
+${c.novas.armaduras.length ? `<h2>Arsenal e Armory</h2><p class="fraco">Só vêm de saque: baús da cidade do End, Dragão do End, Wither e quatro chefes do Twilight (Hidra, Ur-Ghast, Yeti Alfa e Rainha da Neve). As armas saem prontas. As armaduras melhoram uma peça da classe, e a peça comum serve tanto quanto a de netherite. O bônus do conjunto já está somado.</p>
+<div class="armaduras">${c.novas.armaduras.map((a, i) => conjunto(a, i, cura)).join('')}</div>
+<div class="cab" style="margin-top:18px"><span></span><span></span><span>Arma</span><span>${cura ? 'Cura' : 'Golpe'}</span><span>A cada</span><span>${cura ? 'Vida' : 'Dano'} por segundo</span><span></span></div>
+${c.novas.armas.map((a, i) => arma(a, i, Math.max(...c.novas.armas.map(n => n.cheio)) * 1.02, cura)).join('')}` : ''}
+${c.escudos.length ? `<h2>Escudos</h2>${c.escudos.map((e, i) => `<details class="arma"><summary><span class="fraco num">${i + 1}</span>${icone(e.id)}<span>${e.nome}${e.novo ? ' <span class="marca">Arsenal, só de saque</span>' : e.receita ? '' : ' <span class="marca">só achado no End</span>'}</span><span></span><span></span><span>${e.vida ? `+${e.vida} de vida` : 'sem bônus'}</span></summary><div class="dentro"><div class="receita">${grade(e.receita)}</div><div>${custo(e.custo)}${fontes(e.origens)}${e.efeitos.map(f => `<p style="margin-top:8px">${f}.</p>`).join('')}</div></div></details>`).join('')}` : ''}`
+}
+
+function geral() {
+  const linhas = classes.map(c => ({ c, a: c.armaduras[0], w: c.armas.find(w => w.receita) }))
+  const max = Math.max(...linhas.map(l => l.w.cheio))
+  const perto = { guerreiro: 'Corpo a corpo', pesado: 'Corpo a corpo', ladino: 'Corpo a corpo', arqueiro: 'De longe', atirador: 'De longe', mago: 'De longe', curandeiro: 'De longe' }
+  return `<h2>O melhor que cada classe consegue fabricar</h2>
+<table><thead><tr><th>Classe</th><th>Arma</th><th style="width:19%">Dano por segundo</th><th>Armadura</th><th>Aguenta</th><th>Alcance</th><th>Com Arsenal e Armory</th></tr></thead><tbody>
+${linhas.map(({ c, a, w }) => `<tr><td>${c.nome}</td><td><span class="item">${icone(w.id)}${w.nome}</span></td><td>${c.id === 'curandeiro' ? `<span class="num">${n1(w.cheio)} de cura e ${n1(w.dano)} de dano</span>` : barra(w.cheio, max)}</td><td><span class="item">${icone(a.pecas[1].id)}${a.nome}</span></td><td class="num">${n2(a.resiste)}×</td><td>${perto[c.id]}</td><td class="num">${c.teto ? `${n1(c.teto.valor)}${c.id === 'curandeiro' ? ' de cura' : ''}, aguenta ${n2(c.teto.resiste)}×` : 'nada muda'}</td></tr>`).join('')}
+</tbody></table>
+<p class="fraco" style="margin-top:12px">Para comparar: a espada de netherite comum causa 12,8 por segundo, e a armadura de netherite comum aguenta 3,57×. As armas e armaduras do Arsenal e do Armory só vêm de saque.</p>
+<h2>O que está desequilibrado</h2>
+<ol class="achados">
+<li><strong>Arco curto mecânico é barato demais.</strong> Custa 2 ferros, 3 linhas e 1 redstone e chega a 18,6 por segundo. O arco longo real leva diamante e ouro e fica em 13,2.</li>
+<li><strong>Armas pesadas perde para o Guerreiro.</strong> As duas armaduras de netherite aguentam o mesmo, mas a do Guerreiro dá +20% de dano e a do Paladino dá só cura. Resultado: 12,7 contra 15,3.</li>
+<li><strong>As bestas rendem menos do que a dica promete.</strong> A flecha do arco acerta em média 35% acima do número da dica, e a da besta, 5% abaixo. Por isso a melhor besta fabricável fica em 12,1 e o arco curto em 20,9.</li>
+<li><strong>A Gatling destoa das outras armas de fogo.</strong> São 19,7 por segundo contando a recarga, e 29,9 enquanto atira. A espingarda faz 15,1, a pederneira 12,9 e o canhão 10,3. A versão de ferro custa 1 diamante, ferro e cobre.</li>
+<li><strong>O traje mecânico não tem par nas outras classes.</strong> É o único conjunto acima da netherite. Custa 4 estrelas do Nether, ou seja, quatro Withers, e aguenta 1,67× contra 1,25× do arqueiro.</li>
+<li><strong>O Atirador só consegue equipamento fabricando.</strong> As outras classes acham armas e armaduras em baús e compram de um vendedor na vila. Também têm armas de rubi, aeternium ou cristal no End, acima da netherite.</li>
+<li><strong>O berserker de netherite perde uma vantagem.</strong> O dano continua em +20%, e a resistência a empurrão cai de 40% para 30%.</li>
+<li><strong>O berserker comum já pede netherite.</strong> São 7 fragmentos, enquanto o cruzado aguenta o mesmo com ferro, ouro e lágrimas de ghast.</li>
+<li><strong>O Mago é o mais frágil e tem o menor dano entre os atacantes.</strong> Os livros de magia estão desligados no servidor, então ele só tem a magia do cajado e as da Forja.</li>
+<li><strong>O status Força só ajuda quem luta de perto.</strong> Dá até +20% de dano corpo a corpo. Arqueiro, Atirador, Mago e Curandeiro não têm nada parecido para comprar. O ramo Combate da árvore repete o problema.</li>
+<li><strong>A armadura flamejante do Twilight aguenta mais que todas.</strong> São 5× contra 3× da melhor armadura de classe, e qualquer classe pode vestir.</li>
+<li><strong>Arsenal e Armory não têm nada para o Atirador.</strong> As outras seis classes têm armas e armaduras de saque acima da netherite, e ele fica para trás.</li>
+<li><strong>O saque mais forte pode sair antes do End.</strong> Em 80 sorteios por chefe, a Hidra e o Ur-Ghast deram em média 0,4 item do Arsenal ou do Armory por morte, o Yeti Alfa, 1,3, e a Rainha da Neve, 1,4. O Dragão do End deu 4. A Naga e o Lich não soltam esses itens.</li>
+</ol>
+<h2>Como a conta foi feita</h2>
+<p>Dano por segundo é contra um alvo só, parado e sem armadura, contando o tempo de puxar, conjurar ou recarregar. Medi 25 combinações de arma e armadura no jogo para acertar a fórmula.</p>
+<p>O quanto a armadura aguenta foi calculado para golpes de 10 de dano. A esquiva do Ladino conta, mas só funciona contra ataques pela frente.</p>
+<p>Ficaram de fora do ranking: bônus da classe, árvore, status e Forja, que estão na aba Outros itens, e também encantamentos, poções, habilidades especiais das armas de corpo a corpo, dano em área e fogo que continua queimando. As armas do Aether existem no jogo, mas não têm receita nem baú sem aquele mod, então não aparecem.</p>`
+}
+
+const pct = ([a, b]) => [a ? `${a > 0 ? '+' : ''}${Math.round(a * 100)}% força` : '', b ? `${b > 0 ? '+' : ''}${Math.round(b * 100)}% rapidez` : ''].filter(Boolean).join('<br>') || '<span class="fraco">nada</span>'
+const nomesTwilight = { fiery: 'Flamejante', yeti: 'Yeti', knightmetal: 'Metal-cavaleiro', steeleaf: 'Folha de aço', arctic: 'Ártica', ironwood: 'Madeira de ferro' }
+
+function outros() {
+  return `<h2>Amuletos, colares e anéis</h2>
+<p>Hoje não existe nenhum que dê força. Os espaços para colar, anel e amuleto já estão no jogo, mas vazios: os itens viriam do Jewelry e do Relics, da mesma série dos mods de classe, que não estão em nenhuma das nossas listas.</p>
+<p>As aljavas e as bolsas de runas só guardam munição. O gancho de tiro automático só dispara a besta sozinha.</p>
+<h2>O que soma força fora do equipamento</h2>
+<p class="fraco">No máximo de cada um. Força é dano, ou cura no Curandeiro. Tudo isso se soma ao bônus da armadura.</p>
+<table><thead><tr><th>Classe</th><th>Bônus da classe</th><th>Árvore da classe</th><th>Ramo Combate</th><th>Status por dinheiro</th><th>Forja no nível máximo</th></tr></thead><tbody class="num">
+${classes.map(c => { const p = progresso[c.id]; return `<tr><td>${c.nome}</td>${['classe', 'arvore', 'combate', 'status', 'forja'].map(k => `<td>${pct(p[k])}</td>`).join('')}</tr>` }).join('')}
+</tbody></table>
+<p class="fraco" style="margin-top:12px">São 69 pontos de habilidade no total. O ramo da classe inteiro custa 45 e o Combate, 37, então não dá para ter os dois completos. O status Vida dá até +20% de vida para todas as classes.</p>
+<h2>Armaduras do Twilight</h2>
+<p class="fraco">Já instaladas. Qualquer classe pode usar, mas nenhuma aumenta o dano.</p>
+<table><thead><tr><th>Conjunto</th><th>Armadura</th><th>Dureza</th><th>Aguenta</th></tr></thead><tbody class="num">
+${twilight.map(t => `<tr><td>${nomesTwilight[t.id]}</td><td>${t.armadura}</td><td>${t.dureza || '0'}</td><td>${n2(t.resiste)}×</td></tr>`).join('')}
+</tbody></table>
+<h2>Armas do Twilight</h2>
+<p>A espada flamejante causa 12,8 por segundo, igual à de netherite comum, e a de gelo, 12,0. A de vidro dá 40 em um golpe. Os quatro arcos têm o mesmo dano do arco comum, sem contar os efeitos próprios.</p>
+<h2>Itens dos chefes do Mowzie's Mobs</h2>
+<table><tbody>
+<tr><td>Máscara da Fúria</td><td>Dá Força</td></tr><tr><td>Máscara do Medo</td><td>Dá Velocidade</td></tr><tr><td>Máscara da Raiva</td><td>Dá Pressa</td></tr><tr><td>Máscara da Miséria</td><td>Dá Resistência</td></tr><tr><td>Máscara da Fé</td><td>Dá mais vida</td></tr>
+<tr><td>Contas do Geomante</td><td>+3 de dano no soco</td></tr><tr><td>Cinto do Geomante</td><td>+4 de armadura enquanto estiver lento</td></tr>
+</tbody></table>
+<p class="fraco" style="margin-top:12px">Efeitos copiados da descrição dos itens. Não medi estes no jogo, nem o machado do Ferrous Wroughtnaut e a manopla do geomante.</p>`
+}
+
+const abas = document.getElementById('abas')
+const pagina = document.getElementById('pagina')
+const paginas = [{ id: 'geral', nome: 'Comparação' }, ...classes, { id: 'outros', nome: 'Outros itens' }]
+
+function abrir(id) {
+  const atual = paginas.find(p => p.id === id) || paginas[0]
+  for (const b of abas.children) b.setAttribute('aria-selected', b.dataset.id === atual.id)
+  pagina.innerHTML = atual.id === 'geral' ? geral() : atual.id === 'outros' ? outros() : classe(atual)
+  window.scrollTo(0, 0)
+}
+
+abas.innerHTML = paginas.map(p => `<button role="tab" data-id="${p.id}">${p.nome}</button>`).join('')
+abas.addEventListener('click', e => { if (e.target.dataset.id) location.hash = e.target.dataset.id })
+addEventListener('hashchange', () => abrir(location.hash.slice(1)))
+abrir(location.hash.slice(1))
+</script>
+</body>
+</html>

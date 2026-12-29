@@ -517,7 +517,7 @@ public abstract class BookScreen extends ModScreen {
 		OpenBook.drawCoin(graphics, left + right - font.width(price) - 8, top + y);
 	}
 
-	protected void drawItem(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int itemScale, int mouseX, int mouseY) {
+	protected void drawItem(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, float itemScale, int mouseX, int mouseY) {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(left + x, top + y);
 		graphics.pose().scale(itemScale);
@@ -529,7 +529,7 @@ public abstract class BookScreen extends ModScreen {
 
 		graphics.pose().popMatrix();
 
-		if (isOver(x, y, 16 * itemScale, 16 * itemScale, mouseX, mouseY)) {
+		if (isOver(x, y, (int) (16 * itemScale), (int) (16 * itemScale), mouseX, mouseY)) {
 			itemTip = stack;
 		}
 	}

@@ -20,6 +20,8 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
 | BlueMap | 5.30 | Desenha o mapa das três dimensões. Quem entrega é o nosso mod, com login |
+| Arsenal | 1.5.1 | As 44 armas e escudos entram no saque, e a Forja reconhece as 41 armas. Falta testar os efeitos em combate |
+| Armory | 1.5.3.003 | Um conjunto de cada classe conferido no corpo, com os mods visuais, e saque |
 
 Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
 
@@ -45,6 +47,14 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/bluemap/webserver.conf` | `enabled: false` | Ele mostra o mundo inteiro sem login. O nosso mod usa a mesma porta |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
+## Arsenal e Armory
+Instalados em 29/12/2026 no `servidor-local`, no perfil do Modrinth e no `.mrpack`, depois de testar em cópias.
+
+- **Ligar o servidor duas vezes depois de instalar.** Na primeira, o Spell Engine ainda monta a lista de itens, e nada dos dois cai.
+- **Warden, Naga e Lich**: o Warden existe desde a semana 1, então não solta itens dos dois mods. A Naga e o Lich também não, por decisão de 29/12/2026. As entradas `tier_5` dos três foram tiradas de `config/rpg_series/loot_equipment_v2.json`. Se esse arquivo for recriado, repetir o ajuste.
+- **Saque medido** com um jogador matando, 80 sorteios por chefe, em itens por morte: Dragão do End 4,0; Yeti Alfa 1,3; Rainha da Neve 1,4; Hidra 0,4; Ur-Ghast 0,4; Wither 0,3. O baú da cidade do End deu 1 por baú.
+- **Cajado `arsenal:unique_staff_damage_4`**: tem fogo e gelo, mas a Forja o trata como arcano, então o bônus dela não serve para as magias dele.
+
 ## Teste com o nosso mod
 Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo passou:
 - Antes do `/login`, o servidor não entrega o perfil do jogador.
@@ -59,7 +69,9 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Classes entregam itens de Wizards, Paladins, Rogues e Archers, e o bônus de magia aparece no atributo do Spell Power.
 - Teleporte de clã: chega ao colega depois de 5 s e é recusado ao mover, em combate, em recarga e em dimensão fechada.
 - Árvore de 112 habilidades: os 151 bônus de atributo chegam ao personagem com o valor certo, inclusive os de magia e de arco, e os totais batem nas seis classes. Escalador sobe um bloco sem pular, e Prazo longo leva o anúncio de 72 h para 96 h.
-- Forja: todas as armas de Wizards, Paladins, Rogues e Archers entram em um grupo, e os oito grupos recebem o bônus de 30% e as magias escolhidas. A barra do Spell Engine mostra as magias, e o Sopro de fogo escolhido na Forja foi lançado pela tecla 2 e tirou vida de um monstro. O rastro do golpe aparece com o Better Combat.
+- Forja: todas as armas de Wizards, Paladins, Rogues e Archers entram em um grupo, e os grupos recebem o bônus de 30% e as magias escolhidas. A barra do Spell Engine mostra as magias, e o Sopro de fogo escolhido na Forja foi lançado pela tecla 2 e tirou vida de um monstro. O rastro do golpe aparece com o Better Combat.
+- Armas de fogo: as quatro recarregam só com a própria bala, gastam a quantia certa e causam o dano previsto, com e sem os mods de RPG. O servidor recusa arma fora da lista da classe. As seis magias do atirador acertam o alvo.
+- Armaduras do atirador: as dezesseis peças têm receita, e os quatro conjuntos dão a defesa e os bônus previstos, com e sem os mods de RPG. Uma skin colorida por fora não atravessa nenhuma delas.
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 - Livros de magia: sem receita da mesa, sem espaço de livro, sem conquistas dele e nenhum pergaminho em 200 baús do deserto (eram 43). A mesa colocada não abre, e um livro antigo na mão não soma magia ao cajado.
 

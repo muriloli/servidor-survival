@@ -72,9 +72,9 @@ O que já foi feito está em `sistemas.md`.
 - A definir: dias e horários, como avisar os jogadores e se o evento inesperado é sorteado pelo servidor ou iniciado por um administrador.
 
 ### Reformulação das classes
-- Refazer as classes por completo. Hoje são seis: guerreiro, mago, curandeiro, armas pesadas, arqueiro e ladino.
-- Classe nova: atirador, que usa armas de fogo.
-- A definir: lista final, o que muda em cada classe, quais armas de fogo e de onde vem a munição.
+- Refazer as classes por completo. Hoje são sete: guerreiro, mago, curandeiro, armas pesadas, arqueiro, ladino e atirador.
+- O atirador já existe: ver Armas de fogo em `sistemas.md`.
+- A definir: lista final e o que muda em cada classe.
 - Mexe também na árvore de habilidades, nos itens iniciais e nos grupos de armas da Forja.
 
 ### Hordas contra a base

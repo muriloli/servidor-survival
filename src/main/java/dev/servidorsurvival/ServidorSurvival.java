@@ -8,6 +8,7 @@ import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.firearm.Firearms;
 import dev.servidorsurvival.forge.ForgeService;
 import dev.servidorsurvival.map.MapService;
 import dev.servidorsurvival.site.SiteService;
@@ -51,6 +52,7 @@ public final class ServidorSurvival implements ModInitializer {
 		Requests.register();
 		ServerTasks.register();
 		ClaimsCompat.register();
+		Firearms.register();
 
 		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {

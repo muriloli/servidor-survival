@@ -9,6 +9,20 @@
 	],
 	"weapons": [
 		{
+			"id": "atirador",
+			"items": ["#servidorsurvival:firearms"],
+			"bonusName": "de dano à distância",
+			"bonusAttributes": ["ranged_weapon:damage"],
+			"choices": [
+				["mao_ligeira", "pes_leves", "mira_firme"],
+				["tiro_perfurante", "granada"],
+				["bala_brasa", "bala_gelada", "bala_venenosa"],
+				["chumbo_grosso", "cortina_de_fumaca"],
+				["bala_dupla", "olho_mortal", "arco_voltaico"],
+				["bala_de_canhao", "bombardeio"]
+			]
+		},
+		{
 			"id": "arqueiro",
 			"items": ["#minecraft:enchantable/bow", "#minecraft:enchantable/crossbow", "minecraft:bow", "minecraft:crossbow"],
 			"bonusName": "de dano à distância",
@@ -122,6 +136,17 @@
 		}
 	],
 	"powers": [
+		{"id": "mao_ligeira", "name": "Mão ligeira", "description": "+5% de velocidade de recarga", "motion": "WIND", "effect": {"attribute": "ranged_weapon:haste", "operation": "add_multiplied_base", "amount": 0.05}},
+		{"id": "bala_brasa", "name": "Bala em brasa", "description": "Queima por 3 segundos", "motion": "FIRE", "trigger": "BURN", "amount": 3},
+		{"id": "bala_gelada", "name": "Bala gelada", "description": "Deixa o alvo lento por 2 segundos", "motion": "FROST", "trigger": "SLOW", "amount": 2},
+		{"id": "bala_venenosa", "name": "Bala venenosa", "description": "Envenena por 4 segundos", "motion": "BUBBLES", "trigger": "POISON", "amount": 4},
+		{"id": "bala_dupla", "name": "Bala dupla", "description": "15% de chance de uma segunda bala", "motion": "EDGE", "trigger": "DOUBLE_SHOT", "chance": 0.15},
+		{"id": "tiro_perfurante", "name": "Tiro perfurante", "description": "Atravessa vários alvos em linha", "motion": "EDGE", "spell": "servidorsurvival:tiro_perfurante"},
+		{"id": "granada", "name": "Granada", "description": "Explode e deixa em chamas", "motion": "FIRE", "spell": "servidorsurvival:granada"},
+		{"id": "chumbo_grosso", "name": "Chumbo grosso", "description": "Sete balas abertas em leque", "motion": "WEIGHT", "spell": "servidorsurvival:chumbo_grosso"},
+		{"id": "cortina_de_fumaca", "name": "Cortina de fumaça", "description": "Cega e enfraquece quem estiver nela", "motion": "SHADOW", "spell": "servidorsurvival:cortina_de_fumaca"},
+		{"id": "bala_de_canhao", "name": "Bala de canhão", "description": "Uma explosão que joga longe", "motion": "WEIGHT", "spell": "servidorsurvival:bala_de_canhao"},
+		{"id": "bombardeio", "name": "Bombardeio", "description": "Balas de canhão caem em uma área", "motion": "FIRE", "spell": "servidorsurvival:bombardeio"},
 		{"id": "mao_leve", "name": "Mão leve", "description": "+5% de velocidade de ataque", "motion": "WIND", "effect": {"attribute": "minecraft:attack_speed", "operation": "add_multiplied_total", "amount": 0.05}},
 		{"id": "mao_pesada", "name": "Mão pesada", "description": "Cada golpe empurra mais longe", "motion": "WEIGHT", "effect": {"attribute": "minecraft:attack_knockback", "operation": "add_value", "amount": 0.6}},
 		{"id": "mao_firme", "name": "Mão firme", "description": "10% de chance de dano 50% maior", "motion": "EDGE", "trigger": "CRITICAL", "chance": 0.1, "amount": 0.5},

@@ -3,6 +3,7 @@ package dev.servidorsurvival.forge;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.config.ForgeRules;
 import dev.servidorsurvival.config.ForgeRules.Trigger;
+import dev.servidorsurvival.firearm.FirearmItem;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -209,7 +210,12 @@ public final class ForgeCombat {
 				echo.arrow().setOwner(player);
 				echo.arrow().shoot(look.x, look.y, look.z, (float) echo.speed(), 0);
 				player.level().addFreshEntity(echo.arrow());
-				player.level().playSound(null, player.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.8f, 1.3f);
+
+				if (echo.arrow().getWeaponItem() != null && echo.arrow().getWeaponItem().getItem() instanceof FirearmItem gun) {
+					gun.playShot(player.level(), player, 0.6f);
+				} else {
+					player.level().playSound(null, player.blockPosition(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.8f, 1.3f);
+				}
 			}
 		}
 	}
