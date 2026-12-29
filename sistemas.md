@@ -20,6 +20,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Coração**: só pode ser atacado no horário de guerra, sábado e domingo das 19h às 22h, a partir da semana 3. Se cair, o clã acaba e o atacante leva 50% do cofre. O coração pode ser quebrado mesmo dentro de um terreno protegido.
 - **Limite de terreno**: cada jogador tem 25 áreas de 16 x 16 blocos. Com o coração do clã no mundo, cada membro ganha mais 15 por nível do coração, até 100 no nível 5.
 - **Acima do limite**: vale para quem sai do clã ou perde o coração. O terreno continua protegido, mas o dono quase não consegue usá-lo até liberar o excesso. O jogo avisa quantas áreas faltam. Recolher o coração para mudá-lo de lugar também corta o limite na hora.
+- **Máquinas do Create**: não quebram, não colocam e não puxam blocos em terreno protegido, a não ser que venham de um terreno do mesmo dono. Vale para broca, serra, mão mecânica, colheitadeira, arado, rolo, dispensador móvel, cano, polia de mangueira, canhão de esquemas e estruturas móveis. Na estrutura móvel conta o lugar onde ela foi montada, e o que ela soltaria em terreno alheio cai como item.
 - **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
@@ -104,6 +105,8 @@ O limite de quem joga solo é o `maxPlayerClaims` de `config/openpartiesandclaim
 
 ## Limites conhecidos
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
+- Máquina do Create fora de qualquer terreno não mexe no terreno protegido nem quando é do próprio dono: ela precisa estar dentro dele. Entre terrenos de dois membros do mesmo clã ela também para, porque a regra olha o dono do terreno.
+- Braço mecânico e funil do Create podem tirar itens de um baú protegido que fique encostado na divisa.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.
 - Com um só atacante, o coração de nível 1 leva cerca de 5 minutos para cair (100 golpes, um a cada 3 s).

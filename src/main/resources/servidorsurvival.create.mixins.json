@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"package": "dev.servidorsurvival.mixin.create",
+	"plugin": "dev.servidorsurvival.compat.create.CreateMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockBreakingKineticBlockEntityMixin",
+		"ContraptionAssemblyMixin",
+		"ContraptionMixin",
+		"DeployerBlockEntityMixin",
+		"DeployerMovementBehaviourMixin",
+		"DropperMovementBehaviourMixin",
+		"HosePulleyMixin",
+		"MovementBehavioursMixin",
+		"OpenEndedPipeMixin",
+		"RollerMovementBehaviourMixin",
+		"SawBlockEntityMixin",
+		"SawMovementBehaviourMixin",
+		"SchematicannonBlockEntityMixin",
+		"TreeAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

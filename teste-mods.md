@@ -17,6 +17,7 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | Better Combat | 3.2.2 | Carrega no servidor e no cliente, falta testar em combate |
 | Simple Voice Chat | 2.6.28 (beta) | Jogador conecta à voz, falta testar o áudio |
 | EasyAuth | 3.5.3 | Aceita nome sem conta, exige conta para nome original, `/login` funciona |
+| Create Fly | 6.0.9-3 (beta) | Máquinas funcionam no servidor e aparecem certas no cliente |
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
 | BlueMap | 5.30 | Mapa das três dimensões em http://127.0.0.1:8100 |
@@ -57,7 +58,7 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 20 mods por link oficial e o nosso jar. O Particle Rain vai só para os jogadores. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 21 mods por link oficial e o nosso jar. O Particle Rain vai só para os jogadores. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
@@ -72,6 +73,8 @@ Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 
 ## Atenção
+- O Create Fly é o Create para Fabric na 26.2. O Create Aeronautics não tem versão para a 26.2: o oficial só existe na 1.21.1 com NeoForge.
+- O Open Parties and Claims 0.34.1 traz desligada a proteção contra o Create. Quem protege os terrenos é o nosso mod (`compat/MachineClaims`), então não use o Create com uma versão do nosso mod sem essa proteção. Ao atualizar o Create, confira se o jogo abre: se um ponto da proteção não encaixar, ele para na abertura em vez de ficar desprotegido.
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
 - Quem não tem conta precisa usar um nome que não pertença a uma conta original. Se pertencer, o jogo só mostra "Disconnected" ou sessão inválida.
 - O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.
