@@ -3,6 +3,7 @@
 	"package": "dev.servidorsurvival.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"KeepsakeCasketMixin",
 		"PlayerListAccessor",
 		"ServerPlayerMixin"
 	],

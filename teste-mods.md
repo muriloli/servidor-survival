@@ -19,12 +19,13 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | EasyAuth | 3.5.3 | Aceita nome sem conta, exige conta para nome original, `/login` funciona |
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
+| The Twilight Forest | 4.10.854 | Portal, trava da semana, chefes, saque, mapa e terreno protegido, com cliente real |
 | BlueMap | 5.30 | Mapa das três dimensões em http://127.0.0.1:8100 |
 
 Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
 
 ## Falta testar
-- The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
+- The Twilight Forest com jogadores: lutas completas com os chefes, principalmente Lich e Hydra, e o reforço de vida com mais de uma pessoa.
 - Com uma pessoa jogando: lançar magias, animações de combate, áudio da voz e telas dos outros mods.
 - Importar o `.mrpack` no Modrinth App.
 - Memória com jogadores. Sem ninguém online, o processo usou 2,4 GB.
@@ -43,6 +44,11 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/openpartiesandclaims-server.toml` | `break$servidorsurvival:clan_heart` em `forcedBlockProtectionExceptionList` | Permite atacar o coração dentro de um terreno protegido |
 | `config/voicechat/voicechat-server.properties` | `bind_address=127.0.0.1` | Sem isso, a voz abriu em todas as redes, apesar do `server-ip` |
 | `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
+| `config/twilightforest-common.toml` | `destructivePortalLightning = false` | O raio que abre o portal não queima a base |
+| `config/twilightforest-common.toml` | `multiplayerFightAdjuster = "MORE_LOOT_AND_HEALTH"` | Chefes com mais vida e mais saque quando há vários jogadores |
+| `config/twilightforest-common.toml` | `miningCoreRange`, `transformationCoreRange` e `sortingCoreRange` em 0 | Essas árvores puxam minério, trocam o bioma e movem itens entre baús sem olhar de quem é o terreno |
+| `config/twilightforest-server.toml` | Desmontar só receitas do jogo e do Twilight, sem trocar ingredientes | Impede ganhar material caro desmontando itens dos outros mods |
+| `config/bluemap/maps/world_twilight_forest.conf` e `config/bluemap/packs/twilight-cores` | Mapa da dimensão e cor das plantas | Sem as cores, as folhas aparecem cinzas |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
 ## Teste com o nosso mod
@@ -69,7 +75,9 @@ O ImmersiveVFX 2.4.0 é opcional e também precisa ser baixado à mão, só para
 
 Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant Horizons, sem Sodium, sem ImmersiveVFX e sem nenhum dos três. O jogo abriu e desenhou o mundo em todos os casos.
 
-O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
+O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge, nem copiado, porque a arte e os sons têm todos os direitos reservados. Cada jogador baixa o arquivo na [página oficial](https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/10175134) e coloca na pasta `mods`. A versão testada está em `manuais`, no `mods.json`, e os scripts avisam se ela faltar.
+
+O Create precisa estar nos dois lados ou em nenhum. Com ele só no cliente, o jogador cai com "Failed to decode packet set_entity_data" perto de criaturas do Twilight.
 
 ## Atenção
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.

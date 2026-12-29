@@ -42,5 +42,4 @@ Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercad
 ## Próximos passos
 1. Jogar com os amigos e ajustar os números nos arquivos de configuração.
 2. Decidir se o coração pode ficar cercado de blocos dentro de um terreno protegido.
-3. Testar o Twilight Forest com os outros mods. Ele precisa ser baixado à mão.
-4. Escolher o próximo sistema entre as ideias de `ideias-servidor.md`.
+3. Escolher o próximo sistema entre as ideias de `ideias-servidor.md`.

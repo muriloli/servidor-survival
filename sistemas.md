@@ -62,6 +62,15 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Onde fica**: a tradução está em `VfxAdapter.java` e `VfxTranslator.java`. As trocas ficam em `trocas.txt`, e o que foi desligado, em `desligados.txt`. O que a 26.2 não tem está em `client/vfx`. `src/assinaturas` só serve para compilar e não vai para o jar.
 - **Atualizar o Fabric Loader, o Sodium ou o Distant Horizons**: abrir o jogo com o ImmersiveVFX antes de distribuir. A tradução usa uma parte interna do Fabric, as sombras usam partes internas do Sodium, e a luz distante, do Distant Horizons.
 
+## Twilight Forest
+- **Entrada**: abre na semana 4. Antes disso o portal pode ser montado, mas quem entra vê "Esta dimensão abre na semana 4" e não passa. Administradores passam.
+- **Portal**: poça de água de pelo menos 2 x 2 na superfície, com um bloco de profundidade, chão sólido e flores em volta. Jogar um diamante na água.
+- **Chefes**: recebem o reforço da semana 4, de 45% de vida e 30% de dano. Com mais jogadores por perto, ganham mais vida e dão mais saque. O saque fica em um baú e inclui equipamentos de Wizards, Paladins, Rogues e Archers.
+- **Forja**: os monstros da dimensão podem soltar o núcleo épico. Espadas, machados e arcos do Twilight contam como armas comuns. A bola com corrente e os cetros ficam de fora.
+- **Terreno protegido**: os itens do Twilight não funcionam dentro nem ao lado do terreno de outra pessoa.
+- **Morte**: os amuletos e o caixão guardam só os 36 espaços do jogo e o que está vestido. O que está nos espaços extras da mochila cai no chão.
+- **Mapa**: a dimensão entra em `dimensions`, no `map.json`, como `"world_twilight_forest": "twilightforest:twilight_forest"`.
+
 ## Administração
 | Comando | Efeito |
 |---|---|

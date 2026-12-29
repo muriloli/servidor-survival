@@ -43,3 +43,6 @@ try {
 }
 
 Write-Output "Modpack gerado: $destino"
+foreach ($mod in $Manifesto.manuais | Where-Object lado -ne 'servidor') {
+    Write-Warning "Cada jogador precisa baixar $($mod.arquivo) em $($mod.pagina) e colocar na pasta mods."
+}
