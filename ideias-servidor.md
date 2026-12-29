@@ -71,6 +71,46 @@ O que já foi feito está em `sistemas.md`.
 ### Recompensa por cabeça (gostei, ainda vou pensar melhor)
 - Um jogador paga uma recompensa, e quem derrotar o alvo recebe.
 
+### Lobby
+- O jogador novo nasce em um lobby, e não direto no mundo.
+- É uma dimensão separada.
+- `/lobby` leva o jogador para lá quando ele quiser. `/sair` devolve para onde ele estava.
+- Tem placares grandes com os rankings, para todos acompanharem.
+- Visual aprovado como base em 29/12/2026: pátio no topo da montanha, muralha com três placares, pódio, livro no pedestal e portão. Exemplo em 3D: `prototipos/lobby/index.html`. Para usar as texturas do jogo e gerar o arquivo único `local/lobby.html`, rodar `extrair.py` e depois `juntar.py`, na mesma pasta.
+- A definir: bloqueios do `/lobby` (combate, guerra, relíquia) e quais rankings aparecem.
+
+### Chegada ao mundo
+- Ao sair do lobby pela primeira vez, cada jogador cai em um lugar sorteado dentro de um raio de 2000 blocos.
+- Amigos também caem separados, mesmo saindo do lobby juntos.
+- O lugar sorteado tem sempre uma vila a até uns 600 blocos. Uma seta no livro aponta para ela.
+- Proteção de novato: os monstros ignoram o jogador até ele terminar a missão 1, por no máximo 10 minutos.
+- Quem morre sem cama volta ao ponto onde caiu.
+
+### Abas do livro
+Ordem decidida em 29/12/2026. A aba fechada não aparece no livro, e a trava também vale no servidor.
+
+| Aba | O que abre |
+|---|---|
+| Quests (só a história) e Vídeo | Abertas desde o início |
+| Perfil | Missão 1: pegar 32 troncos |
+| Mapa | Marcar o renascimento em uma cama |
+| Árvore | Missão 2: vencer 10 monstros |
+| Quests diárias e semanais | Missão 3: falar com o NPC de uma vila |
+| Status | Missão 4: entregar 16 ferros |
+| Mercado | Missão 5: entregar 32 pães |
+| Classe | Nível 10 |
+| Forja | Primeiro núcleo, já no nível 10 |
+| Clã | Convite de um clã ou nível 25 |
+
+### NPC de quests nas vilas
+- Para pegar as quests diárias e semanais, o jogador procura uma vila e conversa com um NPC próprio, que pode ser um aldeão específico ou um personagem nosso.
+- As quests da história ficam no livro desde o início. As diárias e semanais só aparecem nele depois da primeira conversa com o NPC.
+- Toda vila tem um NPC desses.
+- Depois de pegar as quests, o jogador acompanha o progresso pelo livro.
+- Para entregar, precisa voltar ao NPC.
+- Muda o que existe hoje: as quests chegam sozinhas, os itens são entregues pelo livro e a recompensa sai na hora em que o objetivo é cumprido.
+- A definir: aldeão ou personagem nosso, se a entrega vale em qualquer vila ou só na de origem, onde ficam as quests de clã, e o que acontece se a vila for destruída.
+
 ### Contratos entre jogadores
 - Um jogador cria uma quest e paga quem a cumprir.
 - O dinheiro é exigido e retido antes de a quest ser publicada.
