@@ -7,7 +7,7 @@ $arquivos = foreach ($mod in $Manifesto.mods | Where-Object lado -ne 'servidor')
     [ordered]@{
         path = "$(if ($mod.pasta) { $mod.pasta } else { 'mods' })/$($mod.arquivo)"
         hashes = [ordered]@{ sha1 = $mod.sha1; sha512 = $mod.sha512 }
-        env = [ordered]@{ client = 'required'; server = $(if ($mod.lado -eq 'cliente') { 'unsupported' } else { 'required' }) }
+        env = [ordered]@{ client = $(if ($mod.opcional) { 'optional' } else { 'required' }); server = $(if ($mod.lado -eq 'cliente') { 'unsupported' } else { 'required' }) }
         downloads = @($mod.url)
         fileSize = $mod.tamanho
     }

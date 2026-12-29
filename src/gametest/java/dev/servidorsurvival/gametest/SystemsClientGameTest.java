@@ -47,6 +47,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -319,10 +320,11 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		server.runOnServer(running -> tryNether(running));
 		context.waitTicks(5);
 		check(server.computeOnServer(running -> player(running).level().dimension()) == Level.OVERWORLD, "O Nether deveria estar fechado na semana 1");
-		check(zombieHealth() == 20, "Na semana 1 os monstros têm vida normal");
+		check(monsterHealth(EntityTypes.ZOMBIE) == 20, "Na semana 1 os monstros têm vida normal");
 
 		changeWeek(3);
-		check(zombieHealth() > 20, "Na semana 3 os monstros deveriam ter mais vida");
+		check(monsterHealth(EntityTypes.ZOMBIE) > 20, "Na semana 3 os monstros deveriam ter mais vida");
+		check(monsterHealth(EntityTypes.ENDER_DRAGON) == 200, "O dragão não recebe o bônus da semana");
 		server.runOnServer(running -> tryNether(running));
 		context.waitTicks(20);
 		check(server.computeOnServer(running -> player(running).level().dimension()) == Level.NETHER, "O Nether deveria estar aberto na semana 3");
@@ -382,15 +384,15 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 				Vec3.ZERO, 0, 0, TeleportTransition.DO_NOTHING));
 	}
 
-	private float zombieHealth() {
+	private float monsterHealth(EntityType<? extends LivingEntity> type) {
 		return server.computeOnServer(running -> {
 			ServerPlayer player = player(running);
-			LivingEntity zombie = EntityTypes.ZOMBIE.create(player.level(), EntitySpawnReason.COMMAND);
-			zombie.setPos(player.position().add(8, 0, 0));
-			player.level().addFreshEntity(zombie);
-			float health = zombie.getMaxHealth();
-			check(zombie.getHealth() == health, "O monstro deveria nascer com a vida cheia");
-			zombie.discard();
+			LivingEntity monster = type.create(player.level(), EntitySpawnReason.COMMAND);
+			monster.setPos(player.position().add(8, 0, 0));
+			player.level().addFreshEntity(monster);
+			float health = monster.getMaxHealth();
+			check(monster.getHealth() == health, "O monstro deveria nascer com a vida cheia");
+			monster.discard();
 			return health;
 		});
 	}

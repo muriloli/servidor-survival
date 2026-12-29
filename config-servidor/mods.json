@@ -24,6 +24,26 @@
 			"sha512": "c2b0d1080a55003d68649bfd8fc3f8f3cd99a1d48e8efc0750ae9d1d11c1d97fc18d3c5338dc1be19fa49296bb4998c3f5470d5ec73cbcb448f769f7ad56595f"
 		},
 		{
+			"nome": "armory",
+			"versao": "1.5.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "armory-fabric-1.5.3.003+26.2.jar",
+			"tamanho": 694516,
+			"url": "https://cdn.modrinth.com/data/PJvJUdGw/versions/z8StHIQZ/armory-fabric-1.5.3.003%2B26.2.jar",
+			"sha1": "9d5a81dd2480054585e7243ac83034d4b15706bf",
+			"sha512": "951f085582a54c6bf798f1842ed65168abf7d7da75922ee4637e386e030e67bbe3e51493aa1b23a14206444a247f84dcec33f424188dbbe6a85350718803de4c"
+		},
+		{
+			"nome": "arsenal",
+			"versao": "1.5.1+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "arsenal-fabric-1.5.1+26.2.jar",
+			"tamanho": 1209707,
+			"url": "https://cdn.modrinth.com/data/LiP9Q3KV/versions/RLUAJaXX/arsenal-fabric-1.5.1%2B26.2.jar",
+			"sha1": "0ccd2554865e006ad794d13298f18700be84f165",
+			"sha512": "ab89d211a4d88b49c2ce84b5308fbee7d81d31d1af9e0bbc095ef21b812f4e064ef3a57ad9061a305fd5786df7b8084de6f83cee8d55ccf9e4dc311226b99f70"
+		},
+		{
 			"nome": "better-combat",
 			"versao": "3.2.2+26.2-fabric",
 			"lado": "ambos",
@@ -32,6 +52,16 @@
 			"url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/enlZuzkJ/bettercombat-fabric-3.2.2%2B26.2.jar",
 			"sha1": "acd115d5a92ceee785f4d08d39d0a0374754e7e5",
 			"sha512": "057f7bbf52d87dc6ee41a8cf9d5a5634aafcff8b6fd94e4f797fb54c1926f90f027aede9800cc1ea0200d1c3e8a8e5da9f1368fb650ead2ef94ebf3336af61b7"
+		},
+		{
+			"nome": "better-village",
+			"versao": "4.0.1",
+			"lado": "servidor",
+			"arquivo": "bettervillage-fabric-26.2-4.0.1.jar",
+			"tamanho": 2273941,
+			"url": "https://cdn.modrinth.com/data/dGVX5JbJ/versions/rsWIgSts/bettervillage-fabric-26.2-4.0.1.jar",
+			"sha1": "587ec1b0cdcd6fcebb902af89593ff437e458bfe",
+			"sha512": "5ea3ce7aa2008e0647b827f1a8d530ce2b0d739baf766c3ecaeb960313d5988ef902e3bcfc433c459ee3a4767f14fd90b5474acc16cc40d400c8ced49d51d52c"
 		},
 		{
 			"nome": "bluemap",
@@ -64,6 +94,16 @@
 			"sha512": "b6c9b7dcf5775887d8416c7741372967a48bbad526ededd147e1814153893f8d9265d451023f543540719b6768a8c9d5ffba57abaccffb6fa12832a9bc5f9eb3"
 		},
 		{
+			"nome": "combat-roll",
+			"versao": "3.0.1+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "combat_roll-fabric-3.0.1+26.2.jar",
+			"tamanho": 203656,
+			"url": "https://cdn.modrinth.com/data/wGKYL7st/versions/kI7j1OlP/combat_roll-fabric-3.0.1%2B26.2.jar",
+			"sha1": "0eed2636e0b7d82e8c651bc7240f7bf00887fcc5",
+			"sha512": "563616598628a47cd2cedc6b26ffcc37c4bbd5ffc068c3e62281dc0ccd740967d869bc0e2014b6bb714df8512ef665b12dd78bfc2177d2c93ad071e35561bf38"
+		},
+		{
 			"nome": "easyauth",
 			"versao": "3.5.3",
 			"lado": "servidor",
@@ -72,6 +112,16 @@
 			"url": "https://cdn.modrinth.com/data/aZj58GfX/versions/du2qMOih/easyauth-mc26.2-3.5.3.jar",
 			"sha1": "17cf37ab5fac59174463e781bbf7e7292fe6677d",
 			"sha512": "ea68e36de2b217e1f2146c7191d4849f856719fae916d046a769d20b4fd1ddb8274da9975466a60fe16fc63c4ced899a3f014d6a1b430b47f50045abe6c218b8"
+		},
+		{
+			"nome": "ender-dragon-fight-remastered",
+			"versao": "5.0.2+mod",
+			"lado": "ambos",
+			"arquivo": "edf-remastered-5.0.2.jar",
+			"tamanho": 6841557,
+			"url": "https://cdn.modrinth.com/data/HQsBdHGd/versions/5OYoqItD/edf-remastered-5.0.2.jar",
+			"sha1": "01badac01410bca4624fed803d9c777a43162c3d",
+			"sha512": "4bb2774e373e9a6c744f9226c48a29e10a602a06a48bc739f6e703176833c75b7e35f4c5a59cf16a3c3598fed7800d782c93a19ff1be1cf628336e2fcc0e3bf4"
 		},
 		{
 			"nome": "fabric-api",
@@ -94,6 +144,16 @@
 			"sha512": "948b8d83de61a11aad2fc0bb0744a8b4848c9b2f0663c9aa015389d9560b3fa78518e609c44ec90278de0e159a92ebd721ccbdebb453aa455c353e5cd19413bf"
 		},
 		{
+			"nome": "library-ferret",
+			"versao": "5.0.1",
+			"lado": "ambos",
+			"arquivo": "libraryferret-fabric-26.2-5.0.1.jar",
+			"tamanho": 130740,
+			"url": "https://cdn.modrinth.com/data/DOB2l4oJ/versions/KIuYjLCA/libraryferret-fabric-26.2-5.0.1.jar",
+			"sha1": "eca88c2e9d8013df30e2d4af77bf0de6100e17bc",
+			"sha512": "df26733b9e841ca7db13774f30072ab4b8e9c174d7bc34df8e00affa780e5e024b8f6f00a2fa74e9af6f2146762488cc43fd0c5fd6535ee2e7ba04acaab804dd"
+		},
+		{
 			"nome": "luckperms",
 			"versao": "v5.5.85-fabric",
 			"lado": "servidor",
@@ -102,6 +162,26 @@
 			"url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/DzQPkkXY/LuckPerms-Fabric-5.5.85.jar",
 			"sha1": "b3398b22215bcec18813a5cf764b3a8c153fe8ba",
 			"sha512": "37de9e16272b6bbf82f422ddf012fa810d32c617c5621919157b662b4edfe956a870c5bc3ca4b05f32c90d7135f0ac2580ea16cd7c481c26a04778f639c3f89c"
+		},
+		{
+			"nome": "moogs-nether-structures",
+			"versao": "3.2.2",
+			"lado": "servidor",
+			"arquivo": "MoogsNetherStructures-universal-1.21-3.2.2.jar",
+			"tamanho": 5048651,
+			"url": "https://cdn.modrinth.com/data/nGUXvjTa/versions/5J0Tdae7/MoogsNetherStructures-universal-1.21-3.2.2.jar",
+			"sha1": "35759ad92b8536ea2bd44d38d2e54211daa3a813",
+			"sha512": "7c8c7beab425d283cd38c79810360bec8e70541ca8f89aab658e9ccbba4759520229a21e1da0aa384561ad150200c3863bd5d9c8c40ba00afb11e8fc7873001d"
+		},
+		{
+			"nome": "moogs-structure-lib",
+			"versao": "4.1.1-fabric-26.2",
+			"lado": "servidor",
+			"arquivo": "MoogsStructureLib-fabric-26.2-4.1.1.jar",
+			"tamanho": 1178873,
+			"url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/p0LK7R0q/MoogsStructureLib-fabric-26.2-4.1.1.jar",
+			"sha1": "c71390f2cd5c5f8149bed909b21de50422e06390",
+			"sha512": "721b654928bf9067bc481d794971bda5b927bb0511a4b8e59457d90cc99a6b7d2174826c934e9ee4a88d0fe60fae32c8542232c4e7726243cb279d41ba12822f"
 		},
 		{
 			"nome": "open-parties-and-claims",
@@ -174,6 +254,17 @@
 			"sha512": "5d620d92d322e6037d6a6b53a4d38c8a080144f0ecf59c981d4999f9d7a3e8d7296f3bc104b237f2a4a1dc1ccb327162b32fea73629eb97869d398f9d3afc1e6"
 		},
 		{
+			"nome": "shoulder-surfing-reloaded",
+			"versao": "26.2-5.4.1+fabric",
+			"lado": "cliente",
+			"opcional": true,
+			"arquivo": "ShoulderSurfing-Fabric-26.2-5.4.1.jar",
+			"tamanho": 399945,
+			"url": "https://cdn.modrinth.com/data/kepjj2sy/versions/9cdM9pcl/ShoulderSurfing-Fabric-26.2-5.4.1.jar",
+			"sha1": "8df8e1b30bca0ac224850abe822af70a7a2d330f",
+			"sha512": "3f26cae0b658c7bdb0e366ce038d207e504874b2cfb7b5842435333035ceb2c88a8f9ffff878ee264f9ac462767bc9860d5f574c30c6f4586cb2905cfcbfa418"
+		},
+		{
 			"nome": "simple-voice-chat",
 			"versao": "fabric-2.6.28+26.2",
 			"lado": "ambos",
@@ -202,6 +293,16 @@
 			"url": "https://cdn.modrinth.com/data/8ooWzSQP/versions/hZSvBdgk/spell_power-fabric-1.6.2%2B26.2.jar",
 			"sha1": "a4a6fb18b2434f2c3f97ca9c73831a2af5741759",
 			"sha512": "2ca6520778940efa948a66e2630c564dfa67dae666546cf32c9ec5bc5889081dab20bba3d453846b7fff11606b3cf9b0ef1e3a4014b51049bb8049ef27f75c0b"
+		},
+		{
+			"nome": "structory",
+			"versao": "1.3.17",
+			"lado": "servidor",
+			"arquivo": "Structory_26.2_v1.3.7.jar",
+			"tamanho": 1261346,
+			"url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/TUbwu7eG/Structory_26.2_v1.3.7.jar",
+			"sha1": "8a9a1a1b3f74398310420b6fbe2c26ef142bed42",
+			"sha512": "4178a15f32f6ed3d59a7eb2222a8e3f539efd7b54d8ffb790cbf1dfe5c54c6ce6ec33220e148424109c6360c4c6f081b9fbebfe74745fe3c8f05619a06ccb9ec"
 		},
 		{
 			"nome": "structure-pool-api",

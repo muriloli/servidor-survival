@@ -29,6 +29,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Enemy;
 
 /** Semana da temporada: dimensões liberadas, força dos monstros e horário de guerra. */
@@ -166,8 +167,9 @@ public final class SeasonService {
 		return number;
 	}
 
+	/** O dragão fica de fora: os ataques do Ender Dragon Fight Remastered só começam abaixo da vida máxima que o próprio mod define. */
 	private static void strengthen(Entity entity, ServerLevel level) {
-		if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity monster)) {
+		if (!(entity instanceof Enemy) || !(entity instanceof LivingEntity monster) || entity instanceof EnderDragon) {
 			return;
 		}
 

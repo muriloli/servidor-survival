@@ -23,6 +23,8 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
+- **Dragão**: não recebe o bônus da semana. A vida dele é a do Ender Dragon Fight Remastered, 500, e os ataques novos só começam abaixo desse valor.
+- **Warden**: não solta os itens de fim de jogo do Arsenal e do Armory, porque dá para encontrá-lo já na semana 1. Eles vêm do Wither, do dragão e das cidades do End.
 
 ## Nuvens e clima do céu
 - **Situação**: as nossas nuvens estão guardadas, para melhorar o visual mais tarde. Com o ImmersiveVFX, aparecem as dele. Sem ele, as do jogo. O clima do céu continua valendo para a chuva.

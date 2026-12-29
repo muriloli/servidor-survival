@@ -4,6 +4,7 @@ import dev.servidorsurvival.admin.AdminCommands;
 import dev.servidorsurvival.clan.ClanService;
 import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.compat.ClaimsCompat;
+import dev.servidorsurvival.compat.WardenLoot;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
@@ -48,6 +49,7 @@ public final class ServidorSurvival implements ModInitializer {
 		Requests.register();
 		ServerTasks.register();
 		ClaimsCompat.register();
+		WardenLoot.register();
 
 		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {

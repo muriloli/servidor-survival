@@ -20,8 +20,16 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
 | BlueMap | 5.30 | Mapa das três dimensões em http://127.0.0.1:8100 |
+| Arsenal | 1.5.1 | Arma na mão, golpe e saque. Falta testar as magias das armas |
+| Armory | 1.5.3.003 | Armadura no corpo e saque |
+| Combat Roll | 3.0.1 | Rola 3 blocos e respeita a recarga de 4 s |
+| Better Village | 4.0.1 | Vilas geradas. Só no servidor |
+| Moog's Nether Structures | 3.2.2 | Construções geradas. Só no servidor |
+| Structory | 1.3.17 | Construções geradas. Só no servidor |
+| Ender Dragon Fight Remastered | 5.0.2 | Ataques novos, fase furiosa e minichefe |
+| Shoulder Surfing Reloaded | 5.4.1 | Câmera, golpe e rolamento. Opcional, só no cliente |
 
-Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171 e Forge Config API Port 26.2.1.
+Dependências: Spell Engine 1.10.9, Spell Power 1.6.2, Runes 1.3.2, Trinkets 4.1.1, Structure Pool API 1.3.0, Armor Model API 1.1.2, Ranged Weapon API 4.0.0, Bundle API 4.0.0, Player Animation Library 1.3.1 (beta), Cloth Config 26.2.171, Forge Config API Port 26.2.1, Library Ferret 5.0.1 e Moog's Structure Lib 4.1.1.
 
 ## Falta testar
 - The Twilight Forest: baixar `twilightforest-fabric-26.2.0-4.10.854.jar` na página oficial do CurseForge e colocar em `servidor-local/mods`.
@@ -45,6 +53,17 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/bluemap/webserver.conf` | `ip: "127.0.0.1"` | Só este PC acessa |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
 
+## Mods de RPG e construções
+Testados em 28 e 29/12/2026, em mundos separados, com o servidor e o modpack montados pelos nossos scripts.
+
+- **Ligar o servidor duas vezes depois de instalar.** Na primeira partida, o Spell Engine ainda não tem a lista de itens, e nada de Arsenal ou Armory cai.
+- **Library Ferret**: vai também no cliente. Sem ela, o jogador é recusado na entrada.
+- **Construções**: só aparecem em áreas ainda não exploradas. Instalar antes de criar o mundo da temporada.
+- **Fortaleza do Nether**: o Moog's troca a original por uma maior, também com blazes. Para voltar à original, usar `replace_nether_fortress: false` em `config/moogs_structures.json`.
+- **Teclas**: o Combat Roll usa R. O Shoulder Surfing usa o Alt esquerdo para a visão livre.
+- **Tempo de geração**, medido uma vez com outros jogos abertos: 2.304 chunks do mundo normal passaram de 36 s para 47 s, e 1.024 do Nether, de 15 s para 21 s.
+- **Falta testar**: com vários jogadores e junto com o Lithosphere.
+
 ## Teste com o nosso mod
 Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo passou:
 - Antes do `/login`, o servidor não entrega o perfil do jogador.
@@ -57,7 +76,7 @@ Servidor com todos os mods acima e dois clientes reais, sem conta original. Tudo
 - Backup restaurado em outra pasta, com o servidor ligando normalmente.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 20 mods por link oficial e o nosso jar. O Particle Rain vai só para os jogadores. EasyAuth, LuckPerms e BlueMap ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 26 mods por link oficial e o nosso jar. O Particle Rain e o Shoulder Surfing vão só para os jogadores, e o segundo é marcado como opcional (`opcional` em `mods.json`). EasyAuth, LuckPerms, BlueMap e os mods de construções ficam só no servidor. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
