@@ -25,3 +25,6 @@ hs_err_*.log
 # Configuração pessoal e segredos
 .claude/settings.local.json
 .env
+
+# Imagens de referência de terceiros
+inspiracao-nuvens/

@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"package": "dev.servidorsurvival.client.mixin.compat",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CustomParticleMixin",
+		"DistantHorizonsClientMixin",
+		"ParticleSpawnerMixin",
+		"TextureUtilMixin",
+		"WindLinkCompatMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

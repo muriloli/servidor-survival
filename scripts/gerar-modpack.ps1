@@ -1,13 +1,13 @@
-﻿# Gera build/modpack/servidor-survival-<versao>.mrpack: links oficiais dos mods prontos e o jar do nosso mod.
+﻿# Gera build/modpack/servidor-survival-<versao>.mrpack: links oficiais dos mods prontos, o jar do nosso mod e o que está em config-cliente.
 . "$PSScriptRoot\comum.ps1"
 $jar = Get-JarDoMod
 $versao = $jar.BaseName -replace '^servidor-survival-', ''
 
-$arquivos = foreach ($mod in $Manifesto.mods | Where-Object lado -eq 'ambos') {
+$arquivos = foreach ($mod in $Manifesto.mods | Where-Object lado -ne 'servidor') {
     [ordered]@{
-        path = "mods/$($mod.arquivo)"
+        path = "$(if ($mod.pasta) { $mod.pasta } else { 'mods' })/$($mod.arquivo)"
         hashes = [ordered]@{ sha1 = $mod.sha1; sha512 = $mod.sha512 }
-        env = [ordered]@{ client = 'required'; server = 'required' }
+        env = [ordered]@{ client = 'required'; server = $(if ($mod.lado -eq 'cliente') { 'unsupported' } else { 'required' }) }
         downloads = @($mod.url)
         fileSize = $mod.tamanho
     }
@@ -33,6 +33,11 @@ try {
     $escritor.Write($indice)
     $escritor.Dispose()
     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $jar.FullName, "overrides/mods/$($jar.Name)") | Out-Null
+    $origem = Join-Path $Raiz 'config-cliente'
+    foreach ($arquivo in Get-ChildItem $origem -Recurse -File) {
+        $relativo = $arquivo.FullName.Substring($origem.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $arquivo.FullName, "client-overrides/$relativo") | Out-Null
+    }
 } finally {
     $zip.Dispose()
 }

@@ -144,6 +144,16 @@
 			"sha512": "237dc9e2cbcb28c4a1b02a73a14afd5b062ec23dce486b18d3f391d3cbc2cc9e760cff226efef1a267b6cc5f4b2c1ced3276c3912a1bd3e8d78e36eb540f8dca"
 		},
 		{
+			"nome": "particle-rain",
+			"versao": "4.0.5+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "particlerain-4.0.5+26.2-fabric.jar",
+			"tamanho": 631431,
+			"url": "https://cdn.modrinth.com/data/nrikgvxm/versions/R0z0V9BZ/particlerain-4.0.5%2B26.2-fabric.jar",
+			"sha1": "8111b73619d732ed7ae1655e028a2a426ea1a03c",
+			"sha512": "e91ce8740462739128134b7a70a4b29f34eae0a3ace334a4829e99f493ac925f8880390e1eaeba13e4226379805ebc7828a149fd45d3ad02c5268479ace70d1c"
+		},
+		{
 			"nome": "player-animation-library",
 			"versao": "1.3.1+mc.26.x",
 			"lado": "ambos",
