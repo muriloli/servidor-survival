@@ -6,7 +6,7 @@ import dev.servidorsurvival.client.map.MapAtlas;
 import dev.servidorsurvival.client.map.Place;
 import dev.servidorsurvival.client.map.Surveyor;
 import dev.servidorsurvival.client.screen.MapScreen;
-import dev.servidorsurvival.client.screen.ProfileScreen;
+import dev.servidorsurvival.client.screen.BookScreen;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.network.ServerPayloads;
 import java.util.ArrayList;
@@ -71,7 +71,7 @@ public final class MapClientGameTest implements FabricClientGameTest {
 		waitMillis(600);
 		context.waitTicks(2);
 		context.getInput().pressKey(InputConstants.KEY_R);
-		context.waitForScreen(ProfileScreen.class);
+		context.waitFor(client -> client.gui.screen() instanceof BookScreen && !(client.gui.screen() instanceof MapScreen));
 		context.getInput().pressKey(InputConstants.KEY_M);
 		context.waitForScreen(MapScreen.class);
 		context.getInput().pressKey(InputConstants.KEY_ESCAPE);
