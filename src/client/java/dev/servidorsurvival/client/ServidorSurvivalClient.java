@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.client.aura.ForgeStage;
 import dev.servidorsurvival.client.aura.HandAuras;
+import dev.servidorsurvival.client.bag.BagScreen;
 import dev.servidorsurvival.client.book.BookArt;
 import dev.servidorsurvival.client.book.PagePress;
 import dev.servidorsurvival.client.cloud.VolumetricClouds;
@@ -47,6 +48,7 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		FirearmMotion.register();
 		HandAuras.register();
 		ForgeStage.register();
+		BagScreen.register();
 		ForgeTooltip.register();
 		PagePress.register();
 		ClosingBook.register();

@@ -111,6 +111,7 @@ Servidor e cliente separados, montados a partir do `.mrpack`, com todos os mods.
 | Living Wind: Client Edition 1.5.1 | Entra sem erro. O vento é calculado em cada cliente, e não há itens nem blocos novos. A edição completa mexe no servidor e não foi testada |
 | Touch'n Motion 1.0.5, com EMF, ETF e FA+Player | O personagem estica o braço e se inclina para puxar a alavanca. O golpe do Better Combat e a pose do cajado continuam certos |
 | Grassier Grass 1.4.5 | Grama 3D no estilo segmentado. Na planície, a cor média fica quase igual à do bloco, com o brilho em 0,95, e acompanha o tom da floresta e da savana. Entrou no lugar do KJ Foliage em 28/12/2026, que puxava para o amarelo e o marrom |
+| Mochila, com EMF, ETF e FA+Player | O pacote refaz os braços depois do jogo, então a pose de segurar a fabricação é reaplicada pelo gancho do EMF (`ResourcePackPose`). Testar a mochila sempre com o FA+Player ligado |
 | ImmersiveVFX 2.4.0 | **Não abre.** Só existe para 26.3. Forçado na 26.2, trava ao abrir |
 | Immersive Sounds 0.2 | **Não funciona e ficou fora do modpack.** Usa `time query daytime`, que não existe na 26.2, e nenhum som toca. O erro também impede o jogo de carregar a tag `minecraft:tick`, usada por outros datapacks |
 
@@ -118,6 +119,12 @@ Servidor e cliente separados, montados a partir do `.mrpack`, com todos os mods.
 - O ImmersiveVFX usa o pacote `com.mojang.renderpearl`, que não existe na 26.2. Não há configuração que resolva, e a licença "All Rights Reserved" não permite adaptar.
 - Em 27/12/2026, todos os mods do manifesto tinham versão para a 26.3.
 - Falta conferir com uma pessoa jogando: volume e qualidade dos sons, e o desempenho em partida longa.
+
+## Teste da mochila (28/12/2026)
+- Cliente com 37 mods do modpack, Trinkets, Better Combat, Spell Engine, Sodium e ImmediatelyFast entre eles: abrir, mover, dividir, juntar, vestir, fabricar, buscar receita, organizar, morrer e reabrir o mundo.
+- Cópia do servidor local, sem EasyAuth, BlueMap e Simple Voice Chat: entrar pela rede, mover itens nos espaços extras, sair, entrar de novo e organizar.
+- Ficaram fora do cliente nesse teste: Distant Horizons, Dynamic FPS e Simple Voice Chat.
+- Tamanhos conferidos por foto: 854 x 480, 1366 x 650, 1366 x 768, 1920 x 1080 e 2560 x 1440.
 
 ## Desempenho
 Medido em 27/12/2026 neste PC, em 1080p, com dois jogos abertos e um medido por vez. A diferença entre as colunas vale mais que o número em si, que muda em outro PC.

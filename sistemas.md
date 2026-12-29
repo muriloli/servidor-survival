@@ -7,6 +7,8 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - Tecla **M** abre o livro direto no Mapa, e M de novo fecha. Depois do mapa, o R volta ao capítulo de antes dele. As duas teclas podem ser trocadas nos controles do jogo. No chat de voz, silenciar o microfone passa de M para **J**, a não ser que o jogador já tenha escolhido outra tecla.
 - Mapa: arrastar move, a roda aproxima, o botão direito anota um lugar com nome e desenho, e um clique na anotação muda ou apaga. Clicar na rosa dos ventos volta para onde você está.
 - Vídeo, no livro: quatro níveis de gráficos, do Leve ao Máximo, e um botão para cada efeito. Muda com o jogo aberto e só no computador de quem mexeu.
+- Tecla **E** abre a mochila, que ocupa a tela toda no lugar do inventário do jogo. São 121 espaços: 9 da barra e 112 da mochila, em 4 páginas. A roda do mouse, as setas brancas e PageUp e PageDown passam as páginas, e os ícones de cima (ou A e D) filtram por categoria.
+- Na mochila, **H** mostra todos os comandos, **O** organiza por categoria sem mexer na barra e **T** busca uma receita. O livro verde abre as receitas de 2 por 2. A seta ao lado do capacete mostra os espaços do Trinkets. Arrastar no fundo gira o personagem, que segura o que está nos espaços de fabricação e depois o item pronto.
 - Nível e moedas aparecem sempre à direita da hotbar.
 - Forja: a página do livro leva até ela. Arrastar a arma e o núcleo da barra (ou clicar neles), escolher um poder e bater três vezes.
 - Clã: `/cla criar <sigla> <nome>`, `convidar`, `aceitar`, `sair`, `expulsar`, `oficial`, `lider`, `depositar`, `sacar`, `desfazer confirmar`, `coracao colocar`, `coracao remover` e `coracao evoluir`.
@@ -19,6 +21,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 
 ## Regras em vigor
 - **Mercado**: venda por moedas ou troca por item, taxa de 5%, prazo de 72 h. Item vencido, cancelado ou sem espaço no inventário vai para as entregas.
+- **Mochila**: os 85 espaços extras ficam no próprio inventário do jogador, salvos com ele. O que é coletado enche primeiro os espaços do jogo e depois os extras. Ao morrer, tudo cai no chão, a não ser com `keep_inventory`. Quests, contratos e trocas contam e gastam o que está nos extras. No criativo vale a tela do jogo.
 - **XP**: só vem de quests. Matar, minerar e entregar itens são objetivos.
 - **Clã**: 20% do XP da quest vai para os outros membros ativos.
 - **Cofre**: durante a guerra só aceita depósitos, para não ser esvaziado antes de o coração cair.
@@ -238,6 +241,10 @@ São quatro conjuntos de quatro peças. Os três primeiros têm a mesma defesa d
 - Temporada nova: o banco fica dentro da pasta do mundo, então um mundo novo zera tudo. Fazer backup antes.
 
 ## Limites conhecidos
+- Baú, bancada, fornalha e as outras telas do jogo mostram só os 36 espaços de sempre. Para guardar em um baú o que está nos extras, é preciso trazer antes para a primeira página ou para a barra.
+- Na aba de venda do mercado também só aparecem os 36 espaços do jogo.
+- Voltar a uma versão do mod sem a mochila apaga o que estiver nos espaços extras. Esvaziar as páginas 2, 3 e 4 antes, ou restaurar um backup.
+- O cliente e o servidor precisam da mesma versão do mod, porque a mochila mudou as mensagens entre eles.
 - O núcleo épico depende do Twilight Forest para cair de monstros comuns. Sem ele, só de guardião ancião e evocador.
 - Livros e pergaminhos de magia que já existiam continuam no inventário, sem efeito. No criativo eles ainda aparecem na lista de itens.
 - Com o Lithosphere, não usar `/locate biome`: a busca passa de 60 s e o servidor cai. Procurar um monumento parou o servidor por 5 a 29 s, e o mapa do oceano vendido pelo cartógrafo usa a mesma busca.

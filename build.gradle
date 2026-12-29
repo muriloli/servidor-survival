@@ -61,6 +61,8 @@ dependencies {
 	clientCompileOnly "maven.modrinth:Iawrz1d2:${project.rustling_leaves_version_id}"
 	clientCompileOnly "maven.modrinth:sphlKNbh:${project.living_wind_version_id}"
 	clientCompileOnly "maven.modrinth:ohNO6lps:${project.forge_config_version_id}"
+	clientCompileOnly "maven.modrinth:4I1XuqiY:${project.entity_model_version_id}"
+	clientCompileOnly "maven.modrinth:BVzZfTc1:${project.entity_texture_version_id}"
 	clientCompileOnly "com.electronwill.night-config:core:${project.night_config_version}"
 	clientCompileOnly fileTree('mods-adaptados') { include '*.jar' }
 	clientCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"

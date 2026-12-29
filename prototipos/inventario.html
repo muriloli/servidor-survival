@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mochila do survival</title>
+<meta name="claude:search" content="Protótipo jogável de uma tela de inventário para um servidor survival de blocos. A mochila tem quatro páginas que deslizam na horizontal. A pessoa pega, divide e junta pilhas como no jogo, fabrica com livro de receitas, usa bolsas, veste armadura e acessórios. O personagem 3D segura os ingredientes e depois o item fabricado. Grade à esquerda, personagem grande à direita sobre a visão do jogador, escura e embaçada, painéis translúcidos em verde e cobre. Também: inventário de RPG de aventura, menu de mochila.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0d1a18;--solid:#0c1816;--glass:#0a1614ad;--slot:#060d0bd9;--slot2:#33433fd0;--line:#f8f2e02b;--ink:#f8f2e0;--soft:#c9d3c8;--copper:#f3a06a;
+--bar:60px;--edge:3.6vw;--peek:2.6vw;--head:calc(var(--s)*.95 + 18px);--gap:calc(var(--s)*.16);
+--s:clamp(40px,min(calc(5.1vw - 8px),calc((100vh - 330px)/5.4)),88px);
+--pack:calc(var(--head) + 32px + var(--s)*4 + var(--gap)*3 + (var(--s)*7 - var(--gap)*2)/9);--top:calc(var(--bar) + (100vh - var(--bar) - var(--pack))/2)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#355f5c;color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+h1,h2{margin:0;font-family:"Pixelify Sans",Rubik,monospace;font-weight:600;line-height:1.05}
+#world{position:fixed;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(6px) brightness(.6)}
+#hero{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+#hero:active{cursor:grabbing}
+main{position:relative;height:100%;pointer-events:none}
+main button{pointer-events:auto}
+header{position:absolute;inset:0 0 auto;height:var(--bar);padding:0 var(--edge);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:var(--glass)}
+h1{font-size:34px}
+#life{display:grid;gap:3px}
+#life div{display:flex;gap:1px}
+#life img{width:20px;height:20px;image-rendering:pixelated}
+#top{text-align:right;font-weight:500;white-space:nowrap}
+#top span{margin-left:18px;color:var(--copper)}
+#pack{position:absolute;left:var(--edge);top:var(--bar);bottom:0;width:calc(var(--s)*7 + var(--gap)*6);display:flex;flex-direction:column;justify-content:center;gap:14px}
+#tabs{display:grid;grid-template-columns:repeat(7,var(--s));gap:var(--gap);align-items:end;height:var(--head);border-bottom:1px solid #f8f2e059}
+.tab{position:relative;display:grid;place-items:center;height:calc(var(--s)*.66);padding-bottom:calc(var(--s)*.1)}
+.tab svg{width:calc(var(--s)*.46);height:calc(var(--s)*.46);overflow:visible;fill:#d5d3c5;filter:drop-shadow(0 1px 2px #000c)}
+.tab:hover svg{fill:#fff}
+.tab[aria-selected=true] svg{width:calc(var(--s)*.54);height:calc(var(--s)*.54);fill:#fff}
+.tab span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-weight:500;font-size:clamp(15px,calc(var(--s)*.25),21px);line-height:1.2;white-space:nowrap;text-shadow:0 1px 3px #000c}
+.tab[aria-selected=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#fff}
+#janela{position:relative;display:flow-root}
+#grid{overflow:clip;padding:10px var(--peek);margin:-10px calc(var(--peek)*-1);-webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--peek),#000 calc(100% - var(--peek)),#0000);mask-image:linear-gradient(90deg,#0000,#000 var(--peek),#000 calc(100% - var(--peek)),#0000)}
+.seta{position:absolute;top:0;bottom:0;width:var(--peek);display:grid;place-items:center}
+#volta{right:100%}
+#passa{left:100%}
+.seta svg{height:calc(var(--s)*.74);fill:#fff;filter:drop-shadow(0 0 4px #000a)}
+#passa svg{transform:scaleX(-1)}
+.seta:hover svg{height:calc(var(--s)*.84)}
+#faixa{display:flex;gap:var(--gap);transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+.folha{flex:0 0 100%;display:grid;grid-template-columns:repeat(7,var(--s));grid-auto-rows:var(--s);gap:var(--gap)}
+#grid .slot{touch-action:pan-y}
+#barra{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--gap);margin-top:4px}
+.slot{position:relative;background:var(--slot);display:grid;place-items:center;user-select:none}
+#barra .slot{aspect-ratio:1}
+.slot img{position:relative;width:78%;height:78%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.slot b,.rec b,.in b,#hudbar b,#ghost b{position:absolute;left:5px;bottom:2px;font-weight:500;font-size:clamp(13px,calc(var(--s)*.22),18px);line-height:1.1;text-shadow:0 1px 2px #000,0 0 3px #000}
+.slot b::before,.rec b::before,.in b::before,#hudbar b::before,#ghost b::before{content:"x"}
+.rec b,.in b,#hudbar b{font-size:13px}
+#barra b{font-size:clamp(13px,calc(var(--s)*.18),16px)}
+#abre{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--slot)}
+#abre:hover{background:var(--slot2)}
+#abre[aria-expanded=true]{background:#f8f2e04d}
+#abre:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+#abre img{width:70%;height:70%;image-rendering:pixelated}
+#mais{width:calc(var(--e)*.62);justify-self:end;display:grid;place-items:center;background:var(--slot)}
+#mais:hover{background:var(--slot2)}
+#mais:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+#mais svg{height:34%;fill:var(--ink)}
+#mais[aria-expanded=true] svg{transform:scaleX(-1)}
+.slot.ghost img{opacity:.25;filter:grayscale(1)}
+.slot:disabled{cursor:default;opacity:.5}
+.slot:focus{outline:0}
+.slot,.rec,.in span,#abre,#mais,#hudbar span{box-shadow:inset 0 0 0 2px #07110f66,inset 0 0 0 3px var(--line)}
+#info,#livro{box-shadow:inset 0 0 0 4px #07110f40,inset 0 0 0 5px var(--line)}
+.slot.on:not(:disabled),#livro .rec:hover{box-shadow:inset 0 0 0 2px #fff,0 0 9px #ffffff73}
+.tab:focus-visible,.seta:focus-visible,.act:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+#mid{position:absolute;left:calc(var(--edge)*2 + var(--s)*7 + var(--gap)*6);top:var(--top);bottom:calc(100vh - var(--top) - var(--pack));width:max(236px,calc(var(--s)*3 + var(--gap) + 52px));display:flex;flex-direction:column;gap:14px}
+#mid.lendo{bottom:16px;gap:10px}
+.act{display:flex;align-items:center;min-height:36px;text-align:left;font-weight:500;color:var(--copper)}
+.act:hover{color:var(--ink)}
+#info{flex:1 0 auto;width:max(100%,calc(77.2vw + 12vh - var(--edge)*2 - var(--s)*7 - var(--gap)*6));display:flex;flex-direction:column;align-items:flex-start;background:var(--glass);padding:16px 18px;overflow:hidden}
+#info h2{font-size:27px}
+#info p{margin:5px 0 0}
+#info .kind{color:var(--soft);font-size:15px;margin-top:3px}
+#info .stat{color:var(--copper);font-weight:500;margin-top:auto;padding-top:8px}
+#info dl{width:100%}
+#equip{--e:calc(var(--s)*.8);position:absolute;right:var(--edge);top:calc(50% + var(--bar)/2);transform:translateY(-50%);display:grid;grid-auto-rows:var(--e);grid-template-columns:var(--e);gap:var(--gap)}
+#extras{position:absolute;top:0;right:calc(100% + var(--gap));display:grid;grid-auto-rows:var(--e);grid-template-columns:var(--e);gap:var(--gap)}
+#say{position:fixed;left:var(--edge);bottom:24px;max-width:calc(100vw - 32px);padding:8px 14px;background:var(--solid);color:var(--copper);z-index:6;pointer-events:none}
+#say:empty{opacity:0}
+#ghost{position:fixed;left:-99px;width:calc(var(--s)*.74);height:calc(var(--s)*.74);pointer-events:none;transform:translate(-50%,-50%);z-index:9}
+#ghost img{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 #0006)}
+header,#pack,#mid,#equip,#ajuda{pointer-events:auto}
+.slot,.rec{touch-action:manipulation;-webkit-touch-callout:none}
+.slot u,#ghost u,.in u,#hudbar u{position:absolute;left:14%;right:14%;bottom:6px;height:5px;background:#061716;box-shadow:0 0 0 1px #061716}
+u::after{content:"";display:block;height:100%;width:var(--v);background:var(--c)}
+.slot em,#hudbar em{position:absolute;left:8px;top:8px;width:7px;height:7px;background:#c79bf0;box-shadow:0 0 0 2px #061716}
+.slot.paint{background:var(--slot2)}
+#state{display:flex;align-items:center;gap:20px}
+#life{flex:none}
+#effects{display:flex;gap:12px;font-size:14px;line-height:1.2}
+#effects span{display:grid;grid-template-columns:24px auto;column-gap:7px;align-items:center;white-space:nowrap}
+#effects img{width:24px;height:24px;grid-row:1/3;image-rendering:pixelated}
+#effects time{color:var(--soft);font-variant-numeric:tabular-nums}
+.enc{color:#d6b5f5}
+.in{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.in span{position:relative;width:42px;height:42px;background:var(--slot);display:grid;place-items:center}
+.in span.at{background:var(--copper)}
+.in img{width:30px;height:30px;image-rendering:pixelated}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0}
+dt{color:var(--soft)}dd{margin:0}
+#craft{--c:var(--s);display:flex;flex-direction:column;gap:14px;flex:none}
+#mesa{display:flex;align-items:center;justify-content:space-between}
+#cgrid{display:grid;grid-template-columns:repeat(2,var(--c));gap:var(--gap)}
+#mesa .slot{width:var(--c);height:var(--c)}
+#mesa svg{width:26px;flex:none;fill:var(--ink)}
+.chip{min-height:36px;padding:4px 10px;background:var(--slot);font-size:14px;white-space:nowrap}
+.chip:hover{background:var(--slot2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.chip:disabled{opacity:.4;cursor:default}
+#livro{background:var(--glass);padding:12px}
+#cab{display:flex;gap:6px;height:44px;margin-top:calc(var(--head) - 44px)}
+#busca{flex:1;width:0;height:44px;padding:0 12px;border:0;border-radius:0;background:#061716;color:var(--ink);font:16px Rubik,sans-serif}
+#busca:focus-visible,.chip:focus-visible,.rec:focus-visible,#rtabs button:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+#rtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
+#rtabs button{height:36px;display:grid;place-items:center;}
+#rtabs button:hover{background:var(--slot2)}
+#rtabs button[aria-pressed=true]{box-shadow:inset 0 -2px #fff}
+#rtabs button:not([aria-pressed=true]) img{opacity:.6}
+#rtabs img{width:24px;height:24px;image-rendering:pixelated}
+#receitas{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-content:start;min-height:calc((var(--s)*3 + var(--gap) + 12px)*.4 + 4px)}
+#receitas p{grid-column:1/-1;margin:4px 0;font-size:15px}
+.rec{position:relative;aspect-ratio:1;display:grid;place-items:center;background:var(--slot);}
+.rec img{width:70%;height:70%;object-fit:contain;image-rendering:pixelated}
+.rec.no img{opacity:.35;filter:grayscale(.7)}
+.rec.last{background:var(--slot2)}
+.rec i{position:absolute;right:5px;top:5px;width:6px;height:6px;background:var(--ink)}
+#vars{position:absolute;inset:0;background:var(--solid);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-content:start}
+#pag{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:14px;white-space:nowrap}
+#filtro{margin-left:auto}
+#antes svg,#depois svg{display:block;width:8px;fill:currentColor}
+#antes svg{transform:scaleX(-1)}
+@media(max-height:820px){
+.lendo #info{flex:1 1 0;padding:10px 16px}
+.lendo #info h2{font-size:22px}
+.lendo #info .text,.lendo #info .kind{display:none}
+}
+@media(min-width:1000px) and (max-height:720px){#mid{top:calc(var(--bar) + 14px)}#cab{margin-top:0}#mid:not(.lendo) #info{flex:none;margin-top:auto;min-height:calc(var(--pack) - var(--head) - 28px - var(--s)*2 - var(--gap))}}
+#ajuda{position:absolute;z-index:5;inset:calc(var(--bar) + 12px) var(--edge) auto;max-height:calc(100vh - var(--bar) - 88px);background:var(--solid);padding:24px 28px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+#ajuda>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;flex:1;align-content:start}
+#ajuda dl{align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:9px 14px}
+#ajuda dl:nth-child(2){grid-template-columns:auto 1fr}
+#ajuda h2{font:600 22px Rubik,sans-serif}
+#hud{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;justify-items:center;gap:10px}
+#hudbar{display:flex;gap:4px}
+#hudbar span{position:relative;width:52px;height:52px;background:var(--glass);display:grid;place-items:center}
+#hudbar img{width:38px;height:38px;image-rendering:pixelated}
+.closed main>:not(#stage){display:none!important}
+.closed #stage{visibility:hidden}
+.closed #hud{display:grid}
+.closed #world{filter:none}
+@media(min-width:1000px) and (max-width:1240px){.chip{padding:4px 7px;font-size:13px}#pag{font-size:13px}}
+@media(max-width:1599px){#effects span{font-size:0;column-gap:0;justify-items:center;grid-template-columns:auto}#effects img{grid-row:auto}#effects time{font-size:13px}}
+[hidden]{display:none!important}
+@media(max-width:999px){
+:root{--edge:16px;--peek:14px;--gap:4px;--s:calc((100vw - 32px - var(--gap)*6)/7)}
+body{overflow:auto}
+main{height:auto;display:flex;flex-direction:column;gap:14px;padding:0 16px 16px}
+header,#pack,#mid{position:relative;inset:auto;width:auto;height:auto}
+header{margin:0 -16px;padding:10px 16px;grid-template-columns:1fr auto;gap:4px 12px}
+h1{font-size:28px;grid-row:1}#life{grid-row:2}#life img{width:16px;height:16px}#top{grid-row:1/3;grid-column:2;display:grid;font-size:14px}#top span{margin:0}
+#stage{position:relative;height:44vh;min-height:320px;margin:0 -16px -14px;pointer-events:auto}
+#hero{position:absolute;touch-action:pan-y}
+#equip{right:16px;grid-auto-rows:46px;grid-template-columns:46px}
+.act{min-height:44px}
+#info{min-height:0;flex:none;width:100%}#info .stat{margin-top:4px;padding:0}
+#state{grid-row:2;flex-wrap:wrap;gap:8px 16px}#effects{gap:10px}
+#equip{grid-auto-rows:44px!important;grid-template-columns:44px!important;grid-auto-columns:44px;grid-auto-flow:column;grid-template-rows:repeat(5,44px);--e:44px;top:56px;transform:none}
+html,body{overflow-x:clip}
+#mid.lendo{bottom:auto}#craft{--c:60px}#cab{margin-top:0}#receitas{min-height:0}#mesa{justify-content:flex-start;gap:14px}
+#ajuda{position:fixed;inset:12px;max-height:none;padding:18px}#ajuda>div{grid-template-columns:1fr}
+#hudbar span{width:36px;height:36px}#hudbar img{width:26px;height:26px}
+#say{left:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<main>
+  <section id="stage" aria-label="Personagem">
+    <canvas id="hero" aria-label="Personagem com o equipamento atual. Arraste para girar."></canvas>
+    <div id="equip" aria-label="Equipamento"></div>
+  </section>
+  <header><div id="state"><div id="life"></div><div id="effects" aria-label="Efeitos ativos"></div></div><h1>Inventário</h1><div id="top"></div></header>
+  <section id="pack" aria-label="Itens">
+    <div id="tabs" role="tablist" aria-label="Categorias"></div>
+    <div id="janela"><div id="grid"><div id="faixa"></div></div><button class="seta" id="volta"><svg viewBox="0 0 14 32" aria-hidden="true"><path d="M14 0Q9 16 14 32L0 16z"/></svg></button><button class="seta" id="passa"><svg viewBox="0 0 14 32" aria-hidden="true"><path d="M14 0Q9 16 14 32L0 16z"/></svg></button></div>
+    <div id="barra" aria-label="Barra rápida"></div>
+  </section>
+  <section id="mid">
+    <div id="craft">
+      <div id="cab"><button id="abre" data-act="book" aria-controls="livro"><img alt=""></button><input id="busca" type="search" placeholder="Buscar" aria-label="Buscar receita" autocomplete="off" hidden></div>
+      <div id="mesa"><div id="cgrid" aria-label="Fabricação"></div><svg viewBox="0 0 12 9" aria-hidden="true"><path d="M0 3h7V1h1v1h1v1h1v1h1v1h-1v1H9v1H8v1H7V6H0z"/></svg><div id="cres"></div></div>
+      <div id="livro">
+        <div id="rtabs" aria-label="Tipos de receita"></div>
+        <div id="receitas"></div>
+        <div id="pag"><button id="antes" class="chip" data-act="before" aria-label="Página anterior"><svg viewBox="0 0 4 7" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z"/></svg></button><span id="npag"></span><button id="depois" class="chip" data-act="after" aria-label="Próxima página"><svg viewBox="0 0 4 7" aria-hidden="true"><path d="M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z"/></svg></button><button id="filtro" class="chip" data-act="only" aria-pressed="false">Dá para fazer</button></div>
+      </div>
+    </div>
+    <div id="info"></div>
+  </section>
+  <section id="ajuda" aria-label="Comandos" hidden>
+    <h2>Comandos</h2>
+    <div>
+      <dl><dt>Clique</dt><dd>Pega, põe ou troca</dd><dt>Clique direito</dt><dd>Pega metade ou põe um</dd><dt>Arrastar com itens</dt><dd>Divide por igual</dd><dt>Arrastar, botão direito</dt><dd>Põe um em cada espaço</dd><dt>Clique duplo</dt><dd>Junta os iguais</dd><dt>Shift + clique</dt><dd>Move rápido, veste ou fabrica tudo</dd><dt>Shift + clique duplo</dt><dd>Move todos os iguais</dd><dt>Clique fora</dt><dd>Solta a pilha</dd><dt>Clique direito fora</dt><dd>Solta um</dd></dl>
+      <dl><dt>Roda do mouse</dt><dd>Passa as páginas da mochila</dd><dt>1 a 9</dt><dd>Troca com a barra</dd><dt>F</dt><dd>Troca com a segunda mão</dd><dt>Q</dt><dd>Solta um</dd><dt>Ctrl + Q</dt><dd>Solta a pilha</dd><dt>E ou Esc</dt><dd>Fecha a mochila</dd><dt>Setas e espaço</dt><dd>Escolhe e pega sem mouse</dd><dt>A e D</dt><dd>Muda a categoria</dd><dt>O</dt><dd>Organiza a mochila</dd><dt>C</dt><dd>Pega tudo do chão</dd><dt>P</dt><dd>Pausa o personagem</dd><dt>Y</dt><dd>Detalhes da magia</dd><dt>Seta abaixo do escudo</dt><dd>Mostra os acessórios</dd></dl>
+      <dl><dt>Bolsa, clique</dt><dd>Guarda o item</dd><dt>Bolsa, clique direito</dt><dd>Tira o item</dd><dt>Bolsa, roda</dt><dd>Escolhe o que sai</dd><dt>Aljava e runas</dt><dd>Clique direito guarda e tira</dd><dt>Ícone de livro</dt><dd>Mostra as receitas</dd><dt>Receita, clique</dt><dd>Monta uma vez</dd><dt>Receita, Shift</dt><dd>Monta o máximo</dd><dt>Receita, direito</dt><dd>Mostra as variações</dd><dt>Enter, livro aberto</dt><dd>Repete a última receita</dd><dt>Enter, livro fechado</dt><dd>Usa o item escolhido</dd></dl>
+    </div>
+    <button class="act" data-act="help">Voltar</button>
+  </section>
+</main>
+<div id="say" role="status"></div>
+<div id="hud"><button id="hudbar" data-act="close" aria-label="Abrir o inventário"></button></div>
+<div id="ghost" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const tone = (c, k) => '#' + hex(c).map(v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))).toString(16).padStart(2, '0')).join('');
+const random = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- Desenho dos itens em 16 x 16 ----------
+function sprite(draw) {
+  const g = Array(256).fill(null);
+  const dot = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < 16 && y < 16) g[y * 16 + x] = c; };
+  const line = (x0, y0, x1, y1, c, wide) => {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n;
+      dot(x, y, c);
+      if (wide) { dot(x + 1, y, tone(c, -.22)); if (wide > 1) dot(x, y - 1, tone(c, .3)); }
+    }
+  };
+  const disc = (cx, cy, rx, ry, c) => {
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const a = (x - cx) / rx, b = (y - cy) / ry;
+      if (a * a + b * b <= 1) dot(x, y, a + b < -.65 ? tone(c, .35) : a + b > .6 ? tone(c, -.25) : c);
+    }
+  };
+  const art = (x, y, rows, pal) => rows.forEach((r, j) => [...r].forEach((k, i) => k !== '.' && dot(x + i, y + j, pal[k])));
+  draw({ dot, line, disc, art });
+  const out = g.slice();
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (!g[y * 16 + x]) {
+    const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => x + a >= 0 && x + a < 16 && y + b >= 0 && y + b < 16 && g[(y + b) * 16 + x + a]).find(Boolean);
+    if (near) out[y * 16 + x] = tone(near, -.68);
+  }
+  return out;
+}
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+function pixels(w, h, at) {
+  const c = canvas(w, h), x = c.getContext('2d');
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = at(i, j); if (v) { x.fillStyle = v; x.fillRect(i, j, 1, 1); } }
+  return c;
+}
+const WOOD = '#8a5a34', STEEL = '#cfd6d6', STONE = '#8d9290', CYAN = '#4fd3c8', COPPER = '#d9794a', HIDE = '#a8643a', GOLD = '#f2c53d';
+const metal = c => ({ a: tone(c, .35), b: c, c: tone(c, -.25), d: tone(c, -.5) });
+const HELM = ['..abbbb..', '.abbbbbb.', 'abbbbbbbc', 'abbbbbbbc', 'abcdddcbc', 'abc...cbc', 'bcc...ccc'];
+const CHEST = ['abb...bbc', 'abbb.bbbbc', 'abbbbbbbbc', '.cbabbbbc.', '..abbbbc..', '..abbbbc..', '..bbbbbc..', '..abbbbc..', '..cddddc..'];
+const LEGS = ['.abbbbbc.', '.acdddcc.', '.abbbbbc.', '.abbcbbc.', '.abc.abc.', '.abc.abc.', '.abc.abc.', '.abc.abc.', '.bcc.bcc.'];
+const BOOTS = ['.abc.abc.', '.abc.abc.', '.abc.abc.', '.abc.abc.', 'abbc.abbc', 'bbcc.bbcc', 'dddd.dddd'];
+const gem = c => p => p.art(3, 3, ['...ab....', '..aabb...', '.aabbbc..', 'aaabbbcc.', '.aabbccc.', '..abbcc..', '...bcc...', '....c....'], metal(c));
+const ingot = c => p => p.art(2, 5, ['....aaaaaa.', '...aaaaaabc', '..aaaaaabcc', '.bbbbbbbccc', '.bbbbbbbcc.', '.bbbbbbbc..'], metal(c));
+const fruit = c => p => { p.disc(6, 9, 3.6, 4.4, c); p.disc(9.4, 9, 3.6, 4.4, c); p.dot(5, 7, tone(c, .6)); p.line(8, 5, 9, 2, WOOD); p.line(10, 3, 12, 2, '#5da345'); };
+const SPRITES = {
+  espada: p => { p.line(5, 10, 13, 2, STEEL, 2); p.line(3, 8, 7, 12, COPPER, 1); p.line(2, 13, 4, 11, WOOD, 1); },
+  duplo: p => { p.line(2, 14, 12, 4, WOOD, 1); p.disc(7.4, 3.6, 3.2, 3, STONE); p.disc(12, 8.4, 3, 3.2, STONE); p.line(8, 8, 12, 4, WOOD, 1); },
+  arco: p => { [[3, 2], [6, 2], [9, 3], [12, 6], [13, 9], [13, 12]].reduce((a, b) => (p.line(a[0], a[1], b[0], b[1], WOOD, 1), b)); p.line(3, 3, 12, 12, '#e8e2cf'); p.line(10, 4, 12, 6, COPPER, 1); },
+  flecha: p => { p.line(3, 12, 11, 4, WOOD); p.art(10, 2, ['.ab', 'abb', 'cb.'], metal(STONE)); p.line(1, 11, 3, 9, '#efe6d0'); p.line(4, 14, 6, 12, '#efe6d0'); p.line(2, 12, 4, 13, '#c4583f'); },
+  adaga: p => { p.line(7, 8, 11, 4, '#5a6365', 2); p.line(5, 7, 8, 10, WOOD, 1); p.line(4, 11, 6, 9, HIDE, 1); },
+  escudo: p => p.art(3, 2, ['abbbbbbbbc', 'abWWbbWWbc', 'abWWbbWWbc', 'abbbbbbbbc', 'aabbbbbbcc', 'abWWbbWWbc', 'abWWbbWWbc', '.abbbbbbc.', '..abbbbc..', '...bccc...'], { a: '#e9a077', b: '#b9563a', c: '#7e3527', W: '#efe0bf' }),
+  picareta: p => { p.line(3, 13, 10, 6, WOOD, 1); [[4, 3], [8, 2], [11, 4], [13, 7], [12, 11]].reduce((a, b) => (p.line(a[0], a[1], b[0], b[1], CYAN, 1), b)); },
+  machado: p => { p.line(4, 13, 11, 5, WOOD, 1); p.disc(7.6, 4.6, 3.2, 3.2, STEEL); p.line(9, 8, 12, 4, WOOD, 1); },
+  pa: p => { p.line(2, 13, 9, 6, WOOD, 1); p.disc(11, 4.4, 2.7, 2.7, STEEL); },
+  tocha: p => { p.line(7, 7, 7, 13, WOOD, 1); p.art(6, 2, ['.yy.', 'yyoo', 'ywoo', 'rooo'], { y: '#ffd75a', w: '#fff4c0', o: '#f59332', r: '#c95728' }); },
+  balde: p => p.art(3, 3, ['.dddddddd.', 'dwwwwwwwwd', 'aWWWWWWWWc', 'aabbbbbbcc', '.abbbbbbc.', '.abbbbbbc.', '.abbbbbbc.', '..abbbbc..', '..cccccc..'], { ...metal(STEEL), d: '#6b7576', w: '#7cc7e8', W: '#3e8fc4' }),
+  elmo: p => p.art(3, 4, HELM, metal(STEEL)), peitoral: p => p.art(3, 3, CHEST, metal(STEEL)), calcas: p => p.art(3, 3, LEGS, metal(STEEL)), botas: p => p.art(3, 4, BOOTS, metal(STEEL)),
+  tunica: p => p.art(3, 3, CHEST, metal(HIDE)), capuz: p => p.art(3, 4, HELM, metal(HIDE)),
+  maca: fruit('#cf3d33'), dourada: fruit(GOLD),
+  pao: p => { p.disc(7.5, 8.5, 6, 3.7, '#cf8d43'); [4, 7, 10].forEach(x => p.line(x, 8, x + 2, 6, '#f3cf90')); },
+  cenoura: p => { p.line(4, 12, 9, 7, '#ee8a2e', 2); p.disc(8.6, 7.6, 2.4, 2.4, '#ee8a2e'); p.line(10, 5, 11, 2, '#5da345', 1); p.line(11, 5, 13, 4, '#5da345'); },
+  bife: p => { p.disc(7.5, 8, 5.6, 4.4, '#8f4a30'); p.line(5, 7, 9, 5, '#d38a62'); p.line(6, 10, 11, 8, '#5f2d1e'); p.disc(11, 10, 1.4, 1.4, '#ecdcc0'); },
+  melancia: p => p.art(2, 4, ['r..........g', 'rrr......rWg', 'rrkrrrrrrrWg', '.rrrrkrrrrWg', '.rrrrrrrkWg.', '..rrkrrrWWg.', '...rrrrWWg..', '....WWWgg...'], { r: '#e34f45', k: '#3a1b1a', W: '#cfe2a0', g: '#4f8f3e' }),
+  ensopado: p => { p.disc(7.5, 9, 5.6, 4.4, WOOD); p.disc(7.5, 6.6, 5.2, 2, '#c98a58'); p.dot(6, 6, '#efe0bf'); p.dot(9, 7, '#c4463a'); p.dot(10, 6, '#efe0bf'); },
+  carvao: p => { p.disc(7, 9, 4.6, 3.8, '#3c4142'); p.disc(9.6, 6.6, 3, 2.8, '#4a5051'); },
+  ferro: ingot(STEEL), cobre: ingot(COPPER), diamante: gem(CYAN), ametista: gem('#a572d8'),
+  graveto: p => p.line(4, 12, 11, 4, WOOD, 2),
+  osso: p => { p.line(5, 10, 10, 5, '#ece4cd', 2); p.disc(4, 10, 1.6, 1.6, '#ece4cd'); p.disc(6, 12, 1.6, 1.6, '#ece4cd'); p.disc(10, 4, 1.6, 1.6, '#ece4cd'); p.disc(12, 6, 1.6, 1.6, '#ece4cd'); },
+  trigo: p => [[4, 3], [8, 2], [12, 3]].forEach(([x, y]) => { p.line(8, 13, x, y + 3, '#a9862f'); p.line(x, y + 4, x, y, '#e6bd4d', 1); }),
+  livro: p => {
+    for (let y = 2; y < 14; y++) for (let x = 3; x < 13; x++) p.dot(x, y, x < 5 ? '#7e3527' : y > 10 && y < 13 ? '#efe6d0' : '#b4523a');
+    p.line(7, 4, 10, 4, GOLD); p.line(7, 7, 10, 7, GOLD); p.line(7, 4, 7, 7, GOLD); p.line(10, 4, 10, 7, GOLD);
+  },
+  olho: p => { p.disc(7.5, 8, 6, 3.6, '#efe6d0'); p.disc(7.5, 8, 2.6, 2.8, '#4f9fb8'); p.disc(7.5, 8, 1.2, 1.2, '#1b2a33'); },
+  varinha: p => { p.line(3, 13, 10, 6, '#6b4a7a', 1); p.disc(11.4, 4.4, 2.6, 2.6, '#a572d8'); p.line(8, 6, 10, 8, GOLD); },
+  bolsa: p => { p.disc(7.5, 9.6, 5, 4.4, HIDE); p.line(5, 5, 10, 5, tone(HIDE, -.3), 1); p.line(5, 3, 6, 4, HIDE, 1); p.line(10, 3, 9, 4, HIDE, 1); p.line(4, 6, 11, 6, '#e8e2cf'); },
+  runas: p => { p.disc(7.5, 9.6, 5, 4.4, '#5b6f9c'); p.line(5, 4, 10, 4, '#3f5078', 1); p.line(4, 6, 11, 6, GOLD); p.line(7, 8, 7, 12, '#cfe2ff'); p.line(8, 8, 10, 10, '#cfe2ff'); },
+  runa: p => { p.disc(7.5, 8, 4.4, 5, STONE); p.line(7, 5, 7, 11, '#a572d8'); p.line(8, 5, 10, 7, '#a572d8'); p.line(8, 8, 9, 8, '#a572d8'); },
+  aljava: p => { p.line(4, 12, 9, 5, HIDE, 2); p.line(6, 13, 11, 6, tone(HIDE, -.15), 2); p.line(9, 4, 12, 7, COPPER, 1); p.line(10, 3, 12, 1, '#efe6d0'); p.line(12, 5, 14, 3, '#efe6d0'); },
+  colar: p => { [[3, 3], [3, 7], [6, 10], [9, 10], [12, 7], [12, 3]].reduce((a, b) => (p.line(a[0], a[1], b[0], b[1], STEEL), b)); p.disc(7.5, 12, 1.8, 1.8, CYAN); },
+  anel: p => { for (let a = 0; a < 6.3; a += .15) p.dot(7.5 + Math.cos(a) * 4, 9.4 + Math.sin(a) * 4, a > 3.4 ? tone(GOLD, .3) : GOLD); p.disc(7.5, 4.4, 1.8, 1.6, '#d8433c'); },
+  amuleto: p => { p.line(4, 2, 7, 6, HIDE); p.line(11, 2, 8, 6, HIDE); p.disc(7.5, 9.6, 4, 4, COPPER); p.disc(7.5, 9.6, 1.8, 1.8, '#a572d8'); },
+  pepita: p => { p.disc(6, 9, 2.4, 2, STEEL); p.disc(9.6, 7, 2, 1.8, STEEL); },
+  farinha: p => { p.disc(7.5, 10, 5, 2.8, '#ece4cd'); p.disc(7.5, 8, 2.8, 2.4, '#f7f1e0'); p.dot(3, 6, '#ece4cd'); p.dot(12, 6, '#ece4cd'); },
+  couro: p => { p.disc(7.5, 8, 4.6, 5, HIDE); p.line(3, 3, 5, 5, HIDE, 1); p.line(12, 3, 10, 5, HIDE, 1); p.line(3, 13, 5, 11, HIDE, 1); p.line(12, 13, 10, 11, HIDE, 1); },
+  linha: p => [[4, 3, 11, 5], [11, 5, 4, 8], [4, 8, 11, 10], [11, 10, 5, 13]].forEach(l => p.line(...l, '#efe9da')),
+  tesoura: p => { p.line(4, 3, 10, 9, STEEL, 1); p.line(11, 3, 5, 9, STEEL, 1); p.disc(4, 11.4, 1.9, 1.9, '#c4583f'); p.disc(11, 11.4, 1.9, 1.9, '#c4583f'); },
+  botao: p => p.art(4, 6, ['aabbbbcc', 'abbbbbbc', 'bbbbbbcc', 'ddddddd.'], metal('#b98a52')),
+  placa: p => p.art(2, 8, ['.aabbbbbbbc.', 'aabbbbbbbbcc', 'bbbbbbbbbccc', '.dddddddddd.'], metal('#b98a52')),
+  alavanca: p => { p.line(7, 10, 11, 3, WOOD, 1); p.disc(7.5, 11.4, 4.4, 2, STONE); },
+  vida: p => p.art(2, 3, ['.aab..bbb.', 'aabbbbbbbb', 'abbbbbbbbc', 'bbbbbbbbbc', '.bbbbbbbc.', '..bbbbbc..', '...bbbc...', '....bc....'], metal('#d8433c')),
+};
+const tileTone = (seed, list) => { const r = random(seed), m = Array.from({ length: 256 }, () => list[Math.floor(r() * list.length)]); return (x, y) => m[(y % 16) * 16 + x % 16]; };
+const grassTop = tileTone(7, ['#7fa84a', '#8bb552', '#739c43', '#97bf5b']), dirt = tileTone(9, ['#87603f', '#7a5537', '#946b48', '#6d4b30']);
+const rock = tileTone(11, ['#8b908d', '#7d8380', '#989d99']), grain = tileTone(13, ['#b98a52', '#c1925a', '#ae8049']), bark = tileTone(15, ['#5f452e', '#6c5036', '#533b27']);
+const TEX = {
+  grassTop: (x, y) => grassTop(x, y),
+  grass: (x, y) => y < 3 + (x * 7 % 5 > 2) ? grassTop(x, y) : dirt(x, y),
+  cobble: (x, y) => (y % 5 === 4 || (x + (Math.floor(y / 5) % 2) * 4) % 8 === 7) ? '#5a605e' : rock(x, y),
+  planks: (x, y) => (y % 4 === 3 || x === (Math.floor(y / 4) * 5 + 3) % 16) ? '#84602f' : grain(x, y),
+  bark: (x, y) => x % 5 === 2 ? '#443020' : bark(x, y),
+  rings: (x, y) => { const d = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5)); return d > 7 ? bark(x, y) : Math.floor(d) % 2 ? '#a37a47' : grain(x, y); },
+  brick: (x, y) => (y % 4 === 3 || (x + (Math.floor(y / 4) % 2) * 4) % 8 === 7) ? '#c9b8a2' : tileTone(17, ['#a5503b', '#b25a43', '#984733'])(x, y),
+  barkb: (x, y) => (x * 5 + y * 3) % 17 < 2 || y % 7 === 3 && x % 6 < 3 ? '#4b4a45' : tileTone(19, ['#e6e2d5', '#dcd7c8', '#efece1'])(x, y),
+  ringsb: (x, y) => { const d = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5)); return d > 7 ? '#dcd7c8' : Math.floor(d) % 2 ? '#cbb479' : '#dcc88f'; },
+  planksb: (x, y) => (y % 4 === 3 || x === (Math.floor(y / 4) * 5 + 3) % 16) ? '#b39c62' : tileTone(21, ['#dcc88f', '#d3be83', '#e2d09b'])(x, y),
+  benchTop: (x, y) => x % 15 === 0 || y % 15 === 0 ? '#5f452e' : x % 5 === 0 || y % 5 === 0 ? '#84602f' : grain(x, y),
+  bench: (x, y) => y < 3 ? '#5f452e' : x > 2 && x < 6 && y > 5 && y < 12 ? '#cfd6d6' : x > 9 && x < 12 && y > 5 && y < 13 ? '#7e3527' : grain(x, y),
+  amet: (x, y) => (x + y * 2) % 7 === 0 ? '#d3b3ee' : tileTone(23, ['#8d5fc0', '#9a6bcc', '#7f53b0'])(x, y),
+  ore: (x, y) => [[4, 4], [11, 6], [6, 11], [13, 13]].some(([a, b]) => Math.abs(x - a) + Math.abs(y - b) < 3) ? ((x + y) % 3 ? COPPER : '#5fae97') : rock(x, y),
+};
+const BLOCKS = { troncob: ['ringsb', 'barkb'], tabuasb: ['planksb', 'planksb'], bancada: ['benchTop', 'bench'], blocoam: ['amet', 'amet'], grama: ['grassTop', 'grass'], pedregulho: ['cobble', 'cobble'], tronco: ['rings', 'bark'], tabuas: ['planks', 'planks'], tijolos: ['brick', 'brick'], minerio: ['ore', 'ore'] };
+const tile = {};
+for (const k in TEX) tile[k] = pixels(16, 16, TEX[k]);
+const GRID = {}, ICON = {};
+for (const k in SPRITES) { GRID[k] = sprite(SPRITES[k]); ICON[k] = pixels(16, 16, (x, y) => GRID[k][y * 16 + x]).toDataURL(); }
+for (const k in BLOCKS) {
+  const c = canvas(64, 64), x = c.getContext('2d'), [t, s] = BLOCKS[k];
+  x.imageSmoothingEnabled = false;
+  [[t, 1.75, .875, -1.75, .875, 32, 3, 0], [s, 1.75, .875, 0, 1.9, 4, 17, .2], [s, 1.75, -.875, 0, 1.9, 32, 31, .42]].forEach(([n, a, b, d, e, f, g, dark]) => {
+    x.setTransform(a, b, d, e, f, g); x.drawImage(tile[n], 0, 0); x.fillStyle = `rgba(8,24,28,${dark})`; x.fillRect(0, 0, 16, 16);
+  });
+  ICON[k] = c.toDataURL();
+}
+
+// ---------- Itens ----------
+const TABS = [
+  ['tudo', 'Tudo', '<path d="M11 7V5.5A3.5 3.5 0 0 1 14.5 2h3A3.5 3.5 0 0 1 21 5.5V7h-2.2V5.7a1.5 1.5 0 0 0-1.5-1.5h-2.6a1.5 1.5 0 0 0-1.5 1.5V7zM8 16v-2.5A5.5 5.5 0 0 1 13.5 8h5a5.5 5.5 0 0 1 5.5 5.5V16zM8 17.6h4.5V21h7v-3.4H24V27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3zM6.4 17v10.5C4.3 27.3 3 26 3 24v-3.5c0-2 1.3-3.3 3.4-3.5zM25.6 17v10.5c2.1-.2 3.4-1.5 3.4-3.5v-3.5c0-2-1.3-3.3-3.4-3.5z"/>'],
+  ['arma', 'Armas', '<path transform="rotate(45 16 16)" d="M15.5-3L12.8 1.5V19h2.7zM16.5-3l2.7 4.5V19h-2.7zM9 20.4h14v2.8H9zM14.5 24.6h3v5h-3zM16 30.6l2.3 2.2L16 35l-2.3-2.2z"/>'],
+  ['ferramenta', 'Ferramentas', '<path transform="rotate(45 16 16)" d="M1.5 11C7.5 1 24.5 1 30.5 11 23.5 7 8.5 7 1.5 11zM14.3 9.7h3.4V35h-3.4zM14.3-.8h3.4v3h-3.4z"/>'],
+  ['armadura', 'Armaduras', '<path d="M10.5 4L3 8.5l2.7 8.3L9.5 15.5V20h13v-4.5l3.8 1.3L29 8.5 21.5 4c-1 2.9-3 4.4-5.5 4.4S11.5 6.9 10.5 4zM9.5 21.6h13V28h-13z"/>'],
+  ['bloco', 'Blocos', '<path d="M16 2.5l11.5 6.2L16 15 4.5 8.7zM3.7 10.4l11.5 6.3v13L3.7 23.4zM28.3 10.4l-11.5 6.3v13l11.5-6.3z"/>'],
+  ['comida', 'Comida', '<path d="M16 11C13 8.6 4.5 8.7 4.5 17.3 4.5 23.8 9 29.5 12.7 29.5c1.3 0 2-.7 3.3-.7s2 .7 3.3.7c3.7 0 8.2-5.7 8.2-12.2C27.5 8.7 19 8.6 16 11zM16.5 8.8C16.3 5 18.7 2.3 23 2c.2 4.2-2.4 6.9-6.5 6.8z"/>'],
+  ['material', 'Materiais', '<path d="M9 4.5h5.2L10.4 11.7H3.2zM16 4.5l4 7.2h-8zM17.8 4.5H23l5.8 7.2h-7.2zM3.3 13.3h7.1l4 13.7zM12 13.3h8L16 28zM21.6 13.3h7.1L17.6 27z"/>'],
+];
+const KIND = { arma: 'Arma', ferramenta: 'Ferramenta', armadura: 'Armadura', acessorio: 'Acessório', bloco: 'Bloco', comida: 'Comida', material: 'Material' };
+const ITEMS = {
+  espada: ['Espada de ferro', 'arma', 'Um golpe carregado acerta todos os inimigos próximos.', 'Dano 6'],
+  duplo: ['Machado duplo de pedra', 'arma', 'Arma inicial do Guerreiro. Lento, mas derruba escudos.', 'Dano 9'],
+  varinha: ['Varinha de aprendiz', 'arma', 'Arma inicial do Mago. Cada magia gasta uma runa.', 'Poder arcano 2'],
+  arco: ['Arco longo', 'arma', 'Quanto mais tempo puxado, mais longe a flecha vai.', 'Dano 6 a 10'],
+  flecha: ['Flecha', 'arma', 'Munição do arco. As que erram o alvo podem ser recolhidas.', ''],
+  escudo: ['Escudo de carvalho', 'arma', 'Bloqueia golpes e flechas pela frente. Fica na segunda mão.', '', 'mao'],
+  picareta: ['Picareta de diamante', 'ferramenta', 'A única desta mochila que quebra obsidiana.', ''],
+  machado: ['Machado de ferro', 'ferramenta', 'Corta madeira depressa e tira a casca dos troncos.', ''],
+  tesoura: ['Tesoura', 'ferramenta', 'Tosa ovelhas e recolhe folhas inteiras.', ''],
+  tocha: ['Tocha', 'ferramenta', 'Ilumina em volta e evita que monstros apareçam.', 'Luz 14'],
+  bolsa: ['Bolsa', 'ferramenta', 'Junta itens diferentes em um espaço só.', ''],
+  aljava: ['Aljava pequena', 'acessorio', 'Guarda só flechas e libera espaço na mochila.', '', 'aljava'],
+  runas: ['Bolsa de runas', 'acessorio', 'Guarda só runas. Usa o mesmo espaço da aljava.', '', 'aljava'],
+  colar: ['Colar de exemplo', 'acessorio', 'O modpack ainda não tem colar. Este serve para testar o espaço.', '', 'colar'],
+  anel: ['Anel de exemplo', 'acessorio', 'O modpack ainda não tem anel. Este serve para testar o espaço.', '', 'anel'],
+  amuleto: ['Amuleto de exemplo', 'acessorio', 'O modpack ainda não tem amuleto. Este serve para testar o espaço.', '', 'amuleto'],
+  elmo: ['Elmo de ferro', 'armadura', 'Protege a cabeça sem tampar a visão.', 2, 'cabeca'],
+  peitoral: ['Peitoral de ferro', 'armadura', 'A peça que mais protege no conjunto de ferro.', 6, 'peito'],
+  calcas: ['Calças de ferro', 'armadura', 'Placas nas coxas e malha nos joelhos.', 5, 'pernas'],
+  botas: ['Botas de ferro', 'armadura', 'Sola reforçada para muitas viagens.', 2, 'pes'],
+  pedregulho: ['Pedregulho', 'bloco', 'Sobra de toda mina. Vira fornalha, escada e muro.', ''],
+  tronco: ['Tronco de carvalho', 'bloco', 'Cada tronco rende quatro tábuas.', ''],
+  troncob: ['Tronco de bétula', 'bloco', 'Cada tronco rende quatro tábuas claras.', ''],
+  tabuas: ['Tábuas de carvalho', 'bloco', 'A base de quase toda construção.', ''],
+  tabuasb: ['Tábuas de bétula', 'bloco', 'Madeira clara para pisos e paredes.', ''],
+  bancada: ['Bancada de trabalho', 'bloco', 'Abre a fabricação 3 por 3.', ''],
+  blocoam: ['Bloco de ametista', 'bloco', 'Toca notas quando alguém pisa.', ''],
+  botao: ['Botão de carvalho', 'bloco', 'Liga por um instante. Uma flecha também aciona.', ''],
+  placa: ['Placa de pressão', 'bloco', 'Liga enquanto houver algo em cima.', ''],
+  alavanca: ['Alavanca', 'bloco', 'Fica ligada até alguém mexer de novo.', ''],
+  maca: ['Maçã', 'comida', 'Cai das folhas de carvalho.', 4], pao: ['Pão', 'comida', 'Três trigos e uma bancada bastam.', 5],
+  bife: ['Bife', 'comida', 'Mata a fome por bastante tempo.', 8],
+  carvao: ['Carvão', 'material', 'Cada pedaço assa oito itens na fornalha.', ''], ferro: ['Lingote de ferro', 'material', 'Ferramentas, armaduras, baldes e trilhos.', ''],
+  pepita: ['Pepita de ferro', 'material', 'Nove voltam a ser um lingote.', ''], diamante: ['Diamante', 'material', 'Cinco já fazem um elmo.', ''],
+  ametista: ['Fragmento de ametista', 'material', 'Cresce em geodos no subsolo.', ''], graveto: ['Graveto', 'material', 'O cabo de toda ferramenta.', ''],
+  osso: ['Osso', 'material', 'Vira farinha para a plantação ou doma um lobo.', ''], farinha: ['Farinha de osso', 'material', 'Faz a plantação crescer na hora.', ''],
+  couro: ['Couro', 'material', 'Vem das vacas. Serve para bolsas, livros e armaduras.', ''], linha: ['Linha', 'material', 'Cai das aranhas. Serve para arcos e bolsas.', ''],
+  runa: ['Runa arcana', 'material', 'Gasta ao lançar magias arcanas.', ''],
+};
+for (const id in ITEMS) { const [name, cat, text, value, eq] = ITEMS[id]; ITEMS[id] = { name, cat, text, value, eq }; }
+const DUR = { espada: 250, duplo: 131, varinha: 128, arco: 384, escudo: 336, picareta: 1561, machado: 250, tesoura: 238, elmo: 165, peitoral: 240, calcas: 225, botas: 195 };
+const BAG = { bolsa: { cap: 64, ok: id => !BAG[id] }, aljava: { cap: 128, ok: id => id === 'flecha', right: true }, runas: { cap: 128, ok: id => id === 'runa', right: true } };
+const SPELL = { varinha: ['Fagulha arcana', [['Dano', '4 a 6'], ['Conjuração', '1 s'], ['Recarga', '3 s'], ['Alcance', '32 blocos'], ['Custo', '1 runa arcana']]] };
+const PLACES = { cabeca: ['Cabeça', 'elmo'], peito: ['Peito', 'peitoral'], pernas: ['Pernas', 'calcas'], pes: ['Pés', 'botas'], mao: ['Segunda mão', 'escudo'], aljava: ['Aljava ou runas', 'aljava'], colar: ['Colar', 'colar'], anel: ['Anel', 'anel'], amuleto: ['Amuleto mágico', 'amuleto'] };
+const max = id => ['bloco', 'comida', 'material'].includes(ITEMS[id].cat) || id === 'flecha' || id === 'tocha' ? 64 : 1;
+const inTab = (id, t) => ITEMS[id].cat === t || t === 'armadura' && ITEMS[id].cat === 'acessorio';
+
+// Receitas que cabem no 2 x 2. "madeira" aceita qualquer tábua.
+const WOODS = ['tabuas', 'tabuasb'], options = i => i === 'madeira' ? WOODS : [i];
+const RECIPES = [
+  { out: 'tabuas', n: 4, grid: [['tronco']], tab: 'bloco', group: 'tabuas' }, { out: 'tabuasb', n: 4, grid: [['troncob']], tab: 'bloco', group: 'tabuas' },
+  { out: 'graveto', n: 4, grid: [['madeira'], ['madeira']], tab: 'outros' },
+  { out: 'bancada', n: 1, grid: [['madeira', 'madeira'], ['madeira', 'madeira']], tab: 'outros' },
+  { out: 'tocha', n: 4, grid: [['carvao'], ['graveto']], tab: 'outros' },
+  { out: 'tesoura', n: 1, grid: [[null, 'ferro'], ['ferro', null]], tab: 'equip' },
+  { out: 'bolsa', n: 1, grid: [['linha'], ['couro']], tab: 'equip' },
+  { out: 'pepita', n: 9, grid: [['ferro']], tab: 'outros' },
+  { out: 'farinha', n: 3, grid: [['osso']], tab: 'outros' },
+  { out: 'blocoam', n: 1, grid: [['ametista', 'ametista'], ['ametista', 'ametista']], tab: 'bloco' },
+  { out: 'botao', n: 1, grid: [['madeira']], tab: 'mecanismo' },
+  { out: 'placa', n: 1, grid: [['madeira', 'madeira']], tab: 'mecanismo' },
+  { out: 'alavanca', n: 1, grid: [['graveto'], ['pedregulho']], tab: 'mecanismo' },
+];
+const RTABS = [['todas', 'Todas', 'bancada'], ['equip', 'Equipamentos', 'machado'], ['bloco', 'Construção', 'tijolos'], ['outros', 'Diversos', 'maca'], ['mecanismo', 'Mecanismos', 'alavanca']];
+
+// ---------- Estado: 0 a 8 é a barra rápida, o resto é a mochila, em páginas de 28 ----------
+const SHEET = 28, slots = Array(9 + SHEET * 4).fill(null), craft = Array(4).fill(null);
+('espada:1 picareta:1 machado:1 arco:1 tocha:37 pao:5 tabuas:48 graveto:22 - duplo:1 flecha:48 varinha:1 elmo:1 peitoral:1 pedregulho:40 tronco:23 troncob:9 maca:8 maca:3 ' +
+  'bife:6 carvao:31 ferro:19 ferro:6 diamante:4 ametista:7 osso:5 couro:3 linha:6 bolsa:1 runas:1 colar:1 anel:1 amuleto:1').split(' ')
+  .forEach((t, i) => { const [id, n] = t.split(':'); if (n) slots[i] = { id, n: +n }; });
+('tronco:64 tronco:64 troncob:64 tabuasb:40 tocha:64 blocoam:12 alavanca:5 maca:64 bife:64 pao:16 couro:21 linha:34 osso:40 farinha:17 pepita:50 diamante:11 ametista:64 runa:64 tesoura:1 botao:8 ' +
+  'placa:6 - - - - - - - tronco:64 troncob:31 osso:64 linha:64 bife:64').split(' ').forEach((t, i) => { const [id, n] = t.split(':'); if (n) slots[9 + SHEET + i] = { id, n: +n }; });
+const seed = (id, more) => Object.assign(slots.find(s => s && s.id === id), more);
+seed('espada', { left: 171 }); seed('picareta', { left: 1204, enc: ['Eficiência III', 'Inquebrável II'] }); seed('machado', { left: 88 }); seed('arco', { left: 61 });
+seed('elmo', { left: 140, enc: ['Proteção II'] }); seed('bolsa', { in: [{ id: 'pepita', n: 14 }, { id: 'linha', n: 5 }, { id: 'farinha', n: 9 }], at: 0 }); seed('runas', { in: [{ id: 'runa', n: 40 }], at: 0 });
+const worn = { cabeca: null, peito: null, pernas: { id: 'calcas', n: 1 }, pes: { id: 'botas', n: 1, left: 48 }, mao: { id: 'escudo', n: 1 }, aljava: { id: 'aljava', n: 1, in: [{ id: 'flecha', n: 64 }], at: 0 }, colar: null, anel: null, amuleto: null };
+const EFFECTS = [['botas', 'Velocidade II', 161], ['vida', 'Regeneração', 38], ['olho', 'Visão noturna', 370]];
+let tab = 'tudo', sheet = 0, sel = 's17', hand = 'espada', food = 13, ground = [], crafted = null, crafts = 0;
+let cursor = null, paint = null, magic = false, closed = false, lastQuick = null, book = false, rtab = 'todas', page = 0, only = false, lastRecipe = null, ghostRecipe = null, peek = null, variants = null, extras = false;
+const PACK = [...Array(SHEET * 4).keys()].map(i => 's' + (i + 9)), BAR = [...Array(9).keys()].map(i => 's' + i), ALL = [...PACK, ...BAR], CRAFT = ['c0', 'c1', 'c2', 'c3'];
+const get = k => k === 'r' ? result() : k[0] === 's' ? slots[+k.slice(1)] : k[0] === 'c' ? craft[+k[1]] : worn[k.slice(1)];
+const put = (k, v) => { if (v && !v.n) v = null; if (k[0] === 's') slots[+k.slice(1)] = v; else if (k[0] === 'c') { craft[+k[1]] = v; ghostRecipe = crafted = null; } else worn[k.slice(1)] = v; };
+let sayTimer;
+const say = t => { $('say').textContent = t; clearTimeout(sayTimer); if (t) sayTimer = setTimeout(() => say(''), 2600); };
+const fits = (k, s) => !s || (k[0] === 'e' ? k === 'emao' || ITEMS[s.id].eq === k.slice(1) : k !== 'r');
+const limit = (k, id) => k[0] === 'e' && k !== 'emao' ? 1 : max(id);
+const joins = (a, b) => a && b && a.id === b.id && max(a.id) > 1;
+
+function give(st, keys = ALL) {
+  if (max(st.id) > 1) for (const k of keys) { const s = get(k); if (joins(s, st)) { const n = Math.min(64 - s.n, st.n); s.n += n; st.n -= n; if (!st.n) return 0; } }
+  for (const k of keys) if (st.n && !get(k) && fits(k, st)) { put(k, { ...st }); st.n = 0; }
+  return st.n;
+}
+const room = (id, n) => ALL.some(k => !get(k)) || ALL.reduce((t, k) => t + (joins(get(k), { id }) ? 64 - get(k).n : 0), 0) >= n;
+function toGround(st) { if (st && st.n) { ground.push({ ...st }); say(`${ITEMS[st.id].name}${st.n > 1 ? ', ' + st.n : ''} no chão.`); } }
+
+// ---------- Fabricação ----------
+function cells() {
+  let rows = [[craft[0], craft[1]], [craft[2], craft[3]]].filter(r => r.some(Boolean));
+  if (rows.length && rows.every(r => !r[0])) rows = rows.map(r => [r[1]]); else if (rows.every(r => !r[1])) rows = rows.map(r => [r[0]]);
+  return rows;
+}
+function matching() {
+  const g = cells();
+  if (!g.length) return null;
+  const same = p => p.length === g.length && p.every((r, y) => r.length === g[y].length && r.every((i, x) => i ? g[y][x] && options(i).includes(g[y][x].id) : !g[y][x]));
+  return RECIPES.find(r => same(r.grid) || same(r.grid.map(row => [...row].reverse()))) || null;
+}
+function result() { const r = matching(); return r ? { id: r.out, n: r.n } : null; }
+const spend = () => { crafted = result().id; crafts++; craft.forEach((s, i) => { if (s && !--s.n) craft[i] = null; }); };
+function takeResult() {
+  const out = result();
+  if (!out || cursor && (!joins(cursor, out) || cursor.n + out.n > 64)) return;
+  spend(); if (cursor) cursor.n += out.n; else cursor = out;
+}
+function craftAll() {
+  const r = matching(); let made = 0;
+  while (r && matching() === r && room(r.out, r.n)) { spend(); give({ id: r.out, n: r.n }); made += r.n; }
+  if (made) say(`${ITEMS[r.out].name}, ${made} na mochila.`); else if (r) say('A mochila está cheia.');
+}
+function clearCraft() { craft.forEach((s, i) => { if (s) { give(s); if (!s.n) craft[i] = null; } }); return craft.every(s => !s); }
+const stock = id => [...slots, ...craft].reduce((t, s) => t + (s && s.id === id ? s.n : 0), 0);
+function needs(r) {
+  const need = {};
+  r.grid.flat().forEach(i => { if (i) { const id = options(i).reduce((a, b) => stock(b) > stock(a) ? b : a); need[id] = (need[id] || 0) + 1; } });
+  return need;
+}
+const sets = r => Math.min(...Object.entries(needs(r)).map(([id, n]) => Math.floor(stock(id) / n)));
+function place(r, all) {
+  const now = matching() === r ? Math.min(...craft.filter(Boolean).map(s => s.n)) : 0;
+  lastRecipe = r; variants = crafted = null;
+  if (!clearCraft()) return say('A mochila está cheia.');
+  const n = Math.min(all ? 64 : now + 1, sets(r), 64);
+  if (n < 1) { ghostRecipe = r; return say(`Faltam itens para ${ITEMS[r.out].name}.`); }
+  const need = needs(r);
+  r.grid.forEach((row, y) => row.forEach((i, x) => {
+    if (!i) return;
+    const id = options(i).find(o => need[o]); let want = n;
+    for (const k of [...ALL].reverse()) { const s = get(k); if (want && s && s.id === id) { const t = Math.min(want, s.n); s.n -= t; want -= t; if (!s.n) put(k, null); } }
+    craft[y * 2 + x] = { id, n };
+  }));
+  ghostRecipe = null; say('');
+}
+
+// ---------- Bolsas ----------
+const weight = s => (s.in || []).reduce((t, i) => t + i.n * 64 / max(i.id), 0);
+function stuff(bag, st) {
+  const b = BAG[bag.id];
+  if (!b.ok(st.id)) return false;
+  const n = Math.min(st.n, Math.floor((b.cap - weight(bag)) * max(st.id) / 64));
+  if (n < 1) { say(`${ITEMS[bag.id].name} sem espaço.`); return true; }
+  bag.in ||= []; const same = max(st.id) > 1 && bag.in.findIndex(i => i.id === st.id);
+  if (same !== false && same >= 0) { const [old] = bag.in.splice(same, 1); old.n += n; bag.in.unshift(old); } else bag.in.unshift({ ...st, n });
+  st.n -= n; bag.at = 0;
+  return true;
+}
+function unstuff(bag) {
+  const i = Math.min(bag.at || 0, (bag.in || []).length - 1), st = bag.in?.[i];
+  if (!st) return null;
+  const n = Math.min(st.n, max(st.id)); st.n -= n; if (!st.n) bag.in.splice(i, 1); bag.at = 0;
+  return { ...st, n };
+}
+function bagClick(k, right) {
+  const s = get(k), held = cursor && BAG[cursor.id], there = s && BAG[s.id];
+  if (k === 'r') return false;
+  if (held && !there) {
+    if (s && (held.right ? right : !right)) { if (!stuff(cursor, s)) return !!held.right; put(k, s); return true; }
+    if (!s && right) { const out = fits(k, cursor.in?.[cursor.at || 0]) && unstuff(cursor); if (out) put(k, out); return true; }
+  }
+  if (there) {
+    if (cursor && (there.right ? right : !right)) { if (!stuff(s, cursor)) return !!there.right; if (!cursor.n) cursor = null; return true; }
+    if (!cursor && right) { cursor = unstuff(s); return true; }
+  }
+  return false;
+}
+
+// ---------- Cliques, com as mesmas regras do inventário do jogo ----------
+function click(k, right) {
+  if (k === 'r') return takeResult();
+  if (bagClick(k, right)) return;
+  const s = get(k);
+  if (!cursor) { if (s) { const n = right ? Math.ceil(s.n / 2) : s.n; cursor = { ...s, n }; s.n -= n; put(k, s); } return; }
+  if (!fits(k, cursor)) return say(`${ITEMS[cursor.id].name} não encaixa em ${PLACES[k.slice(1)][0].toLowerCase()}.`);
+  if (!s || joins(s, cursor)) {
+    const n = Math.min(right ? 1 : cursor.n, limit(k, cursor.id) - (s ? s.n : 0));
+    if (n > 0) { put(k, { ...(s || cursor), n: (s ? s.n : 0) + n }); cursor.n -= n; if (!cursor.n) cursor = null; }
+  } else if (cursor.n <= limit(k, cursor.id)) { put(k, cursor); cursor = s; }
+}
+function quick(k) {
+  const s = get(k);
+  if (!s) return;
+  lastQuick = s.id;
+  if (k === 'r') return craftAll();
+  const eq = ITEMS[s.id].eq;
+  if (k[0] === 's' && eq && !worn[eq]) { put('e' + eq, s); put(k, null); return say(`${ITEMS[s.id].name} em uso.`); }
+  give(s, k[0] !== 's' ? ALL : +k.slice(1) < 9 ? PACK : BAR); put(k, s);
+}
+function quickSame(k) { (BAR.includes(k) ? BAR : PACK).forEach(o => { if (get(o)?.id === lastQuick) quick(o); }); }
+function gather() {
+  if (max(cursor.id) < 2) return;
+  const from = [...ALL, ...CRAFT].filter(k => joins(get(k), cursor)).sort((a, b) => (get(a).n > 63) - (get(b).n > 63));
+  for (const k of from) { const s = get(k), n = Math.min(64 - cursor.n, s.n); cursor.n += n; s.n -= n; put(k, s); }
+}
+const canPaint = k => k !== 'r' && !BAG[cursor.id] && fits(k, cursor) && (!get(k) || joins(get(k), cursor)) && (get(k)?.n || 0) < limit(k, cursor.id) && cursor.n > paint.keys.length;
+function spreadPlan() {
+  const each = paint.right ? 1 : Math.floor(cursor.n / paint.keys.length), to = {}; let rest = cursor.n;
+  for (const k of paint.keys) { const had = get(k)?.n || 0, n = Math.min(each, limit(k, cursor.id) - had); to[k] = had + n; rest -= n; }
+  return { to, rest };
+}
+function spread() { const { to, rest } = spreadPlan(); for (const k in to) put(k, { ...cursor, n: to[k] }); cursor = rest ? { ...cursor, n: rest } : null; }
+function dropCursor(one) { if (!cursor) return; const n = one ? 1 : cursor.n; toGround({ ...cursor, n }); cursor.n -= n; if (!cursor.n) cursor = null; }
+function swap(a, b) {
+  if (a === b || cursor) return;
+  if (a === 'r') { const out = result(); if (out && !get(b)) { spend(); put(b, out); } return; }
+  const x = get(a), y = get(b);
+  if (!fits(b, x) || !fits(a, y) || x && x.n > limit(b, x.id) || y && y.n > limit(a, y.id)) return say('Esse item não encaixa ali.');
+  put(b, x); put(a, y);
+}
+
+const freeIn = keys => keys.find(k => !get(k));
+function drop(all) {
+  const s = get(sel);
+  if (!s || cursor) return;
+  if (sel === 'r') { spend(); crafted = null; return toGround(s); }
+  const n = all ? s.n : 1; toGround({ ...s, n }); s.n -= n; put(sel, s);
+}
+function pick() {
+  ground = ground.filter(g => give(g));
+  say(ground.length ? 'A mochila está cheia.' : 'Tudo de volta na mochila.');
+}
+function main() {
+  if (book && lastRecipe) return place(lastRecipe);
+  const s = get(sel);
+  if (!s) return;
+  const it = ITEMS[s.id];
+  if (sel === 'r') return takeResult();
+  if (sel[0] === 'e') { const f = freeIn(ALL); return f ? swap(sel, f) : say('A mochila está cheia.'); }
+  if (it.eq) { const to = 'e' + it.eq; swap(sel, to); say(`${it.name} em uso.`); return; }
+  if (it.cat === 'comida') {
+    if (food > 19) return say('Você está sem fome.');
+    food = Math.min(20, food + it.value); s.n--; put(sel, s); return say(`Fome em ${food} de 20.`);
+  }
+  const f = freeIn(BAR.includes(sel) ? PACK : BAR);
+  f ? swap(sel, f) : say('Não há espaço livre ali.');
+}
+function sort() {
+  const order = Object.keys(ITEMS), pack = slots.slice(9).filter(Boolean); slots.fill(null, 9);
+  pack.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || b.n - a.n).forEach(s => give(s, PACK));
+  say('Mochila organizada por categoria. A barra ficou como estava.');
+}
+const EXTRAS = ['aljava', 'colar', 'anel', 'amuleto'];
+function toggleExtras() { extras = !extras; if (!extras && EXTRAS.includes(sel.slice(1))) sel = 's9'; }
+function toggleOpen() {
+  if (!closed) { if (cursor) { give(cursor); toGround(cursor); cursor = null; } craft.forEach((s, i) => { if (s) { give(s); toGround(s); craft[i] = null; } }); $('busca').blur(); $('ajuda').hidden = true; }
+  if (extras) toggleExtras();
+  book = false; crafted = null;
+  closed = !closed; paint = null; magic = false; document.body.classList.toggle('closed', closed);
+}
+
+// ---------- Tela ----------
+const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const share = s => BAG[s.id] ? weight(s) / BAG[s.id].cap : s.left ? s.left / DUR[s.id] : null;
+function inner(s) {
+  const v = share(s), color = BAG[s.id] ? '#7fc4e8' : v > .5 ? '#8fcf5a' : v > .25 ? '#f0b340' : '#ea5a45';
+  return `<img src="${ICON[s.id]}" alt="" draggable="false">${s.n > 1 ? `<b>${s.n}</b>` : ''}${v ? `<u style="--v:${Math.max(6, v * 100)}%;--c:${color}"></u>` : ''}${s.enc ? '<em></em>' : ''}`;
+}
+function slotHtml(k, ghost) {
+  const plan = paint && paint.keys.length > 1 && paint.keys.includes(k) && { ...cursor, n: spreadPlan().to[k] };
+  const s = k && (plan || get(k)), label = s ? `${ITEMS[s.id].name}${s.n > 1 ? ', ' + s.n : ''}` : k?.[0] === 'e' ? PLACES[k.slice(1)][0] + ' vazio' : k === 'r' ? 'Resultado vazio' : 'Espaço vazio';
+  return `<button class="slot${k && k === sel ? ' on' : ''}${!s && ghost ? ' ghost' : ''}${plan ? ' paint' : ''}" ${k ? `data-k="${k}"` : 'disabled'} aria-label="${label}">${s ? inner(s) : ghost ? `<img src="${ICON[ghost]}" alt="">` : ''}</button>`;
+}
+const armor = set => Object.values(set).reduce((t, s) => t + (s && ITEMS[s.id].cat === 'armadura' ? ITEMS[s.id].value : 0), 0);
+function stat(it, s) {
+  const out = [];
+  if (it.cat === 'armadura') { const now = armor(worn), next = armor({ ...worn, [it.eq]: s }); out.push(sel[0] === 'e' ? `Proteção ${it.value}. Conjunto: ${now} de 20` : `Proteção ${it.value}. Conjunto iria de ${now} para ${next}`); }
+  else if (it.cat === 'comida') out.push(`Recupera ${it.value} de fome`); else if (it.value) out.push(it.value);
+  if (DUR[s.id]) out.push(`${(s.left || DUR[s.id]).toLocaleString('pt-BR')} de ${DUR[s.id].toLocaleString('pt-BR')} usos`);
+  if (BAG[s.id]) out.push(`${weight(s)} de ${BAG[s.id].cap} ocupados`);
+  return out.join('. ');
+}
+function drawInfo() {
+  const s = get(sel);
+  let html = '';
+  if (sel[0] === 'e' && !s) html = `<h2>${PLACES[sel.slice(1)][0]}</h2><p>Nada em uso.</p>`;
+  if (peek) html = `<h2>${ITEMS[peek.out].name}</h2><p>${Object.entries(needs(peek)).map(([id, n]) => `${ITEMS[id].name}: ${n} (você tem ${stock(id)})`).join('<br>')}</p>`;
+  else if (s) {
+    const it = ITEMS[s.id], c = it.cat;
+    html = `<h2>${it.name}</h2><p class="kind">${sel === 'r' ? 'Resultado' : it.eq ? PLACES[it.eq][0] : KIND[c]}${s.n > 1 ? `, ${s.n} unidades` : ''}</p>`;
+    if (magic && SPELL[s.id]) html += `<button class="act" data-act="spell">${SPELL[s.id][0]}</button><dl>${SPELL[s.id][1].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+    else {
+      html += `<p class="text">${it.text}</p>`;
+      if (BAG[s.id]) html += `<div class="in">${(s.in || []).map((i, n) => `<span class="${n === (s.at || 0) ? 'at' : ''}" title="${ITEMS[i.id].name}">${inner(i)}</span>`).join('') || 'Vazia'}</div>`;
+      if (s.enc) html += `<p class="enc">${s.enc.join('<br>')}</p>`;
+      html += `<p class="stat">${stat(it, s)}</p>`;
+      if (SPELL[s.id]) html += `<button class="act" data-act="spell">${SPELL[s.id][0]}</button>`;
+    }
+  }
+  $('info').innerHTML = html; $('info').hidden = !html; $('mid').classList.toggle('lendo', book);
+}
+function entries() {
+  const q = $('busca').value.trim().toLowerCase(), seen = new Set();
+  return RECIPES.filter(r => {
+    if (rtab !== 'todas' && r.tab !== rtab || q && !ITEMS[r.out].name.toLowerCase().includes(q) || only && sets(r) < 1) return false;
+    if (r.group && seen.has(r.group)) return false;
+    seen.add(r.group); return true;
+  });
+}
+const recipeHtml = r => `<button class="rec${sets(r) < 1 ? ' no' : ''}${r === lastRecipe ? ' last' : ''}" data-r="${RECIPES.indexOf(r)}" aria-label="${ITEMS[r.out].name}"><img src="${ICON[r.out]}" alt="">${r.n > 1 ? `<b>${r.n}</b>` : ''}${r.group && !variants ? '<i></i>' : ''}</button>`;
+function drawCraft() {
+  const ghost = i => { const y = i >> 1, x = i % 2, g = ghostRecipe?.grid[y]?.[x]; return g && options(g)[0]; };
+  $('cgrid').innerHTML = CRAFT.map((k, i) => slotHtml(k, ghost(i))).join('');
+  $('cres').innerHTML = slotHtml('r', ghostRecipe?.out);
+  $('livro').hidden = $('busca').hidden = !book; $('abre').firstChild.src = ICON.livro;
+  $('abre').setAttribute('aria-expanded', book); $('abre').title = $('abre').ariaLabel = `${book ? 'Esconder' : 'Mostrar'} receitas`;
+  $('filtro').setAttribute('aria-pressed', only);
+  $('rtabs').innerHTML = RTABS.map(([id, name, icon]) => `<button data-rt="${id}" aria-label="${name}" title="${name}" aria-pressed="${id === rtab}"><img src="${ICON[icon]}" alt=""></button>`).join('');
+  const list = entries(), pages = Math.max(1, Math.ceil(list.length / 10)); page = Math.min(page, pages - 1);
+  $('receitas').innerHTML = (list.slice(page * 10, page * 10 + 10).map(recipeHtml).join('') || '<p>Nenhuma receita encontrada.</p>') + (variants ? `<div id="vars"><p>Escolha a madeira</p>${RECIPES.filter(r => r.group === variants).map(recipeHtml).join('')}</div>` : '');
+  $('npag').textContent = `${page + 1} de ${pages}`; $('antes').disabled = !page; $('depois').disabled = page > pages - 2;
+}
+function drawCursor(x, y) {
+  const g = $('ghost'), rest = cursor && paint && paint.keys.length > 1 ? spreadPlan().rest : cursor?.n;
+  g.hidden = !cursor; if (cursor) g.innerHTML = rest ? inner({ ...cursor, n: rest }) : '';
+  if (x !== undefined) { g.style.left = x + 'px'; g.style.top = y + 'px'; }
+}
+const clock2 = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+function drawEffects() { $('effects').innerHTML = EFFECTS.filter(e => e[2] > 0).map(([icon, name, t]) => `<span title="${name}"><img src="${ICON[icon]}" alt="">${name}<time>${clock2(t)}</time></span>`).join(''); }
+function view() {
+  if (tab === 'tudo') return PACK;
+  const items = [...ALL].sort((a, b) => a.slice(1) - b.slice(1)).filter(k => get(k) && inTab(get(k).id, tab));
+  return items.concat(PACK.filter(k => !get(k))).slice(0, SHEET * Math.max(1, Math.ceil(items.length / SHEET)));
+}
+const slide = (px = 0) => { $('faixa').style.transform = `translateX(calc(${-sheet} * (100% + var(--gap)) + ${px}px))`; };
+function turn(to) {
+  const keys = view(), next = Math.max(0, Math.min(keys.length / SHEET - 1, to)), at = keys.indexOf(sel);
+  if (next === sheet) return slide();
+  if (at >= 0) { sel = keys[at + (next - sheet) * SHEET]; peek = null; }
+  sheet = next; draw(true);
+}
+function draw(focus) {
+  const s = get(sel);
+  if (s && ['arma', 'ferramenta'].includes(ITEMS[s.id].cat) && !ITEMS[s.id].eq && !BAG[s.id] && s.id !== 'flecha' && sel[0] === 's') hand = s.id;
+  $('top').innerHTML = `${slots.filter(Boolean).length} de ${slots.length} espaços<span>Nível 12</span><span>1.240 moedas</span>`;
+  $('tabs').innerHTML = TABS.map(([id, name, glyph]) => `<button class="tab" role="tab" data-tab="${id}" aria-label="${name}" aria-selected="${id === tab}"><svg viewBox="0 0 32 32" aria-hidden="true">${glyph}</svg>${id === tab ? `<span>${name}</span>` : ''}</button>`).join('');
+  const keys = view(), sheets = keys.length / SHEET;
+  sheet = Math.min(sheet, sheets - 1);
+  $('faixa').innerHTML = Array.from({ length: sheets }, (_, i) => `<div class="folha" ${i === sheet ? '' : 'inert'}>${keys.slice(i * SHEET, (i + 1) * SHEET).map(k => slotHtml(k)).join('')}</div>`).join('');
+  slide();
+  for (const [id, to] of [['volta', sheet - 1], ['passa', sheet + 1]]) {
+    $(id).hidden = to < 0 || to >= sheets; $(id).dataset.f = to; $(id).setAttribute('aria-label', `Página ${to + 1} de ${sheets}`);
+  }
+  $('barra').innerHTML = BAR.map(k => slotHtml(k)).join('');
+  const own = [cursor, ...slots, ...craft].filter(Boolean).map(s => ITEMS[s.id].eq), shown = k => !EXTRAS.includes(k) || extras && (k === 'aljava' || worn[k] || own.includes(k));
+  const places = extra => Object.keys(PLACES).filter(k => EXTRAS.includes(k) === extra && shown(k)).map(k => slotHtml('e' + k, PLACES[k][1])).join('');
+  const more = `${extras ? 'Esconder' : 'Mostrar'} acessórios`;
+  $('equip').innerHTML = `${places(false)}<div id="extras"><button id="mais" data-act="extras" aria-expanded="${extras}" aria-label="${more}" title="${more}"><svg viewBox="0 0 4 7" aria-hidden="true"><path d="M4 0v1H3v1H2v1H1v1h1v1h1v1h1v1H3V6H2V5H1V4H0V3h1V2h1V1h1V0z"/></svg></button>${places(true)}</div>`;
+  const full = `<img src="${ICON.vida}" alt="">`;
+  $('life').innerHTML = `<div role="img" aria-label="Vida 20 de 20">${full.repeat(10)}</div><div role="img" aria-label="Fome ${food} de 20">${Array.from({ length: 10 }, (_, i) => `<img src="${ICON.bife}" alt="" style="opacity:${food >= i * 2 + 2 ? 1 : food > i * 2 ? .6 : .25}">`).join('')}</div>`;
+  $('hudbar').innerHTML = BAR.map(k => `<span>${get(k) ? inner(get(k)) : ''}</span>`).join('');
+  const carry = crafted ? [crafted] : [...new Set(craft.filter(Boolean).map(s => s.id))];
+  $('hero').setAttribute('aria-label', carry.length ? `Personagem segurando ${carry.map(id => ITEMS[id].name).join(', ')}` : 'Personagem com o equipamento atual');
+  drawInfo(); drawCraft(); drawCursor();
+  if (focus && !closed) {
+    const el = document.querySelector(`main [data-k="${sel}"]`); el?.focus({ preventScroll: true });
+    if (el && focus === 'keys') { const b = el.getBoundingClientRect(); drawCursor(b.x + b.width * .7, b.y + b.height * .7); }
+  }
+  hero.sync?.();
+}
+function select(k) {
+  if (k === sel && !peek) return;
+  const old = get(sel); if (old?.in && k !== sel) old.at = 0;
+  sel = k; peek = null; magic = false;
+  document.querySelectorAll('.slot.on').forEach(e => e.classList.remove('on'));
+  document.querySelectorAll(`[data-k="${k}"]`).forEach(e => e.classList.add('on'));
+  const s = get(k); if (s && ['arma', 'ferramenta'].includes(ITEMS[s.id].cat) && !ITEMS[s.id].eq && !BAG[s.id] && s.id !== 'flecha' && k[0] === 's') hand = s.id;
+  drawInfo(); hero.sync?.();
+}
+const ACTS = { main, drop, sort, pick, off: () => swap(sel, 'emao'), spell: () => { magic = !magic; }, close: toggleOpen, extras: toggleExtras, help: () => { $('ajuda').hidden = !$('ajuda').hidden; }, book: () => { book = !book; variants = null; peek = null; }, only: () => { only = !only; page = 0; }, before: () => page--, after: () => page++ };
+const run = name => { ACTS[name](); draw(name === 'help' || name === 'close' ? false : 'keys'); };
+function openTab(id) {
+  const from = TABS.findIndex(t => t[0] === tab), to = TABS.findIndex(t => t[0] === id);
+  tab = id; variants = null; peek = null;
+  if (id !== 'tudo') { const first = slots.findIndex(s => s && inTab(s.id, id)); if (first >= 0) sel = 's' + first; }
+  sheet = Math.max(0, Math.floor(view().indexOf(sel) / SHEET));
+  draw(true);
+  if (from !== to) $('grid').animate([{ transform: `translateX(${to > from ? 48 : -48}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' });
+}
+const nextTab = by => openTab(TABS[(TABS.findIndex(t => t[0] === tab) + by + TABS.length) % TABS.length][0]);
+function step(dx, dy) {
+  const keys = view(), at = keys.indexOf(sel), edge = dx > 0 ? at % 7 === 6 && sheet < keys.length / SHEET - 1 : dx < 0 && at % 7 === 0 && sheet > 0;
+  if (at >= 0 && edge) { sheet += dx; select(keys[at + dx * (SHEET - 6)]); return draw('keys'); }
+  const all = [...document.querySelectorAll('main .slot[data-k]')].filter(e => e.offsetParent && !e.closest('[inert]')), cur = all.find(e => e.dataset.k === sel) || all[0], a = cur.getBoundingClientRect();
+  let best, score = 1e9;
+  for (const e of all) {
+    const b = e.getBoundingClientRect(), x = b.x + b.width / 2 - a.x - a.width / 2, y = b.y + b.height / 2 - a.y - a.height / 2;
+    const ahead = x * dx + y * dy, off = Math.abs(x * dy) + Math.abs(y * dx);
+    if (ahead > 4 && ahead + off * 2.5 < score) { score = ahead + off * 2.5; best = e; }
+  }
+  if (best) { select(best.dataset.k); draw('keys'); }
+}
+
+// ---------- Teclado ----------
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (e.target.id === 'busca') { if (k === 'escape' || k === 'enter') { e.target.blur(); e.preventDefault(); } return; }
+  if (e.ctrlKey && k === 'q' && !closed) { drop(true); draw('keys'); e.preventDefault(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === 'e' || k === 'escape' && !closed) { if (!$('ajuda').hidden) $('ajuda').hidden = true; else run('close'); e.preventDefault(); return; }
+  if (k === 'p') { hero.pause(); return; }
+  if (closed) return;
+  const arrows = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }, button = e.target.closest?.('button:not([data-k])');
+  const names = { f: 'off', q: 'drop', o: 'sort', c: 'pick', h: 'help' };
+  if (arrows[k]) step(...arrows[k]);
+  else if (k === 'pageup' || k === 'pagedown') turn(sheet + (k === 'pageup' ? -1 : 1));
+  else if (k === 'a') nextTab(-1);
+  else if (k === 'd') nextTab(1);
+  else if (k === 'enter' && !button) { if (!e.repeat) run('main'); }
+  else if (k === ' ' && !button) { click(sel, false); draw('keys'); }
+  else if (/^[1-9]$/.test(k)) { swap(sel, 's' + (k - 1)); draw('keys'); }
+  else if (k === 'y') { if (!magic) { magic = true; drawInfo(); } }
+  else if (k === 't' && book) $('busca').focus();
+  else if (names[k]) run(names[k]);
+  else return;
+  e.preventDefault();
+});
+addEventListener('keyup', e => { if (e.key.toLowerCase() === 'y' && magic) { magic = false; drawInfo(); } });
+
+// ---------- Mouse ----------
+let press = null, last = { k: '', t: -1e4, right: false };
+const slotAt = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('main .slot[data-k]')?.dataset.k;
+const outside = e => !!document.elementFromPoint(e.clientX, e.clientY)?.closest('#hero,#world');
+addEventListener('pointerdown', e => {
+  if (closed || e.pointerType !== 'mouse' || e.button > 1 && e.button !== 2) return;
+  if (variants && !e.target.closest('#vars')) { variants = null; drawCraft(); }
+  const k = slotAt(e), right = e.button === 2;
+  if (e.button === 1) return;
+  if (!k) { if (cursor && outside(e)) { dropCursor(right); draw(); } return; }
+  const twice = !right && !last.right && last.k === k && e.timeStamp - last.t < 300;
+  last = { k, t: twice ? -1e4 : e.timeStamp, right }; sel = k; peek = null;
+  if (twice && e.shiftKey && lastQuick) quickSame(k);
+  else if (twice && cursor && !get(k)) gather();
+  else if (e.shiftKey) quick(k);
+  else if (cursor) paint = { right, keys: [k], single: k === 'r' || !!get(k) && !joins(get(k), cursor) || !!BAG[cursor.id] || !fits(k, cursor) };
+  else { click(k, right); press = { k, right }; }
+  draw(true); drawCursor(e.clientX, e.clientY); e.preventDefault();
+});
+addEventListener('pointermove', e => {
+  if (closed || e.pointerType !== 'mouse') return;
+  drawCursor(e.clientX, e.clientY);
+  const k = slotAt(e);
+  if (paint && k && !paint.single && !paint.keys.includes(k) && canPaint(k)) { paint.keys.push(k); draw(); }
+  if (k && (e.movementX || e.movementY) && !paint) select(k);
+});
+addEventListener('pointerup', e => {
+  if (e.pointerType !== 'mouse') return;
+  if (paint) { const p = paint; if (p.keys.length > 1) spread(); paint = null; if (p.keys.length < 2) click(p.keys[0], p.right); draw(true); }
+  else if (press && cursor) {
+    const k = slotAt(e);
+    if (k && k !== press.k) { click(k, false); sel = k; draw(true); } else if (!k && outside(e)) { dropCursor(false); draw(); }
+  }
+  press = null;
+});
+addEventListener('pointercancel', () => { paint = press = null; draw(); });
+let wheel = 0, turned = -1e4;
+addEventListener('wheel', e => {
+  const k = slotAt(e), s = k && get(k), side = Math.abs(e.deltaX) > Math.abs(e.deltaY), by = side ? e.deltaX : e.deltaY;
+  if (closed || !e.target.closest('#pack') || innerWidth < 1000 && !side) return;
+  e.preventDefault();
+  if (s?.in?.length && s.id === 'bolsa' && !side && e.timeStamp - turned > 500) {
+    if (k !== sel) select(k);
+    s.at = ((s.at || 0) + Math.sign(by) + s.in.length) % s.in.length; return drawInfo();
+  }
+  if (e.timeStamp - turned < 160) return;
+  wheel = wheel * by < 0 ? by : wheel + by;
+  if (Math.abs(wheel) > 40) { turned = e.timeStamp; turn(sheet + Math.sign(wheel)); wheel = 0; }
+}, { passive: false });
+$('grid').addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  const track = $('faixa'), move = v => { track.style.transition = 'none'; slide(v.clientX - e.clientX); };
+  const end = v => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+    track.style.transition = ''; const x = v.type === 'pointerup' ? v.clientX - e.clientX : 0;
+    turn(sheet - (Math.abs(x) > 45 ? Math.sign(x) : 0));
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+});
+addEventListener('contextmenu', e => {
+  const r = e.target.closest('[data-r]'), k = e.target.closest('main .slot[data-k]')?.dataset.k;
+  if (e.target.id === 'busca') return;
+  e.preventDefault();
+  if (r) { const v = RECIPES[r.dataset.r].group; if (v) { variants = v; drawCraft(); } }
+  else if (k && e.pointerType === 'touch') { sel = k; click(k, true); draw(true); }
+});
+addEventListener('pointerover', e => { const r = e.target.closest?.('[data-r]'); if (r) { const next = RECIPES[r.dataset.r]; if (next !== peek) { peek = next; drawInfo(); } } else if (peek && !e.target.closest?.('#info')) { peek = null; drawInfo(); } });
+addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'), a = e.target.closest('[data-act]'), r = e.target.closest('[data-r]'), rt = e.target.closest('[data-rt]'), f = e.target.closest('[data-f]'), k = e.target.closest('main .slot[data-k]')?.dataset.k;
+  if (t) openTab(t.dataset.tab);
+  else if (f) turn(+f.dataset.f);
+  else if (r) { place(RECIPES[r.dataset.r], e.shiftKey); draw(); }
+  else if (rt) { rtab = rt.dataset.rt; page = 0; draw(); }
+  else if (a) run(a.dataset.act);
+  else if (e.pointerType === 'touch' && cursor && outside(e)) { dropCursor(false); draw(); }
+  else if (k && e.pointerType === 'touch') { if (cursor || sel === k) click(k, false); else select(k); draw('keys'); }
+});
+$('busca').oninput = () => { page = 0; drawCraft(); };
+setInterval(() => { EFFECTS.forEach(e => { e[2] = Math.max(0, e[2] - 1); }); drawEffects(); }, 1000);
+drawEffects();
+
+// ---------- Mundo e personagem ----------
+const hero = { pause() {} };
+function start3d() {
+  const T = THREE, texture = c => { const t = new T.CanvasTexture(c); t.magFilter = T.NearestFilter; t.minFilter = T.NearestFilter; return t; };
+  const lit = c => new T.MeshLambertMaterial({ map: texture(c) });
+
+  function world() {
+    const W = innerWidth + 40, H = innerHeight + 40, r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), scene = new T.Scene(), rnd = random(42);
+    r.setSize(W, H, false); r.shadowMap.enabled = true;
+    const sky = canvas(4, 256), x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#4f9fb8'); g.addColorStop(.62, '#f6d9a6'); g.addColorStop(1, '#f6d9a6'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    scene.background = new T.CanvasTexture(sky); scene.fog = new T.Fog('#e9cfa4', 45, 170);
+    const cam = new T.PerspectiveCamera(60, W / H, .1, 300);
+    scene.add(new T.HemisphereLight('#dff1ff', '#6b6a4a', .75));
+    const sun = new T.DirectionalLight('#ffd9a0', .85); sun.position.set(-60, 55, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, far: 260 }); sun.shadow.bias = -.002; scene.add(sun);
+    const you = [-5, 5], cubes = [], cube = (a, b, c, col, h = 1) => cubes.push([a, b, c, col, h]);
+    const height = (a, c) => {
+      const lake = Math.hypot((a - 4) / 26, (c + 34) / 17), hills = 5 + Math.sin(a * .13) * 1.6 + Math.cos(c * .17 + a * .05) * 1.6;
+      const far = Math.max(0, -c - 62) * (.55 + .45 * Math.sin(a * .085 + 1) + .2 * Math.sin(a * .31));
+      return Math.max(0, Math.round(Math.min(hills, lake < 1.3 ? (lake - .72) * 11 : 99) + far + Math.max(0, 5 - Math.hypot(a - you[0], c - you[1]) * .5)));
+    };
+    // Olhos do jogador: 1,62 bloco acima do chão, como no jogo.
+    const eye = height(...you) + 2.12; cam.position.set(you[0], eye, you[1]); cam.lookAt(5, eye - 7, -40);
+    for (let a = -84; a < 90; a++) for (let c = -110; c < 14; c++) {
+      const h = height(a, c), v = rnd() * .12 - .06;
+      const near = Math.hypot(a - you[0], c - you[1]) < 24, ground = tone(h > 27 ? '#eef2ee' : h > 15 ? '#8c938f' : h < 4 ? '#d8c48c' : '#86ad4e', v);
+      if (near && h > 3) { cube(a, h, c, ground); for (let i = 1; i < 4; i++) cube(a, h - i, c, tone('#87603f', v)); }
+      else cube(a, h / 2, c, ground, h + 1);
+      if (h > 4 && h < 13 && rnd() < .017 && Math.hypot(a - 20, c + 12) > 14 && Math.hypot(a - you[0], c - you[1]) > 19) {
+        const t = 4 + Math.floor(rnd() * 3), leaf = rnd() < .22 ? '#d98b3f' : '#4f8b45';
+        cube(a, h + t / 2, c, '#5f452e', t);
+        for (let i = -2; i < 3; i++) for (let k = -2; k < 3; k++) for (let j = 0; j < 4; j++) if (Math.abs(i) + Math.abs(k) + (j > 1) * 2 < 4) cube(a + i, h + t + j - .5, c + k, tone(leaf, rnd() * .2 - .1));
+      }
+    }
+    // Vila do clã na margem, com o coração sobre o pedestal de pedra.
+    [[9, -13, 7], [27, -19, 6]].forEach(([a, c, n]) => {
+      const b = height(a, c) + 1;
+      for (let i = 0; i < n; i++) for (let k = 0; k < 6; k++) {
+        for (let j = 0; j < 4; j++) if (!i || !k || i > n - 2 || k > 4) cube(a + i, b + j, c + k, j === 2 && (i === 2 || k === 2) ? '#ffe09a' : (i % (n - 1) || k % 5) ? '#c1925a' : '#5f452e');
+        for (let j = 0; j < 3; j++) if (k >= j && k < 6 - j) cube(a + i, b + 4 + j, c + k, '#a5503b');
+      }
+    });
+    { const b = height(21, -9) + 1; for (let i = -1; i < 2; i++) for (let k = -1; k < 2; k++) cube(21 + i, b, -9 + k, '#8b908d'); cube(21, b + 1, -9, '#d9794a'); cube(21, b + 2, -9, '#d8433c'); cube(21, b + 3, -9, '#d9794a'); }
+    const grain = texture(pixels(16, 16, () => tone('#e4e4e4', rnd() * .22 - .11))); grain.minFilter = T.NearestMipmapLinearFilter;
+    const mesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshLambertMaterial({ map: grain }), cubes.length), m = new T.Matrix4(), col = new T.Color();
+    cubes.forEach(([a, b, c, k, h], i) => { m.makeScale(1, h, 1); m.setPosition(a, b, c); mesh.setMatrixAt(i, m); mesh.setColorAt(i, col.set(k)); });
+    mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+    const water = new T.Mesh(new T.PlaneGeometry(200, 130), new T.MeshLambertMaterial({ color: '#3f93a8', transparent: true, opacity: .86 }));
+    water.rotation.x = -Math.PI / 2; water.position.set(0, 3.2, -48); scene.add(water);
+    r.render(scene, cam);
+    const out = $('world'); out.width = W; out.height = H; out.getContext('2d').drawImage(r.domElement, 0, 0);
+    r.dispose(); r.forceContextLoss();
+  }
+
+  const r = new T.WebGLRenderer({ canvas: $('hero'), alpha: true, antialias: true }), scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 1, 400);
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true;
+  scene.add(new T.HemisphereLight('#dcecf5', '#7d6f55', .62));
+  const sun = new T.DirectionalLight('#ffe2b4', .58); sun.position.set(-40, 60, 50); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, far: 180 }); sun.shadow.bias = -.004; scene.add(sun);
+
+  const faces = ['right', 'left', 'top', 'bottom', 'front', 'back'];
+  function box(w, h, d, paint, grow = 0) {
+    const size = f => f === 'right' || f === 'left' ? [d, h] : f === 'top' || f === 'bottom' ? [w, d] : [w, h];
+    const seed = random(w * 31 + h * 7 + d + 3);
+    const mats = faces.map(f => { const [a, b] = size(f); return lit(pixels(a, b, (x, y) => tone(typeof paint === 'string' ? paint : paint(f, x, y, a, b), seed() * .1 - .05))); });
+    const m = new T.Mesh(new T.BoxGeometry(w + grow, h + grow, d + grow), mats);
+    m.castShadow = m.receiveShadow = true; return m;
+  }
+  const at = (m, x, y, z, parent) => { m.position.set(x, y, z); parent.add(m); return m; };
+  const joint = (x, y, z, parent) => at(new T.Group(), x, y, z, parent);
+
+  function extrude(id) {
+    const g = GRID[id], pos = [], col = [], idx = [], full = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 && g[y * 16 + x], c = new T.Color();
+    const quad = (v, k) => { const n = pos.length / 3; v.forEach(p => { pos.push(...p); col.push(k.r, k.g, k.b); }); idx.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (full(x, y)) {
+      c.set(g[y * 16 + x]); const a = x - 8, b = 8 - y, z = .5;
+      quad([[a, b - 1, z], [a + 1, b - 1, z], [a + 1, b, z], [a, b, z]], c); quad([[a + 1, b - 1, -z], [a, b - 1, -z], [a, b, -z], [a + 1, b, -z]], c);
+      if (!full(x, y - 1)) quad([[a, b, z], [a + 1, b, z], [a + 1, b, -z], [a, b, -z]], c);
+      if (!full(x, y + 1)) quad([[a, b - 1, -z], [a + 1, b - 1, -z], [a + 1, b - 1, z], [a, b - 1, z]], c);
+      if (!full(x - 1, y)) quad([[a, b - 1, -z], [a, b - 1, z], [a, b, z], [a, b, -z]], c);
+      if (!full(x + 1, y)) quad([[a + 1, b - 1, z], [a + 1, b - 1, -z], [a + 1, b, -z], [a + 1, b, z]], c);
+    }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true })); m.castShadow = true; return m;
+  }
+  const made = {};
+  function model(id) {
+    if (!made[id]) {
+      if (BLOCKS[id]) { const [t, s] = BLOCKS[id].map(k => lit(tile[k])); made[id] = new T.Mesh(new T.BoxGeometry(11, 11, 11), [s, s, t, t, s, s]); made[id].castShadow = true; }
+      else made[id] = extrude(id);
+    }
+    return made[id].clone();
+  }
+
+  // Personagem de exemplo. No mod, entra a skin do próprio jogador.
+  const SKIN = '#b77a50', HAIR = '#2b2430', CLOTH = '#8c3140', SHIRT = '#e8dcc0', TROUSER = '#3c4656', LEATHER = '#6d4529';
+  const body = new T.Group(); scene.add(body);
+  const hips = joint(0, 12, 0, body), head = joint(0, 12, 0, hips);
+  at(box(8, 12, 4, (f, x, y) => y > 8 && y < 10 ? (f === 'front' && (x === 3 || x === 4) ? GOLD : LEATHER) : f === 'front' && y < 4 && x > 2 + y / 3 && x < 5 - y / 3 + .5 ? SHIRT : y > 9 ? tone(CLOTH, -.2) : CLOTH), 0, 6, 0, hips);
+  at(box(8, 8, 8, (f, x, y) => {
+    if (f === 'top' || f === 'back') return HAIR; if (f === 'bottom') return SKIN;
+    if (f !== 'front') return y < 4 || (f === 'right' ? x > 3 : x < 4) && y < 7 ? HAIR : SKIN;
+    if (y < 2 || y === 2 && (x < 3 || x === 7)) return HAIR;
+    if (y === 4) return x === 1 || x === 6 ? '#f7f1e4' : x === 2 || x === 5 ? '#2f6b57' : SKIN;
+    if (y === 3 && (x === 1 || x === 2 || x === 5 || x === 6)) return tone(SKIN, -.38);
+    return y === 6 && x > 2 && x < 5 ? '#8a4a35' : y === 5 && (x === 3 || x === 4) ? tone(SKIN, -.14) : SKIN;
+  }), 0, 4, 0, head);
+  at(box(9, 3, 5, '#d9794a'), 0, 11.4, 0, hips);
+  const limb = (x, y, parent, paint) => { const j = joint(x, y, 0, parent); at(box(4, 12, 4, paint), 0, -5, 0, j); return j; };
+  const sleeve = (f, x, y) => y < 7 ? SHIRT : y === 7 ? LEATHER : SKIN, trouser = (f, x, y) => y < 8 ? TROUSER : LEATHER;
+  const armR = limb(-6, 11, hips, sleeve), armL = limb(6, 11, hips, sleeve), legR = limb(-2, 11, body, trouser), legL = limb(2, 11, body, trouser);
+  legR.position.y = legL.position.y = 11; legR.rotation.x = -.07; legL.rotation.x = .07;
+  at(box(8, 9, 4, (f, x, y) => y === 3 || f === 'back' && (x === 2 || x === 5) ? LEATHER : '#a98d5c'), 0, 6, -4.2, hips);
+  at(box(10, 3, 3, (f, x) => x === 2 || x === 7 ? LEATHER : '#4f7f78'), 0, 12, -4.4, hips);
+
+  const wear = new T.Group(), parts = [];
+  const plate = (parent, w, h, d, c, x, y, z, grow = .7) => { const m = box(w, h, d, (f, i, j, a, b) => !j ? tone(c, .3) : j === b - 1 ? tone(c, -.3) : c, grow); at(m, x, y, z, parent); parts.push(m); };
+  function dress() {
+    parts.splice(0).forEach(m => m.parent.remove(m));
+    const c = k => worn[k] && (['tunica', 'capuz'].includes(worn[k].id) ? HIDE : '#a9b4b8');
+    if (c('cabeca')) { const k = c('cabeca'); plate(head, 8, 3, 8, k, 0, 7, 0, 1); plate(head, 1, 5, 7, k, -4.1, 3, -.6); plate(head, 1, 5, 7, k, 4.1, 3, -.6); plate(head, 8, 5, 1, k, 0, 3, -4.1); }
+    if (c('peito')) { const k = c('peito'); plate(hips, 8, 7, 4, k, 0, 6.4, 0); plate(armR, 4, 4, 4, k, -.2, -.6, 0, 1); plate(armL, 4, 4, 4, k, .2, -.6, 0, 1); }
+    if (c('pernas')) [legR, legL].forEach(l => plate(l, 4, 6, 4, c('pernas'), 0, -2.4, 0, .5));
+    if (c('pes')) [legR, legL].forEach(l => plate(l, 4, 4, 4, c('pes'), 0, -9, 0, .9));
+    if (worn.mao?.id === 'escudo') { const m = extrude('escudo'); m.scale.set(.85, .85, 1.6); m.rotation.y = Math.PI / 2; at(m, 3.2, -6, 1, armL); parts.push(m); }
+    else if (worn.mao) { const m = model(worn.mao.id); m.scale.setScalar(BLOCKS[worn.mao.id] ? .45 : .6); at(m, 0, -9.5, 4, armL); parts.push(m); }
+    if (worn.aljava) { const m = model(worn.aljava.id); m.scale.set(.6, .6, 2); m.rotation.y = Math.PI / 2; at(m, -5, .5, -1.5, hips); parts.push(m); }
+  }
+
+  const carried = new T.Group(); hips.add(carried);
+  const thrown = new T.Group(); scene.add(thrown);
+  let held = null, spare = null, key = '', flying = [], seen = new WeakSet(), heroPose = 0, busy = false, shown = 0, pop = 1, grip = 0, close = 0;
+  const mean = v => v.reduce((a, b) => a + b, 0) / v.length;
+  function sync() {
+    const next = JSON.stringify([worn, craft.map(s => s && s.id), crafted, crafts, hand, slots.slice(0, 9).map(s => s && s.id)]);
+    if (next !== key) {
+      key = next; dress(); carried.clear();
+      const full = [0, 1, 2, 3].filter(i => craft[i]), midX = mean(full.map(i => i % 2)), midY = mean(full.map(i => i >> 1));
+      busy = !!crafted || full.length > 0;
+      const carry = (id, big, x, y, z, tilt) => { const m = model(id); m.scale.setScalar(BLOCKS[id] ? big * .85 : big); if (!BLOCKS[id]) m.scale.z = Math.max(1, big); m.rotation.set(-.2, tilt, 0); at(m, x, y, z, carried); };
+      if (crafted) { carry(crafted, .8, 0, 1.6, .6, .3); if (crafts !== shown) pop = 0; }
+      else full.forEach(i => carry(craft[i].id, .46, (i % 2 - midX) * 5.4, 1 + (midY - (i >> 1)) * 5, i > 1 ? .5 : 0, i % 2 ? -.3 : .3));
+      shown = crafts;
+      // As mãos fecham na largura do que está sendo segurado.
+      const half = Math.max(0, ...carried.children.map(m => { m.geometry.computeBoundingBox(); return Math.abs(m.position.x) + m.geometry.boundingBox.max.x * m.scale.x; }));
+      grip = busy ? Math.max(-.2, Math.min(.3, (4.4 - half) / 11)) : 0;
+      carried.position.set(0, 3.6, 7.6);
+      if (held) held.parent.remove(held); if (spare) spare.parent.remove(spare); held = spare = null;
+      const has = id => slots.some(s => s && s.id === id);
+      if (!busy && has(hand)) { held = new T.Group(); held.scale.set(.8, .8, 1); held.rotation.set(0, -Math.PI / 2 - .95, 0); held.rotateZ(hand === 'arco' ? .2 : .55); at(extrude(hand), hand === 'arco' ? -2 : 4.5, hand === 'arco' ? 2 : 4.5, 0, held); at(held, 0, -9.5, 1, armR); }
+      const other = slots.slice(0, 9).find(s => s && ['espada', 'duplo', 'arco', 'varinha'].includes(s.id) && (s.id !== hand || busy));
+      if (other) { spare = extrude(other.id); spare.scale.set(1.25, 1.25, 1.2); at(spare, 1, 8, -7.4, hips); }
+    }
+    for (const g of ground) if (!seen.has(g)) {
+      seen.add(g); const m = model(g.id); m.scale.setScalar(BLOCKS[g.id] ? .32 : .36); m.visible = false; thrown.add(m);
+      flying.push({ m, t: 0, side: flying.length % 5 * 3 - 6 });
+    }
+    paint();
+  }
+  let turn = .32, look = [0, 0], paused = false, clock = 0, before = 0;
+  function pose(dt) {
+    const target = busy ? 1 : 0; heroPose += (target - heroPose) * Math.min(1, dt * 9); close += (grip - close) * Math.min(1, dt * 9);
+    const b = Math.sin(clock * 1.7);
+    body.rotation.y = turn; hips.position.y = 12 + b * .12;
+    armR.rotation.set(-.72 * heroPose - (busy ? 0 : .45) + b * .02, 0, -.07 * (1 - heroPose) + close - b * .015); armL.rotation.set(-.72 * heroPose + b * .02, 0, .07 * (1 - heroPose) - close + b * .015);
+    head.rotation.y += ((look[0] - turn * .5) - head.rotation.y) * Math.min(1, dt * 7); head.rotation.x += (look[1] - head.rotation.x) * Math.min(1, dt * 7);
+    pop = Math.min(1, pop + dt * 4); carried.scale.setScalar(1 - (1 - pop) ** 2 * .7 + Math.sin(pop * Math.PI) * .16);
+    carried.position.y = 3.6 + b * .1;
+    for (const f of flying) {
+      f.t += dt; f.m.visible = true;
+      f.m.position.set(f.side * f.t * 2, 17 + 26 * f.t - 95 * f.t * f.t, 8 + 14 * f.t); f.m.rotation.y = f.t * 4 + f.side;
+    }
+    flying = flying.filter(f => f.t < 1 || thrown.remove(f.m) && false);
+  }
+  function paint() { r.render(scene, cam); }
+  function size() {
+    const c = $('hero'), w = c.clientWidth, h = c.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
+    const wide = innerWidth > 999; cam.position.set(0, 23, wide ? 120 : Math.max(112, 80 / Math.min(1, w / h))); cam.lookAt(0, wide ? 14.5 : 15.5, 0);
+    if (wide) cam.setViewOffset(w, h, -.272 * w, 0, w, h); else cam.clearViewOffset();
+    cam.updateProjectionMatrix(); paint();
+  }
+  function loop(now) {
+    const dt = Math.min(.1, (now - before) / 1000); before = now;
+    if (!paused) clock += dt;
+    pose(paused ? 1 : dt); paint(); requestAnimationFrame(loop);
+  }
+  $('hero').addEventListener('pointerdown', e => {
+    if (cursor || e.button) return;
+    const x = e.clientX, from = turn, move = v => { turn = from + (v.clientX - x) * .011; }, end = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  });
+  addEventListener('pointermove', e => { const b = $('hero').getBoundingClientRect(); look = [Math.max(-.7, Math.min(.7, (e.clientX - b.x - b.width * (innerWidth > 999 ? .772 : .5)) / 1100)), Math.max(-.25, Math.min(.35, (e.clientY - b.y - b.height * .3) / 1300))]; });
+  hero.sync = sync;
+  hero.pause = () => { paused = !paused; };
+  let wait; addEventListener('resize', () => { size(); clearTimeout(wait); wait = setTimeout(world, 250); });
+  world(); size(); requestAnimationFrame(loop);
+}
+try { start3d(); } catch (error) { console.error(error); say('O 3D não abriu neste navegador. O inventário funciona sem ele.'); }
+draw(true);
+}
+</script>
+</body>
+</html>

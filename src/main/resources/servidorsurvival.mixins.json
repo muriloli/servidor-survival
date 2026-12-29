@@ -3,9 +3,12 @@
 	"package": "dev.servidorsurvival.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"InventoryMenuMixin",
+		"InventoryMixin",
 		"LivingEntityMixin",
 		"PackRepositoryMixin",
 		"PlayerListAccessor",
+		"ServerPlaceRecipeMixin",
 		"ServerPlayerMixin"
 	],
 	"injectors": {

@@ -5,10 +5,13 @@
 	"client": [
 		"AbstractClientPlayerMixin",
 		"AvatarRendererMixin",
+		"AbstractContainerScreenAccessor",
+		"AbstractContainerScreenMixin",
 		"BiomeManagerAccessor",
 		"ClientPacketListenerMixin",
 		"GameRendererMixin",
 		"GuiGraphicsExtractorAccessor",
+		"GuiMixin",
 		"GuiRendererMixin",
 		"HumanoidModelMixin",
 		"ItemInHandLayerMixin",
@@ -21,7 +24,8 @@
 		"AtmosphericFogMixin",
 		"ClientLevelAccessor",
 		"CloudRendererMixin",
-		"SkyRendererMixin"
+		"SkyRendererMixin",
+		"OptionsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

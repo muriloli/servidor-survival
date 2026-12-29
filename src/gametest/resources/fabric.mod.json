@@ -17,7 +17,8 @@
 			"dev.servidorsurvival.gametest.FirearmPoseClientGameTest",
 			"dev.servidorsurvival.gametest.FirearmArmorClientGameTest",
 			"dev.servidorsurvival.gametest.CloudsClientGameTest",
-			"dev.servidorsurvival.gametest.RainClientGameTest"
+			"dev.servidorsurvival.gametest.RainClientGameTest",
+			"dev.servidorsurvival.gametest.BagClientGameTest"
 		]
 	},
 	"depends": {
