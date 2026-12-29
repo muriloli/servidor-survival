@@ -38,6 +38,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Loja no site**: em `/loja`, com anúncios, contratos e preço médio dos últimos 30 dias, busca, categorias e ordem. Só consulta: comprar, vender e entregar continuam no jogo.
 - **Privacidade no site**: saldo, extrato, base e coração só aparecem para o dono ou o próprio clã. Nível, quests concluídas, anúncios, contratos e quem está online aparecem para todos que entram.
 - **Login do site**: a senha é conferida pelo EasyAuth e não é guardada nem escrita no log. Cinco erros travam o nome por 5 minutos. O link do `/mapa` serve uma vez, vale 5 minutos e também atende quem usa conta original e não tem senha. A sessão dura 24 horas e acaba ao reiniciar o servidor.
+- **Máquinas do Create**: não quebram, não colocam e não puxam blocos em terreno protegido, a não ser que venham de um terreno do mesmo dono. Vale para broca, serra, mão mecânica, colheitadeira, arado, rolo, dispensador móvel, cano, polia de mangueira, canhão de esquemas e estruturas móveis. Na estrutura móvel conta o lugar onde ela foi montada, e o que ela soltaria em terreno alheio cai como item.
 - **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
@@ -262,6 +263,8 @@ São quatro conjuntos de quatro peças. Os três primeiros têm a mesma defesa d
 - Livros e pergaminhos de magia que já existiam continuam no inventário, sem efeito. No criativo eles ainda aparecem na lista de itens.
 - Com o Lithosphere, não usar `/locate biome`: a busca passa de 60 s e o servidor cai. Procurar um monumento parou o servidor por 5 a 29 s, e o mapa do oceano vendido pelo cartógrafo usa a mesma busca.
 - O coração pode ser cercado de blocos dentro de um terreno protegido, e o atacante não consegue abrir caminho. Precisa de uma decisão.
+- Máquina do Create fora de qualquer terreno não mexe no terreno protegido nem quando é do próprio dono: ela precisa estar dentro dele. Entre terrenos de dois membros do mesmo clã ela também para, porque a regra olha o dono do terreno.
+- Braço mecânico e funil do Create podem tirar itens de um baú protegido que fique encostado na divisa.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.
 - Com um só atacante, o coração de nível 1 leva cerca de 5 minutos para cair (100 golpes, um a cada 3 s).

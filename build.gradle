@@ -65,6 +65,7 @@ dependencies {
 	clientCompileOnly "maven.modrinth:BVzZfTc1:${project.entity_texture_version_id}"
 	clientCompileOnly "com.electronwill.night-config:core:${project.night_config_version}"
 	clientCompileOnly fileTree('mods-adaptados') { include '*.jar' }
+	compileOnly "maven.modrinth:dKvj0eNn:${project.create_version_id}"
 	clientCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
 	gametestCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
 	localRuntime "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"

@@ -109,6 +109,16 @@
 			"sha512": "563616598628a47cd2cedc6b26ffcc37c4bbd5ffc068c3e62281dc0ccd740967d869bc0e2014b6bb714df8512ef665b12dd78bfc2177d2c93ad071e35561bf38"
 		},
 		{
+			"nome": "create-fly",
+			"versao": "26.2-6.0.9-3",
+			"lado": "ambos",
+			"arquivo": "create-fly-26.2-6.0.9-3.jar",
+			"tamanho": 21538658,
+			"url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/e32XSeJW/create-fly-26.2-6.0.9-3.jar",
+			"sha1": "46c25090eda26216d46bbbf823e416b2cd68ec3e",
+			"sha512": "25cb201be76bb3da0894d68c1a7a2118e08f5d7e040163460dcda3e8569a08a42a8df3606d0bddc99e425444e28f1f0de926f22b68759f12b5e404d2a20394f2"
+		},
+		{
 			"nome": "distanthorizons",
 			"versao": "3.5.0-26.2",
 			"lado": "cliente",
