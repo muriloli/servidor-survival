@@ -29,6 +29,11 @@ fabricApi {
 	}
 }
 
+// As nossas nuvens estão guardadas, mas o teste delas continua valendo.
+loom.runs.named('clientGameTest') {
+	vmArg '-Dservidorsurvival.nuvens=true'
+}
+
 repositories {
 	exclusiveContent {
 		forRepository {
@@ -58,6 +63,9 @@ dependencies {
 	clientCompileOnly "maven.modrinth:ohNO6lps:${project.forge_config_version_id}"
 	clientCompileOnly "com.electronwill.night-config:core:${project.night_config_version}"
 	clientCompileOnly fileTree('mods-adaptados') { include '*.jar' }
+	clientCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
+	gametestCompileOnly "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
+	localRuntime "maven.modrinth:nrikgvxm:${project.particle_rain_version_id}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
@@ -83,6 +91,15 @@ java {
 tasks.withType(JavaCompile).configureEach {
 	options.release = 25
 	options.encoding = 'UTF-8'
+}
+
+def assinaturas = file('src/assinaturas/java')
+
+// Só as assinaturas do ImmersiveVFX, do Sodium e do Distant Horizons que o nosso código chama. Nada daqui vai para o jar.
+compileClientJava {
+	inputs.dir assinaturas
+	options.sourcepath = files(assinaturas)
+	options.compilerArgs << '-implicit:none'
 }
 
 def testDirectory = layout.buildDirectory.dir('run/test').get().asFile

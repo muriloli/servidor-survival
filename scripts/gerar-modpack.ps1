@@ -1,4 +1,4 @@
-﻿# Gera build/modpack/servidor-survival-<versao>.mrpack: links oficiais dos mods prontos, o jar do nosso mod, os de mods-adaptados e as configurações de config-modpack.
+﻿# Gera build/modpack/servidor-survival-<versao>.mrpack: links oficiais dos mods prontos, o jar do nosso mod, os de mods-adaptados e as configurações de config-modpack e config-cliente.
 . "$PSScriptRoot\comum.ps1"
 $jar = Get-JarDoMod
 $versao = $jar.BaseName -replace '^servidor-survival-', ''
@@ -39,6 +39,11 @@ try {
     foreach ($arquivo in Get-ChildItem $configuracoes -Recurse -File) {
         $caminho = $arquivo.FullName.Substring($configuracoes.Length + 1).Replace('\', '/')
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $arquivo.FullName, "overrides/$caminho") | Out-Null
+    }
+    $origem = Join-Path $Raiz 'config-cliente'
+    foreach ($arquivo in Get-ChildItem $origem -Recurse -File) {
+        $relativo = $arquivo.FullName.Substring($origem.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $arquivo.FullName, "client-overrides/$relativo") | Out-Null
     }
 } finally {
     $zip.Dispose()

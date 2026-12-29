@@ -13,7 +13,7 @@ public enum GraphicsPreset {
 	LOW(Set.of(), 6, 0.5, 0, false, ParticleStatus.MINIMAL, CloudStatus.OFF, 64),
 	MEDIUM(Set.of(GraphicsFeature.FOLIAGE, GraphicsFeature.WIND), 8, 0.75, 1, true, ParticleStatus.DECREASED, CloudStatus.OFF, 64),
 	HIGH(Set.of(GraphicsFeature.FOLIAGE, GraphicsFeature.LEAVES, GraphicsFeature.WIND, GraphicsFeature.GRASS), 8, 1, 2, true, ParticleStatus.ALL, CloudStatus.FANCY, 64),
-	ULTRA(Set.of(GraphicsFeature.values()), 12, 1, 2, true, ParticleStatus.ALL, CloudStatus.OFF, 128);
+	ULTRA(Set.of(GraphicsFeature.values()), 12, 1, 2, true, ParticleStatus.ALL, CloudStatus.FANCY, 128);
 
 	private final Set<GraphicsFeature> features;
 	private final int renderDistance;

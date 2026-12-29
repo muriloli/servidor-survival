@@ -17,7 +17,11 @@
 		"ItemStackRenderStateMixin",
 		"LocalPlayerMixin",
 		"MouseHandlerMixin",
-		"RangeSelectItemModelPropertiesAccessor"
+		"RangeSelectItemModelPropertiesAccessor",
+		"AtmosphericFogMixin",
+		"ClientLevelAccessor",
+		"CloudRendererMixin",
+		"SkyRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

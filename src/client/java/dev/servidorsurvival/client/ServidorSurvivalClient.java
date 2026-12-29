@@ -6,8 +6,10 @@ import dev.servidorsurvival.client.aura.ForgeStage;
 import dev.servidorsurvival.client.aura.HandAuras;
 import dev.servidorsurvival.client.book.BookArt;
 import dev.servidorsurvival.client.book.PagePress;
+import dev.servidorsurvival.client.cloud.VolumetricClouds;
 import dev.servidorsurvival.client.firearm.FirearmMotion;
 import dev.servidorsurvival.client.map.Surveyor;
+import dev.servidorsurvival.client.rain.Rain;
 import dev.servidorsurvival.client.screen.BookScreen;
 import dev.servidorsurvival.client.screen.ClosingBook;
 import dev.servidorsurvival.client.screen.ProfileHud;
@@ -50,6 +52,8 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		ClosingBook.register();
 		Surveyor.register();
 		Thread.ofPlatform().daemon().name("Book paper").start(BookArt::prepare);
+		VolumetricClouds.register();
+		Rain.register();
 
 		KeyMapping.Category category = KeyMapping.Category.register(ServidorSurvival.id("main"));
 		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R, category));

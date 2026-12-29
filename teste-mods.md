@@ -51,7 +51,7 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 Instalados em 29/12/2026 no `servidor-local`, no perfil do Modrinth e no `.mrpack`, depois de testar em cópias.
 
 - **Ligar o servidor duas vezes depois de instalar.** Na primeira, o Spell Engine ainda monta a lista de itens, e nada dos dois cai.
-- **Warden, Naga e Lich**: o Warden existe desde a semana 1, então não solta itens dos dois mods. A Naga e o Lich também não, por decisão de 29/12/2026. As entradas `tier_5` dos três foram tiradas de `config/rpg_series/loot_equipment_v2.json`. Se esse arquivo for recriado, repetir o ajuste.
+- **Warden, Naga e Lich**: o Warden existe desde a semana 1, então não solta itens dos dois mods. A Naga e o Lich também não, por decisão de 29/12/2026. As entradas `tier_5` dos três foram tiradas de `config/rpg_series/loot_equipment_v2.json`, versionado em `config-servidor`.
 - **Saque medido** com um jogador matando, 80 sorteios por chefe, em itens por morte: Dragão do End 4,0; Yeti Alfa 1,3; Rainha da Neve 1,4; Hidra 0,4; Ur-Ghast 0,4; Wither 0,3. O baú da cidade do End deu 1 por baú.
 - **Cajado `arsenal:unique_staff_damage_4`**: tem fogo e gelo, mas a Forja o trata como arcano, então o bônus dela não serve para as magias dele.
 
@@ -129,7 +129,7 @@ Níveis da aba Vídeo na mesma floresta, com um jogo aberto e sem bichos. Os nú
 - Distant Horizons no servidor: não está instalado. Sem ele, cada jogador só vê ao longe o que já visitou. Para o servidor enviar o terreno, seria preciso liberar `distant_horizons:msg` antes do login no EasyAuth.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 40 mods e dois pacotes de recursos por link oficial, mais o nosso jar, os jars de `mods-adaptados` e as configurações de `config-modpack`. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais e o Sounds só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 43 mods e dois pacotes de recursos por link oficial, mais o nosso jar, os jars de `mods-adaptados` e as configurações de `config-modpack` e `config-cliente`. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais, o Sounds e o Particle Rain só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
@@ -137,6 +137,10 @@ Níveis da aba Vídeo na mesma floresta, com um jogo aberto e sem bichos. Os nú
 4. Em Multijogador, conectar em `127.0.0.1`.
 5. Sem conta original, usar `/register senha senha` na primeira vez e `/login senha` nas seguintes.
 6. Para virar administrador, digitar `op SeuNome` no console do servidor.
+
+O ImmersiveVFX 2.4.0 é opcional e também precisa ser baixado à mão, só para o cliente. O modpack já leva o arquivo de configuração que ele exige.
+
+Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant Horizons, sem Sodium, sem ImmersiveVFX e sem nenhum dos três. O jogo abriu e desenhou o mundo em todos os casos.
 
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 

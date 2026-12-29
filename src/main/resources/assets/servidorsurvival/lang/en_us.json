@@ -490,5 +490,14 @@
 	"spell.servidorsurvival.bala_de_canhao.name": "Bala de canhão",
 	"spell.servidorsurvival.bala_de_canhao.description": "Uma bala de canhão que causa {damage} de dano em até {impact_range} blocos e joga os alvos longe.",
 	"spell.servidorsurvival.bombardeio.name": "Bombardeio",
-	"spell.servidorsurvival.bombardeio.description": "Dez balas de canhão caem na área. Cada uma causa {damage} de dano em até {impact_range} blocos."
+	"spell.servidorsurvival.bombardeio.description": "Dez balas de canhão caem na área. Cada uma causa {damage} de dano em até {impact_range} blocos.",
+	"servidorsurvival.clouds.preview": "Mostrando o céu de: %s. Só você vê. Use /nuvens auto para voltar ao clima do mundo",
+	"servidorsurvival.clouds.auto": "As nuvens voltaram a seguir o clima do mundo",
+	"servidorsurvival.clouds.clear": "tempo limpo",
+	"servidorsurvival.clouds.light_rain": "chuva fraca",
+	"servidorsurvival.clouds.heavy_rain": "chuva forte",
+	"servidorsurvival.clouds.thunderstorm": "tempestade",
+	"servidorsurvival.clouds.snow": "neve",
+	"servidorsurvival.clouds.blizzard": "nevasca",
+	"servidorsurvival.clouds.sandstorm": "tempestade de areia"
 }

@@ -28,3 +28,5 @@ hs_err_*.log
 
 # Comparação de equipamentos: leva ícones de mods com direitos reservados, então é gerada aqui
 prototipos/equipamentos/
+# Imagens de referência de terceiros
+inspiracao-nuvens/

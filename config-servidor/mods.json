@@ -19,6 +19,26 @@
 			"sha512": "9a7968fc8cf90ec7e50ae5f612cbb55061d1ca8e9ba0d5744ffc610547e681d7297c7c2cc01254639cfc2a3ff77f60f8ef1c346bfd408ad43f20fb100341b972"
 		},
 		{
+			"nome": "armory",
+			"versao": "1.5.3.003+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "armory-fabric-1.5.3.003+26.2.jar",
+			"tamanho": 694516,
+			"url": "https://cdn.modrinth.com/data/PJvJUdGw/versions/z8StHIQZ/armory-fabric-1.5.3.003%2B26.2.jar",
+			"sha1": "9d5a81dd2480054585e7243ac83034d4b15706bf",
+			"sha512": "951f085582a54c6bf798f1842ed65168abf7d7da75922ee4637e386e030e67bbe3e51493aa1b23a14206444a247f84dcec33f424188dbbe6a85350718803de4c"
+		},
+		{
+			"nome": "arsenal",
+			"versao": "1.5.1+26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "arsenal-fabric-1.5.1+26.2.jar",
+			"tamanho": 1209707,
+			"url": "https://cdn.modrinth.com/data/LiP9Q3KV/versions/RLUAJaXX/arsenal-fabric-1.5.1%2B26.2.jar",
+			"sha1": "0ccd2554865e006ad794d13298f18700be84f165",
+			"sha512": "ab89d211a4d88b49c2ce84b5308fbee7d81d31d1af9e0bbc095ef21b812f4e064ef3a57ad9061a305fd5786df7b8084de6f83cee8d55ccf9e4dc311226b99f70"
+		},
+		{
 			"nome": "armor-model-api",
 			"versao": "1.1.2+26.2-fabric",
 			"lado": "ambos",
@@ -218,6 +238,16 @@
 			"url": "https://cdn.modrinth.com/data/FxXkHaLe/versions/efOiZaIv/paladins-fabric-3.1.3.003%2B26.2.jar",
 			"sha1": "1ea01519868ee3ea8b1037d4992e0e7b09ac23b1",
 			"sha512": "237dc9e2cbcb28c4a1b02a73a14afd5b062ec23dce486b18d3f391d3cbc2cc9e760cff226efef1a267b6cc5f4b2c1ced3276c3912a1bd3e8d78e36eb540f8dca"
+		},
+		{
+			"nome": "particle-rain",
+			"versao": "4.0.5+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "particlerain-4.0.5+26.2-fabric.jar",
+			"tamanho": 631431,
+			"url": "https://cdn.modrinth.com/data/nrikgvxm/versions/R0z0V9BZ/particlerain-4.0.5%2B26.2-fabric.jar",
+			"sha1": "8111b73619d732ed7ae1655e028a2a426ea1a03c",
+			"sha512": "e91ce8740462739128134b7a70a4b29f34eae0a3ace334a4829e99f493ac925f8880390e1eaeba13e4226379805ebc7828a149fd45d3ad02c5268479ace70d1c"
 		},
 		{
 			"nome": "player-animation-library",
