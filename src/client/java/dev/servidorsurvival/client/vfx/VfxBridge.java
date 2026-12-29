@@ -181,12 +181,8 @@ public final class VfxBridge {
 		return null;
 	}
 
-	/** Jogadores e mobs ainda não entram no mapa de sombras. */
 	public static boolean isEmpty(FeatureRenderDispatcher.PreparedFrame frame) {
 		return false;
-	}
-
-	public static void skipFeatures(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass) {
 	}
 
 	public static int key(KeyEvent event) {

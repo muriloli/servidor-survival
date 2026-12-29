@@ -49,16 +49,18 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Atualizar o Particle Rain**: rodar `runClientGameTest`. Se um encaixe mudar de nome, o jogo abre mesmo assim, só com um aviso no log, e o teste acusa a falta do vento.
 
 ## Sombras e efeitos do ImmersiveVFX
-- **O que é**: mod opcional, só no cliente, que põe sombra do terreno, raios de luz entre as folhas, névoa e espuma na praia. A versão 2.4.0 foi feita para o Minecraft 26.3, e o nosso mod a traduz na memória para a 26.2 quando o jogo abre, em cerca de meio segundo. O arquivo dele não é alterado.
+- **O que é**: mod opcional, só no cliente, que põe sombra do terreno e das criaturas, névoa e espuma na praia. A versão 2.4.0 foi feita para o Minecraft 26.3, e o nosso mod a traduz na memória para a 26.2 quando o jogo abre, em cerca de meio segundo. O arquivo dele não é alterado.
 - **Como instalar**: pôr `ImmersiveVFX-2.4.0-fabric.jar`, baixado da página oficial no CurseForge, na pasta `mods`. O modpack já leva `config/fabric_loader_dependencies.json`, sem o qual o Fabric recusa o mod por causa da versão. Todos os direitos são reservados: não distribuir o arquivo nem uma cópia modificada.
 - **Outras versões**: a tradução só vale para a 2.4.0 na 26.2. Com outra versão, o nosso mod não mexe em nada e avisa no log.
 - **Nuvens e céu**: são os dele, com estrelas cadentes à noite. A chuva continua a nossa. As nuvens seguem a opção Nuvens do jogo, e o formato e a altura ficam na configuração do mod.
 - **Água**: transparente, com o fundo e os desenhos de luz visíveis de cima. O original já começa 60% opaco, e o nosso mod baixa para 28%. O ajuste está em `clearWater`, em `VfxShaders.java`.
-- **Raios de luz**: só de dia. A partir do pôr do sol não nascem novos, e às 13000 os que sobraram são apagados. O mod original também cria raios de lua, que foram retirados.
+- **Feixes de luz**: retirados, no ar e dentro da água. As opções Light Rays do menu dele não têm efeito. Os desenhos de luz no fundo da água continuam.
+- **Jogadores, mobs e itens**: fazem sombra, inclusive o próprio jogador em primeira pessoa, e recebem a luz da tocha na mão. A opção Mob Shadows do menu dele desliga essa sombra.
+- **Grama do Grassier Grass**: recebe a mesma luz e a mesma sombra do chão. O nosso mod altera o shader dela na memória, só com as sombras do ImmersiveVFX ligadas. Se uma versão nova mudar esse shader, a grama volta à luz original.
 - **Distant Horizons**: o terreno distante recebe o sol, a lua e as sombras do ImmersiveVFX, e escurece à noite junto com o próximo. As sombras projetadas de longe são aproximadas, porque só contam o que está na tela. Vale só com `renderingEngine = "OPEN_GL"` ou automático usando OpenGL. A névoa do ar para de aumentar onde acaba o terreno próximo, e dali em diante vale a neblina do Distant Horizons. O código está em `DistantTerrain.java`.
 - **Peso do terreno distante, da água e das nuvens** em 1920 x 1080 com uma RX 6750 XT e todos os mods, por quadro: 0,35 ms para a luz distante, 0,09 ms para copiar a cena que aparece através da água e 0,07 ms para as nuvens. Não inclui o desenho da própria água nem o céu.
 - **Peso da sombra medido** em 1920 x 1080 com uma RX 6750 XT e Sodium, por quadro: 2,2 ms sem sombra, 4,4 ms no modo simples com menos amostras e 6,7 ms no modo realçado.
-- **O que não funciona na 26.2**: sombra de jogadores e mobs, brilho e contorno de itens encantados. À noite, a sombra deixa o terreno bem escuro.
+- **O que não funciona na 26.2**: brilho e contorno de itens encantados. À noite, a sombra deixa o terreno bem escuro.
 - **Onde fica**: a tradução está em `VfxAdapter.java` e `VfxTranslator.java`. As trocas ficam em `trocas.txt`, e o que foi desligado, em `desligados.txt`. O que a 26.2 não tem está em `client/vfx`. `src/assinaturas` só serve para compilar e não vai para o jar.
 - **Atualizar o Fabric Loader, o Sodium ou o Distant Horizons**: abrir o jogo com o ImmersiveVFX antes de distribuir. A tradução usa uma parte interna do Fabric, as sombras usam partes internas do Sodium, e a luz distante, do Distant Horizons.
 

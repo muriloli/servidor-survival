@@ -1,5 +1,6 @@
 package dev.servidorsurvival.client.vfx;
 
+import com.mojang.blaze3d.shaders.ShaderType;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -29,12 +30,13 @@ public final class VfxShaders {
 
 	/** Os nossos que aproveitam a luz do ImmersiveVFX também passam pela tradução. */
 	public static boolean isForNewerGame(Identifier id, String source) {
-		return id.getNamespace().equals("immersivevfx") || source.contains("#include <immersivevfx:");
+		return id.getNamespace().equals("immersivevfx") || GrassLight.isGrass(id) || source.contains("#include <immersivevfx:");
 	}
 
-	public static String translate(Identifier id, String source) {
+	public static String translate(Identifier id, String source, ShaderType type) {
 		boolean shadowMap = id.getPath().contains("shadow_caster");
-		String translated = VERSION.matcher(join(source, shadowMap)).replaceAll("");
+		String complete = GrassLight.isGrass(id) ? GrassLight.rewrite(source, type) : source;
+		String translated = VERSION.matcher(join(complete, shadowMap)).replaceAll("");
 
 		// O Sodium da 26.2 guarda a posição da câmera separada, e a da 26.3 já vem descontada.
 		if (id.getPath().endsWith("vfx_sodium_terrain")) {
