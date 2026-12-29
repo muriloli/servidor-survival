@@ -78,7 +78,8 @@ O capítulo Vídeo do livro é só do cliente: não envia nada ao servidor. Os n
 | Alto | 8 | O Médio, mais folhas caindo e grama 3D leve |
 | Máximo | 12 | Tudo, com grama 3D completa e terreno distante de 128 chunks |
 
-- Cada opção é gravada na configuração do próprio mod (KJ Foliage, Living Wind, Rustling Leaves, Distant Horizons) ou na lista de pacotes de recursos. Sem o mod instalado, o botão fica apagado.
+- Cada opção é gravada na configuração do próprio mod (Grassier Grass, Living Wind, Rustling Leaves, Distant Horizons) ou na lista de pacotes de recursos. Sem o mod instalado, o botão fica apagado.
+- Grama 3D: o Alto usa 32 folhas por bloco até 64 blocos, e o Máximo usa 64 folhas até 96. O Grassier Grass não tem botão de desligar, então `Grass` zera as folhas e devolve as plantas ao jogo. As flores ficam sempre com o jogo, porque o mod some com elas fora do raio. Usar o botão ou trocar de nível refaz a lista de exceções (`plantBlacklist`) do jogador.
 - Ligar ou desligar as copas recarrega as texturas, o que leva de 10 a 20 segundos.
 - `config-modpack` guarda as configurações que vão no modpack. Atualizar o modpack devolve o terreno distante para desligado.
 - As classes usadas são internas dos mods: conferir ao atualizar cada um.
