@@ -3,6 +3,8 @@
 	"package": "dev.servidorsurvival.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"LivingEntityMixin",
+		"PackRepositoryMixin",
 		"PlayerListAccessor",
 		"ServerPlayerMixin"
 	],

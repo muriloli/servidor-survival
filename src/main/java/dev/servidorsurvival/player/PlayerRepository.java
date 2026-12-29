@@ -76,6 +76,17 @@ public final class PlayerRepository {
 		}
 	}
 
+	/** Diferencia maiúsculas, para o login do site nunca abrir a conta de um nome parecido. */
+	public static Optional<UUID> findByExactName(Connection connection, String name) throws SQLException {
+		try (PreparedStatement statement = connection.prepareStatement("SELECT uuid FROM players WHERE name = ? ORDER BY last_seen_at DESC LIMIT 1")) {
+			statement.setString(1, name);
+
+			try (ResultSet result = statement.executeQuery()) {
+				return result.next() ? Optional.of(UUID.fromString(result.getString(1))) : Optional.empty();
+			}
+		}
+	}
+
 	private static Map<String, Integer> statuses(Connection connection, UUID uuid) throws SQLException {
 		Map<String, Integer> statuses = new HashMap<>();
 

@@ -1,0 +1,13 @@
+KJ Foliage 2.0.0, adaptado para Minecraft 26.2 (Fabric)
+
+Esta é uma versão modificada em 27/12/2026. Não é a versão oficial e o autor original, Khaojee05, não dá suporte a ela.
+Original: https://github.com/khaojee05/kj-foliage (mc-26.3), sob LGPL-3.0-only. Esta versão segue a mesma licença.
+
+Mudanças:
+- Classes do motor gráfico da 26.3 trocadas pelas equivalentes da 26.2.
+- A grama é desenhada em um passe próprio, logo depois do terreno opaco (evento AFTER_OPAQUE_TERRAIN do Fabric).
+- Shaders no formato da 26.2.
+- Corte da grama com a espada usa a animação de ataque da 26.2.
+- A ligação com o vento do Living Wind também reconhece a edição de cliente (livingwind_client).
+- Sem tecla padrão para as configurações. Use /kjgrass gui ou o botão no menu de pausa.
+- Versão para NeoForge removida.

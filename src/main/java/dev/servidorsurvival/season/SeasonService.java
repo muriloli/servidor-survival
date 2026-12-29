@@ -10,6 +10,7 @@ import dev.servidorsurvival.network.ServerTasks;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZonedDateTime;
+import java.util.Optional;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -72,6 +73,11 @@ public final class SeasonService {
 
 	public static int week() {
 		return week;
+	}
+
+	/** Vazio enquanto a temporada não começou. Só na thread do servidor. */
+	public static Optional<Instant> startedAt() {
+		return Optional.ofNullable(startedAt);
 	}
 
 	public static boolean isWarOpen() {

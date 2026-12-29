@@ -17,7 +17,7 @@ public final class ClientPayloads {
 
 	/** Pedidos sem campos, porque o dono é sempre quem enviou. */
 	public enum Simple {
-		PROFILE, QUESTS, CLAN, CLAIM_MAILBOX, RESET_SKILLS
+		PROFILE, QUESTS, CLAN, CLAIM_MAILBOX, RESET_SKILLS, MAP
 	}
 
 	public record SimpleRequest(Simple request) implements CustomPacketPayload {
@@ -128,10 +128,12 @@ public final class ClientPayloads {
 		}
 	}
 
-	public record ChooseClass(String classId) implements CustomPacketPayload {
+	/** {@code weapon} fica vazio nas classes sem armas para escolher. */
+	public record ChooseClass(String classId, String weapon) implements CustomPacketPayload {
 		public static final Type<ChooseClass> TYPE = Codecs.type("choose_class");
 		public static final StreamCodec<RegistryFriendlyByteBuf, ChooseClass> CODEC = StreamCodec.composite(
 				Codecs.SHORT_TEXT, ChooseClass::classId,
+				Codecs.SHORT_TEXT, ChooseClass::weapon,
 				ChooseClass::new);
 
 		@Override
@@ -201,6 +203,50 @@ public final class ClientPayloads {
 
 		@Override
 		public Type<ContractCancel> type() {
+			return TYPE;
+		}
+	}
+
+	/** {@code level} é o nível que o jogador viu na tela, para um clique repetido nunca subir dois. */
+	public record ForgeWeapon(int slot, Identifier item, int level, String power) implements CustomPacketPayload {
+		public static final Type<ForgeWeapon> TYPE = Codecs.type("forge_weapon");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ForgeWeapon> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, ForgeWeapon::slot,
+				Identifier.STREAM_CODEC, ForgeWeapon::item,
+				ByteBufCodecs.VAR_INT, ForgeWeapon::level,
+				Codecs.SHORT_TEXT, ForgeWeapon::power,
+				ForgeWeapon::new);
+
+		@Override
+		public Type<ForgeWeapon> type() {
+			return TYPE;
+		}
+	}
+
+	/** Escolhe qual poder já forjado dá o movimento da aura. */
+	public record ForgeMotion(int slot, Identifier item, int motion) implements CustomPacketPayload {
+		public static final Type<ForgeMotion> TYPE = Codecs.type("forge_motion");
+		public static final StreamCodec<RegistryFriendlyByteBuf, ForgeMotion> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, ForgeMotion::slot,
+				Identifier.STREAM_CODEC, ForgeMotion::item,
+				ByteBufCodecs.VAR_INT, ForgeMotion::motion,
+				ForgeMotion::new);
+
+		@Override
+		public Type<ForgeMotion> type() {
+			return TYPE;
+		}
+	}
+
+	/** O gatilho da arma de fogo na mão foi apertado ou solto. */
+	public record FirearmTrigger(boolean held) implements CustomPacketPayload {
+		public static final Type<FirearmTrigger> TYPE = Codecs.type("firearm_trigger");
+		public static final StreamCodec<RegistryFriendlyByteBuf, FirearmTrigger> CODEC = StreamCodec.composite(
+				ByteBufCodecs.BOOL, FirearmTrigger::held,
+				FirearmTrigger::new);
+
+		@Override
+		public Type<FirearmTrigger> type() {
 			return TYPE;
 		}
 	}

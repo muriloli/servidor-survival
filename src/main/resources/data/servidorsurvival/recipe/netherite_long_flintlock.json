@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:smithing_transform",
+	"template": "minecraft:netherite_upgrade_smithing_template",
+	"base": "servidorsurvival:long_flintlock",
+	"addition": "#minecraft:netherite_tool_materials",
+	"result": {
+		"id": "servidorsurvival:netherite_long_flintlock"
+	}
+}

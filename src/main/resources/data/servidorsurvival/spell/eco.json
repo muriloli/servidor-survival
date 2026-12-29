@@ -1,0 +1,39 @@
+{
+	"school": "spell_power:arcane",
+	"type": "PASSIVE",
+	"passive": {
+		"triggers": [
+			{
+				"type": "SPELL_CAST",
+				"chance": 0.15,
+				"spell": {
+					"type": "ACTIVE"
+				}
+			}
+		]
+	},
+	"target": {
+		"type": "CASTER"
+	},
+	"deliver": {
+		"type": "DIRECT"
+	},
+	"impacts": [
+		{
+			"action": {
+				"type": "COOLDOWN",
+				"apply_to_caster": true,
+				"cooldown": {
+					"actives": {
+						"duration_multiplier": 0
+					}
+				}
+			}
+		}
+	],
+	"cost": {
+		"cooldown": {
+			"duration": 8
+		}
+	}
+}

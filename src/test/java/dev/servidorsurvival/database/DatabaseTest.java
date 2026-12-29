@@ -12,6 +12,7 @@ import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -34,6 +35,24 @@ class DatabaseTest {
 
 		try (Database database = open()) {
 			assertEquals(70, balance(database));
+		}
+	}
+
+	@Test
+	void returnsSkillPointsOnlyOnce() throws SQLException {
+		try (Database database = open()) {
+			createPlayer(database, 0);
+			learnSkill(database);
+			database.transaction(connection -> execute(connection, "PRAGMA user_version = 7")).join();
+		}
+
+		try (Database database = open()) {
+			assertEquals(Set.of(), skills(database));
+			learnSkill(database);
+		}
+
+		try (Database database = open()) {
+			assertEquals(Set.of("golpe_firme"), skills(database));
 		}
 	}
 
@@ -120,6 +139,14 @@ class DatabaseTest {
 
 	private static long balance(Database database) {
 		return database.transaction(connection -> PlayerRepository.find(connection, PLAYER)).join().orElseThrow().balance();
+	}
+
+	private static void learnSkill(Database database) {
+		database.transaction(connection -> execute(connection, "INSERT INTO player_skills (player, skill_id) SELECT uuid, 'golpe_firme' FROM players")).join();
+	}
+
+	private static Set<String> skills(Database database) {
+		return database.transaction(connection -> PlayerRepository.find(connection, PLAYER)).join().orElseThrow().skills();
 	}
 
 	private static int execute(Connection connection, String sql) throws SQLException {

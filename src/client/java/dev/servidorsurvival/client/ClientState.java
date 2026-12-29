@@ -22,6 +22,7 @@ public final class ClientState {
 	private static ServerPayloads.@Nullable Quests quests;
 	private static ServerPayloads.@Nullable ClanInfo clan;
 	private static ServerPayloads.@Nullable ContractPage contracts;
+	private static ServerPayloads.@Nullable MapInfo map;
 	private static ServerPayloads.@Nullable Notice notice;
 
 	private ClientState() {
@@ -41,6 +42,7 @@ public final class ClientState {
 		receive(ServerPayloads.Quests.TYPE, payload -> quests = payload);
 		receive(ServerPayloads.ClanInfo.TYPE, payload -> clan = payload);
 		receive(ServerPayloads.ContractPage.TYPE, payload -> contracts = payload);
+		receive(ServerPayloads.MapInfo.TYPE, payload -> map = payload);
 		ClientPlayNetworking.registerGlobalReceiver(ServerPayloads.Notice.TYPE, (payload, context) -> {
 			notice = payload;
 
@@ -58,6 +60,7 @@ public final class ClientState {
 			quests = null;
 			clan = null;
 			contracts = null;
+			map = null;
 			notice = null;
 		});
 	}
@@ -98,6 +101,10 @@ public final class ClientState {
 
 	public static ServerPayloads.@Nullable ContractPage contracts() {
 		return contracts;
+	}
+
+	public static ServerPayloads.@Nullable MapInfo map() {
+		return map;
 	}
 
 	public static ServerPayloads.@Nullable Notice notice() {

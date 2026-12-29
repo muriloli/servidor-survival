@@ -2,6 +2,11 @@
 	"minecraft": "26.2",
 	"fabricLoader": "0.20.1",
 	"fabricInstalador": "2.0.1",
+	"idioma": {
+		"arquivo": "pt_br.json",
+		"url": "https://resources.download.minecraft.net/a2/a2645506dc76749e0065065b31bb2a4720a2acee",
+		"sha512": "b655dd9e5fbbac4df3fd40f74f730cc94a6e47a36555cd0ccb7b2550e24e451b821324aaf2e08e7226ed4f8221508cc2765ef5fb5cf4e6d64a2374a24121ad62"
+	},
 	"mods": [
 		{
 			"nome": "archers",
@@ -104,6 +109,16 @@
 			"sha512": "563616598628a47cd2cedc6b26ffcc37c4bbd5ffc068c3e62281dc0ccd740967d869bc0e2014b6bb714df8512ef665b12dd78bfc2177d2c93ad071e35561bf38"
 		},
 		{
+			"nome": "create-fly",
+			"versao": "26.2-6.0.9-3",
+			"lado": "ambos",
+			"arquivo": "create-fly-26.2-6.0.9-3.jar",
+			"tamanho": 21538658,
+			"url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/e32XSeJW/create-fly-26.2-6.0.9-3.jar",
+			"sha1": "46c25090eda26216d46bbbf823e416b2cd68ec3e",
+			"sha512": "25cb201be76bb3da0894d68c1a7a2118e08f5d7e040163460dcda3e8569a08a42a8df3606d0bddc99e425444e28f1f0de926f22b68759f12b5e404d2a20394f2"
+		},
+		{
 			"nome": "easyauth",
 			"versao": "3.5.3",
 			"lado": "servidor",
@@ -122,6 +137,57 @@
 			"url": "https://cdn.modrinth.com/data/HQsBdHGd/versions/5OYoqItD/edf-remastered-5.0.2.jar",
 			"sha1": "01badac01410bca4624fed803d9c777a43162c3d",
 			"sha512": "4bb2774e373e9a6c744f9226c48a29e10a602a06a48bc739f6e703176833c75b7e35f4c5a59cf16a3c3598fed7800d782c93a19ff1be1cf628336e2fcc0e3bf4"
+		},
+		{
+			"nome": "emf-compat-better-combat",
+			"versao": "2.1.2",
+			"lado": "cliente",
+			"arquivo": "emf_compat_better_combat_fabric_26.2_2.1.2.jar",
+			"tamanho": 182715,
+			"url": "https://github.com/victorkozhokin/emf-compat/releases/download/v2.4.0/emf_compat_better_combat_fabric_26.2_2.1.2.jar",
+			"sha1": "a98655d8e79c59dee5092940fd775ad2c1dde973",
+			"sha512": "19603b0e1ecd55c1904d205fc397f2364b65f1735d3fee633465a548794788d12e4b7e04123668c66cde76483dfaa40e2f35d9030b38eba7d54b5d3b7edac0df"
+		},
+		{
+			"nome": "emf-compat-core",
+			"versao": "2.4.0",
+			"lado": "cliente",
+			"arquivo": "emf_compat_core_fabric_26.2_2.4.0.jar",
+			"tamanho": 182771,
+			"url": "https://cdn.modrinth.com/data/hbGct5uU/versions/nvrwQEfY/emf_compat_core_fabric_26.2_2.4.0.jar",
+			"sha1": "bf937beb6ead8ef3414c38c7553204ff3e9929a5",
+			"sha512": "02f5b0ae3f28859df168644919d813fcca2ab4cbdc810b768c0959ff4d646303b725141fd44a228332fbf3148382a419801df9774371036d71c71659d0199823"
+		},
+		{
+			"nome": "entity-model-features",
+			"versao": "3.3.17-fabric-26.2",
+			"lado": "cliente",
+			"arquivo": "entity_model_features-3.3.17-26.2-fabric.jar",
+			"tamanho": 689620,
+			"url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/FYTQC7OW/entity_model_features-3.3.17-26.2-fabric.jar",
+			"sha1": "10c7c8800577e2478be708fb19e624369a183f7f",
+			"sha512": "ccbe5bd453342ba8072817493de27ecff0173f780b11b7a66028d5a3ce6c3217147a5fd6efaa57b5160f751fd0b40dcfba38c2d0288a081634ce24cf26d68601"
+		},
+		{
+			"nome": "entitytexturefeatures",
+			"versao": "7.2.11-fabric-26.2",
+			"lado": "cliente",
+			"arquivo": "entity_texture_features-7.2.11-26.2-fabric.jar",
+			"tamanho": 830470,
+			"url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/CxBQGKxA/entity_texture_features-7.2.11-26.2-fabric.jar",
+			"sha1": "28a1e7df69c9ac2f42b221187f6ba674825a47ff",
+			"sha512": "4ee04e79f716f2d98d3719273e56d1a21029c408ef0e0b164fdc45e420fd66cf617fbafd4cf36b4c4187f82e3336455881e4ea3e9a2eea4d7c5261dd1944a0ab"
+		},
+		{
+			"nome": "fa-player-extension",
+			"versao": "1.1.0",
+			"lado": "cliente",
+			"pasta": "resourcepacks",
+			"arquivo": "FA+Player-v1.1.zip",
+			"tamanho": 110203,
+			"url": "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
+			"sha1": "122e397af111e3dc5fb6b60004aad9464980f13a",
+			"sha512": "d2a5c46ae53e4bb6355604a1ade253ab49f1deb205f5ee69085014965241d3c9623204951ab174a5dbdaf24d9b25ecae9a1638cc6a13d780b398a6d70d157a4e"
 		},
 		{
 			"nome": "fabric-api",
@@ -154,6 +220,56 @@
 			"sha512": "df26733b9e841ca7db13774f30072ab4b8e9c174d7bc34df8e00affa780e5e024b8f6f00a2fa74e9af6f2146762488cc43fd0c5fd6535ee2e7ba04acaab804dd"
 		},
 		{
+			"nome": "fwa",
+			"versao": "1.3.15",
+			"lado": "cliente",
+			"arquivo": "fwa+26.2-1.3.15.jar",
+			"tamanho": 227882,
+			"url": "https://cdn.modrinth.com/data/IAzUFvS6/versions/glTCL0wa/fwa%2B26.2-1.3.15.jar",
+			"sha1": "6b9cec0a52a1fd5d0ff4332e89439d2999da2b4f",
+			"sha512": "45a690fc58028368ca74d82ad63799492948a52debb11fc96061d521784114abd67e0737b42cecb6501769d9b9bd8a571b6fdb651c086be1e77efb1f52b27ec3"
+		},
+		{
+			"nome": "jacaranda",
+			"versao": "1.2.0",
+			"lado": "cliente",
+			"arquivo": "jacaranda-1.2.0-fabric-26.2.jar",
+			"tamanho": 1266381,
+			"url": "https://cdn.modrinth.com/data/yLDE8hgv/versions/LCUMRQUq/jacaranda-1.2.0-fabric-26.2.jar",
+			"sha1": "ae05e78f55e66fba54c969de5b543de806870da5",
+			"sha512": "351b11b3bd7c41033e97db8abeea0d247afd04765ac421c6bc49a2ae16d328c985eb0ab9c1e63648dbecd7edce3218e6fe6f09b3e952604689bd2edf56a42fd2"
+		},
+		{
+			"nome": "living-wind-client-edition",
+			"versao": "v1.5.1-Fabric-26.2.x",
+			"lado": "cliente",
+			"arquivo": "LivingWind-ClientEdition-Fabric-26.2.x-v1.5.1.jar",
+			"tamanho": 20360305,
+			"url": "https://cdn.modrinth.com/data/sphlKNbh/versions/l78HkNRm/LivingWind-ClientEdition-Fabric-26.2.x-v1.5.1.jar",
+			"sha1": "2302978a63a190664e480d4ae7390c751a2dc435",
+			"sha512": "f466c4f4e4fd655e9bead37f834d121d272c28e62fef68f381b71df6113e20c6e18cc742d4a88609ab11dd36f3c121239b02d9a24456c4db6dc94eb2f58db725"
+		},
+		{
+			"nome": "lithosphere",
+			"versao": "1.9+mod",
+			"lado": "servidor",
+			"arquivo": "lithosphere-1.9.jar",
+			"tamanho": 1178986,
+			"url": "https://cdn.modrinth.com/data/iv9jp2k9/versions/U5WCfdKO/lithosphere-1.9.jar",
+			"sha1": "1197851f35c71bebf308afa6334ff2f523437d0c",
+			"sha512": "7dc6b4d03091c63dcaf238948120236c72c67167516ae0148c31d371e7d8776c6e62da5e6e8549397b20f78c39f8a4f4c77057eecf4bf135c1bf8da574b0444a"
+		},
+		{
+			"nome": "lithostitched",
+			"versao": "1.8.0-fabric-26.2",
+			"lado": "servidor",
+			"arquivo": "lithostitched-1.8.0-fabric-26.2.jar",
+			"tamanho": 1022295,
+			"url": "https://cdn.modrinth.com/data/XaDC71GB/versions/sGGUpIGT/lithostitched-1.8.0-fabric-26.2.jar",
+			"sha1": "9de54ca37ead8701e533a1b6ae17c529a5322d0b",
+			"sha512": "a1736f1fa4b94ee7eae38ee13f0625f1128523f330e9972ca2f1be3186cf7b8cc4d8003d1d5f4fee7cb186a97723b3bce8e4e3587f92e5ca64fc8b0b9830e4e2"
+		},
+		{
 			"nome": "luckperms",
 			"versao": "v5.5.85-fabric",
 			"lado": "servidor",
@@ -182,6 +298,16 @@
 			"url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/p0LK7R0q/MoogsStructureLib-fabric-26.2-4.1.1.jar",
 			"sha1": "c71390f2cd5c5f8149bed909b21de50422e06390",
 			"sha512": "721b654928bf9067bc481d794971bda5b927bb0511a4b8e59457d90cc99a6b7d2174826c934e9ee4a88d0fe60fae32c8542232c4e7726243cb279d41ba12822f"
+		},
+		{
+			"nome": "mru",
+			"versao": "1.0.48+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "mru-1.0.48+26.2-fabric.jar",
+			"tamanho": 168243,
+			"url": "https://cdn.modrinth.com/data/SNVQ2c0g/versions/p8Erwfwc/mru-1.0.48%2B26.2-fabric.jar",
+			"sha1": "ff752b4aa3b172eaeaf769ac3dc351d2c9c15bfb",
+			"sha512": "bcf946a1f74c534eedc37ad0f9ac3d19e556d9f285c2869339558dcb309bdd8ea1305ee0f0b597b29a9424b1ed658df9a2258692713f404b8f283bfae41a3f63"
 		},
 		{
 			"nome": "open-parties-and-claims",
@@ -222,6 +348,27 @@
 			"url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/akwsPdPB/PlayerAnimationLibMerged-1.3.1%2Bmc.26.x.jar",
 			"sha1": "0b00a694ab8a6cc75a917ea2e269cefb99ebd5d9",
 			"sha512": "ef07a223087c2c2669a98544414700b3b6f13cc808520dda518ab26edc78bdc78874cbedfabd8382e3e51ea3e0dcad25183ad9b46a4fcf5d0d7a78d08a2cba62"
+		},
+		{
+			"nome": "polytone",
+			"versao": "26.2-6.11.1",
+			"lado": "cliente",
+			"arquivo": "polytone-26.2-6.11.1-fabric.jar",
+			"tamanho": 1872108,
+			"url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/E7AnHtPa/polytone-26.2-6.11.1-fabric.jar",
+			"sha1": "da9ab70290bc0c1f603859574639f5429a27225c",
+			"sha512": "fbfe40d081f6d32c78a10f69db4e39b4ab4b8720fb053619f9f108391c55a777f3b951e26ec49123e31cf5223d605b18a07953e599497550200a6bd2e755b474"
+		},
+		{
+			"nome": "rainbows-foliage",
+			"versao": "2.2",
+			"lado": "cliente",
+			"pasta": "resourcepacks",
+			"arquivo": "rainbows-foliage-polytone-edition-v2.2.zip",
+			"tamanho": 4182799,
+			"url": "https://cdn.modrinth.com/data/bY2CaVIh/versions/JQtvC8uB/rainbows-foliage-polytone-edition-v2.2.zip",
+			"sha1": "bdf87562ae85617ae6f7cdfd41bc4d281ad36a7b",
+			"sha512": "27d6ba7b5cac68a6df1bb5957bc13b0e149910eadd7f79ae0c89cc7df289d295610b1808f1280a5e3dc088aca182f18f3f5d1d2189e4b3517a2da38cf29ef667"
 		},
 		{
 			"nome": "ranged-weapon-api",
@@ -265,6 +412,16 @@
 			"sha512": "3f26cae0b658c7bdb0e366ce038d207e504874b2cfb7b5842435333035ceb2c88a8f9ffff878ee264f9ac462767bc9860d5f574c30c6f4586cb2905cfcbfa418"
 		},
 		{
+			"nome": "rustling-leaves",
+			"versao": "2.9.4+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "rustling_leaves-fabric-26.2-2.9.4.jar",
+			"tamanho": 689637,
+			"url": "https://cdn.modrinth.com/data/Iawrz1d2/versions/UC8CI9rQ/rustling_leaves-fabric-26.2-2.9.4.jar",
+			"sha1": "700cb389fac51e2293f5711e339cb10dc1634da6",
+			"sha512": "1c939727e0e67644202e2e7a39d2acf4d6d67aba5bff15083232c4c1cfe653d26b46547b3cfd111562e93e70f044bd009a093622ef035dbea22932d04fe3e847"
+		},
+		{
 			"nome": "simple-voice-chat",
 			"versao": "fabric-2.6.28+26.2",
 			"lado": "ambos",
@@ -273,6 +430,16 @@
 			"url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/N9zgYMIP/voicechat-fabric-2.6.28%2B26.2.jar",
 			"sha1": "88b19e48512781d9dd5a58ff6e349acfa9cf9cf3",
 			"sha512": "1e29a2374ff2d74d63521d00836f743413049969e6a002592f82bb1d4f88cb6938bd4b5bdca4e7cff028a86e22aaf28ffea6eb52bfee8556c721d41b7b922fd3"
+		},
+		{
+			"nome": "sound",
+			"versao": "2.8.0+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "sounds-2.8.0+26.2-fabric.jar",
+			"tamanho": 8149776,
+			"url": "https://cdn.modrinth.com/data/ZouiUX7t/versions/Q6aurzzf/sounds-2.8.0%2B26.2-fabric.jar",
+			"sha1": "194453d43ccf5a690a22957d3fb03cb0afa64d6a",
+			"sha512": "4aa375b6b42596d0b99b2931e3f4d1e7f3b20df436e624ddc76fe0c388cec3e0f6a65e34c7679610340a6198d3d76d55229224881e08213fc0fe933cf71ace44"
 		},
 		{
 			"nome": "spell-engine",
@@ -315,6 +482,16 @@
 			"sha512": "4eba6df1eba2736e60241ce57a3ccb4ba3e20d7bef71e7fffe0b20e1f2411bcdf4edeade13a6e6c9a8765f8d969964cc7f1ce8644e5ac5facc1187d6e1183cc5"
 		},
 		{
+			"nome": "touch-n-motion",
+			"versao": "1.0.5",
+			"lado": "cliente",
+			"arquivo": "touch_n_motion_fabric_26.2_1.0.5.jar",
+			"tamanho": 1119846,
+			"url": "https://github.com/victorkozhokin/emf-compat/releases/download/v2.4.0/touch_n_motion_fabric_26.2_1.0.5.jar",
+			"sha1": "bae38b46f07470e1cdda1b013fe660550d3d9174",
+			"sha512": "5a9d67cbe7ee22a3f21ed5cc679844feca4191a5212fc130010f95856cc6a12aaa7422e2344f60ad8a53680d0abe7283f34a5456aa38f142ac20925fd3168ec5"
+		},
+		{
 			"nome": "trinkets-updated",
 			"versao": "4.1.1+26.2",
 			"lado": "ambos",
@@ -333,6 +510,96 @@
 			"url": "https://cdn.modrinth.com/data/NkGaQMDA/versions/P9kBKtsV/wizards-fabric-3.1.3.003%2B26.2.jar",
 			"sha1": "0923793a45b6a24a50794c333764713bb01d1a26",
 			"sha512": "8e4dc5d383b032ee5487e774203e1c9030ee7e8ed2cf3ded12db76abf291862aa97f40c170975a78e7ca516a541dee51b15e9559273012483ee1b5a1d0498d5f"
+		},
+		{
+			"nome": "yacl",
+			"versao": "3.9.12+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "yet_another_config_lib_v3-3.9.12+26.2-fabric.jar",
+			"tamanho": 1127050,
+			"url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/xfGPVxlw/yet_another_config_lib_v3-3.9.12%2B26.2-fabric.jar",
+			"sha1": "d21c64810215fb90fc1c4bfadaff4dff9831a7c6",
+			"sha512": "9c6681d945cd64d6f6c9e11ddaf30d7b9dfa767f4cc567bc4c11111513eadd984a27cffb490d3eaf40ca4ab51097a983c397b4fb91b8cdaedb3b926a62396032"
+		},
+		{
+			"nome": "distanthorizons",
+			"versao": "3.5.0-26.2",
+			"lado": "cliente",
+			"arquivo": "DistantHorizons-3.5.0-26.2-fabric-neoforge.jar",
+			"tamanho": 29727528,
+			"url": "https://cdn.modrinth.com/data/uCdwusMi/versions/8AS3yeeq/DistantHorizons-3.5.0-26.2-fabric-neoforge.jar",
+			"sha1": "89426b55466194364823a4112e6c2bd299460512",
+			"sha512": "742f0d01437b973d27e0ac0d3637c014bb6331572963bda21a9dc25b8d956c5425a1073db4dd7d8afb92f80ce47d91b649f11251ff666f7e124de37db7a46cd4"
+		},
+		{
+			"nome": "dynamic-fps",
+			"versao": "3.11.11",
+			"lado": "cliente",
+			"arquivo": "dynamic-fps-3.11.11+minecraft-26.2.0-fabric.jar",
+			"tamanho": 190167,
+			"url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/Sv2umZQf/dynamic-fps-3.11.11%2Bminecraft-26.2.0-fabric.jar",
+			"sha1": "9da23813071eb74d1a15519d8ce5a9d1e0421005",
+			"sha512": "bbd98e33eec00923313e84205462b9891b183cda4badfc1299be47d90f49b870fa361470535931a411c2f5119e0f91929e145e40404ff6886ea857c74d352d37"
+		},
+		{
+			"nome": "entityculling",
+			"versao": "1.12.3",
+			"lado": "cliente",
+			"arquivo": "entityculling-fabric-1.12.3-mc26.2.jar",
+			"tamanho": 1525474,
+			"url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/Ninn8CgH/entityculling-fabric-1.12.3-mc26.2.jar",
+			"sha1": "008e317e7bc5a022540b3bd99a51ed211c19c32f",
+			"sha512": "38c8648762062722f510ff7c61cba6e5c03dbaa601566d9752611eb699964a21637de6ffb910337cc173cf35cb28f8ecf6be34394e27b6722a00175b77335f44"
+		},
+		{
+			"nome": "ferrite-core",
+			"versao": "9.0.0-fabric",
+			"lado": "ambos",
+			"arquivo": "ferritecore-9.0.0-fabric.jar",
+			"tamanho": 72677,
+			"url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+			"sha1": "eac76ff0f3753422c61b2c44487d0d195d88d4bc",
+			"sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584"
+		},
+		{
+			"nome": "immediatelyfast",
+			"versao": "1.16.6+26.2-fabric",
+			"lado": "cliente",
+			"arquivo": "ImmediatelyFast-Fabric-1.16.6+26.2.jar",
+			"tamanho": 108472,
+			"url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/PzdmDwx6/ImmediatelyFast-Fabric-1.16.6%2B26.2.jar",
+			"sha1": "6b38eaad1e168843c278ced01b9b12ba60509dec",
+			"sha512": "dc7950874ae3451af60e279292d60d87050744cfb730155dfa66e161b8fc3365351d99139d39f27606394f218616a6c3a26dd968725a00cc44f1b8ca3f54ea44"
+		},
+		{
+			"nome": "lithium",
+			"versao": "mc26.2-0.25.3-fabric",
+			"lado": "ambos",
+			"arquivo": "lithium-fabric-0.25.3+mc26.2.jar",
+			"tamanho": 912850,
+			"url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/f7vZ0VWU/lithium-fabric-0.25.3%2Bmc26.2.jar",
+			"sha1": "435ad0289209bb72195e7a423756a03f5dfa5a9a",
+			"sha512": "148b638f3c6229fbaf487120a2344a0af5e411a5aa6533d5db9d75da0a8c0d8304f63eb4cca13f4d03b2c9b4c23d559dd74c1d832422ef8a3087bd005e62a8bd"
+		},
+		{
+			"nome": "scalablelux",
+			"versao": "0.2.1+fabric.2b08348",
+			"lado": "ambos",
+			"arquivo": "ScalableLux-0.2.1+fabric.2b08348-all.jar",
+			"tamanho": 183405,
+			"url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/FuGn0NlI/ScalableLux-0.2.1%2Bfabric.2b08348-all.jar",
+			"sha1": "4f04d101866a35a50c713efec7181a33f9f657e2",
+			"sha512": "46cc3df58ad2723fb7f925da0e380e22481e15ceb0e61fbd7947f48d2902e7a67ae4d2d22df4faab4e3140ccf79aa9f59d91ec9959bd6e2afbf0fb90970a02fc"
+		},
+		{
+			"nome": "sodium",
+			"versao": "mc26.2-0.9.4-fabric",
+			"lado": "cliente",
+			"arquivo": "sodium-fabric-0.9.4+mc26.2.jar",
+			"tamanho": 1919209,
+			"url": "https://cdn.modrinth.com/data/AANobbMI/versions/ptevCkYt/sodium-fabric-0.9.4%2Bmc26.2.jar",
+			"sha1": "194d95478968b87588c45621b9c3ba4e8cadb40b",
+			"sha512": "2785909f8c834ea867084af1b5b172be770e59e015dacacff9cf3ba36b152fc80646353f5a93cadd03ab23833d3093c8be520267545dac8b6abc0addc57da40a"
 		}
 	]
 }

@@ -71,7 +71,7 @@ public final class ProgressStore {
 			throw new Refusal("level_required", node.level());
 		}
 
-		if (!profile.skills().containsAll(node.requires())) {
+		if (!node.reachable(profile.skills())) {
 			throw new Refusal("skill_requires_previous");
 		}
 

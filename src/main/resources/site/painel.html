@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Servidor Survival</title>
+	<link rel="icon" href="/site/icone.svg">
+	<link rel="stylesheet" href="/site/estilo.css">
+	<script src="/site/painel.js" type="module"></script>
+</head>
+<body>
+	<header class="topo">
+		<a class="marca" href="/"><img src="/site/icone.svg" alt="" width="24" height="24">Servidor Survival</a>
+		<nav>
+			<a href="#quests">Quests</a>
+			<a href="#cla">Clã</a>
+			<a href="#ranking">Ranking</a>
+			<a href="/loja">Loja</a>
+			<a href="/mapa/">Mapa</a>
+		</nav>
+		<form method="post" action="/sair"><button class="discreto">Sair</button></form>
+	</header>
+
+	<main id="painel" class="pagina" hidden>
+		<section class="abertura">
+			<div id="eu" class="cartao"></div>
+			<div id="base" class="cartao base"></div>
+		</section>
+
+		<ul id="avisos" class="avisos"></ul>
+
+		<section class="cartao">
+			<div class="cabeca">
+				<h2>Novidades na loja</h2>
+				<a class="fim" href="/loja">Abrir a loja</a>
+			</div>
+			<div id="novidades" class="vitrine"></div>
+		</section>
+
+		<div class="colunas">
+			<section class="cartao" id="quests">
+				<h2>Quests</h2>
+				<div id="lista-quests"></div>
+			</section>
+			<div class="pilha">
+				<section class="cartao">
+					<h2>Temporada</h2>
+					<div id="temporada"></div>
+				</section>
+				<section class="cartao" id="cla">
+					<h2>Clã</h2>
+					<div id="dados-cla"></div>
+				</section>
+				<section class="cartao">
+					<h2>Online agora</h2>
+					<div id="online"></div>
+				</section>
+			</div>
+		</div>
+
+		<div class="colunas">
+			<section class="cartao" id="ranking">
+				<div class="cabeca">
+					<h2>Ranking</h2>
+					<div class="abas" id="abas-ranking">
+						<button data-aba="players" aria-pressed="true">Nível</button>
+						<button data-aba="questers" aria-pressed="false">Quests</button>
+						<button data-aba="clans" aria-pressed="false">Clãs</button>
+					</div>
+				</div>
+				<div id="lista-ranking"></div>
+			</section>
+			<section class="cartao">
+				<h2>Suas moedas</h2>
+				<div id="extrato"></div>
+			</section>
+		</div>
+	</main>
+	<p id="estado" class="estado" role="status">Carregando o painel…</p>
+</body>
+</html>

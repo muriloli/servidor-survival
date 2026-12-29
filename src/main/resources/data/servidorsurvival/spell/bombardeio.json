@@ -1,0 +1,129 @@
+{
+	"school": "spell_power:physical_ranged",
+	"range": 32.0,
+	"tier": 4,
+	"active": {
+		"cast": {
+			"duration": 0.8,
+			"animation": {
+				"id": "spell_engine:one_handed_projectile_charge"
+			}
+		}
+	},
+	"release": {
+		"animation": {
+			"id": "spell_engine:one_handed_area_release"
+		},
+		"sound": {
+			"id": "servidorsurvival:firearm.hand_cannon_fire",
+			"pitch": 0.8,
+			"volume": 1.2
+		}
+	},
+	"target": {
+		"type": "AIM",
+		"aim": {
+			"sticky": true
+		}
+	},
+	"deliver": {
+		"type": "METEOR",
+		"meteor": {
+			"launch_radius": 3.0,
+			"launch_properties": {
+				"velocity": 1.2,
+				"extra_launch_count": 9,
+				"extra_launch_delay": 8
+			},
+			"projectile": {
+				"client_data": {
+					"travel_particles": [
+						{
+							"id": "smoke",
+							"appearance": {},
+							"batch": {
+								"count": 2,
+								"shape": "CIRCLE",
+								"anchor": "ENTITY",
+								"min_speed": 0,
+								"max_speed": 0.05,
+								"alignment": "LOOK"
+							}
+						}
+					],
+					"composite_model": {
+						"models": [
+							{
+								"fx": {
+									"model_id": "servidorsurvival:spell_projectile/cannonball",
+									"scale": 1.0
+								}
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"impacts": [
+		{
+			"action": {
+				"type": "DAMAGE",
+				"damage": {
+					"spell_power_coefficient": 0.45,
+					"knockback": 0.5
+				}
+			}
+		}
+	],
+	"area_impact": {
+		"radius": 2.5,
+		"visuals": {
+			"particles": [
+				{
+					"id": "explosion",
+					"appearance": {},
+					"batch": {
+						"count": 1,
+						"shape": "SPHERE",
+						"anchor": "ENTITY",
+						"min_speed": 0,
+						"max_speed": 0.1
+					}
+				},
+				{
+					"id": "large_smoke",
+					"appearance": {},
+					"batch": {
+						"count": 20,
+						"shape": "SPHERE",
+						"anchor": "ENTITY",
+						"min_speed": 0.05,
+						"max_speed": 0.2
+					}
+				},
+				{
+					"id": "flame",
+					"appearance": {},
+					"batch": {
+						"count": 25,
+						"shape": "SPHERE",
+						"anchor": "ENTITY",
+						"min_speed": 0.1,
+						"max_speed": 0.35
+					}
+				}
+			]
+		},
+		"sound": {
+			"id": "entity.generic.explode",
+			"volume": 0.8
+		}
+	},
+	"cost": {
+		"exhaust": 0.4,
+		"cooldown": {
+			"duration": 18.0
+		}
+	}
+}

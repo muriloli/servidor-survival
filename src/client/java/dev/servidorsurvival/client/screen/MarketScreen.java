@@ -1,23 +1,25 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.book.Ink;
+import dev.servidorsurvival.client.book.PageArt;
+import dev.servidorsurvival.client.book.Painting;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.market.MarketSort;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 
-public final class MarketScreen extends ModScreen {
-	private static final int ROWS_TOP = CONTENT_TOP + 20;
-	private static final int ROW_HEIGHT = 18;
-	private static final int FOOTER_Y = PANEL_HEIGHT - 32;
+public final class MarketScreen extends ListingPage {
+	private static final int ROWS_TOP = TOP + 42;
+	private static final int PRICE_Y = TOP + 92;
+	private static final int ACTION_Y = TOP + 105;
 	private static final int SEARCH_DELAY_TICKS = 6;
 
 	private String search = "";
@@ -26,11 +28,10 @@ public final class MarketScreen extends ModScreen {
 	private int page;
 	private int searchDelay;
 	private boolean nothingMatches;
-	private long confirming;
 	private EditBox searchBox;
 
 	public MarketScreen() {
-		super(Tab.MARKET);
+		super(Chapter.MARKET);
 	}
 
 	@Override
@@ -66,22 +67,28 @@ public final class MarketScreen extends ModScreen {
 		}
 	}
 
+	private List<ServerPayloads.MarketEntry> entries() {
+		ServerPayloads.MarketPage market = ClientState.market();
+		return market == null || nothingMatches ? List.of() : market.entries();
+	}
+
+	/** O anúncio aberto à direita. Se ele saiu da lista, abre o primeiro. */
+	private Optional<ServerPayloads.MarketEntry> opened() {
+		List<ServerPayloads.MarketEntry> entries = entries();
+		return entries.stream().filter(entry -> isSelected(entry.id())).findFirst().or(() -> entries.stream().findFirst());
+	}
+
 	@Override
 	protected void build(GameConfig config) {
-		searchBox = field(text("search"), PADDING, CONTENT_TOP, 122, 50, search, value -> {
+		searchBox = field(text("search"), LEFT, TOP + 24, 76, 50, search, value -> {
 			search = value;
 			searchDelay = SEARCH_DELAY_TICKS;
 		});
-		button(text("sort." + sort.name().toLowerCase(Locale.ROOT)), 134, CONTENT_TOP, 76, () -> {
+		button(text("sort." + sort.name().toLowerCase(Locale.ROOT)), LEFT + 80, TOP + 24, 70, () -> {
 			sort = MarketSort.values()[(sort.ordinal() + 1) % MarketSort.values().length];
 			reload(0);
 		});
-		button(text(onlyOwn ? "own_listings" : "all_listings"), 212, CONTENT_TOP, 50, () -> {
-			onlyOwn = !onlyOwn;
-			reload(0);
-		});
-		button(text("sell"), 264, CONTENT_TOP, 48, () -> minecraft.gui.setScreen(new SellScreen()));
-
+		button(text("sell"), RIGHT, TOP + 158, 72, () -> turnTo(new SellScreen(), true));
 		ServerPayloads.MarketPage market = ClientState.market();
 
 		if (market == null) {
@@ -89,78 +96,109 @@ public final class MarketScreen extends ModScreen {
 		}
 
 		page = market.page();
+		Optional<ServerPayloads.MarketEntry> opened = opened();
+		List<ServerPayloads.MarketEntry> entries = entries();
 
-		if (!nothingMatches) {
-			for (int i = 0; i < market.entries().size(); i++) {
-				addAction(market.entries().get(i), i);
-			}
+		for (int i = 0; i < entries.size(); i++) {
+			ServerPayloads.MarketEntry entry = entries.get(i);
+			row(entry.item().getHoverName(), LEFT, rowY(i), ROW_HEIGHT - 1, opened.filter(entry::equals).isPresent(), () -> select(entry.id()));
 		}
 
-		button(Component.literal("<"), PADDING, FOOTER_Y, 16, () -> reload(page - 1)).active = page > 0;
-		button(Component.literal(">"), PADDING + 74, FOOTER_Y, 16, () -> reload(page + 1)).active = page + 1 < market.pageCount();
-		button(text("mailbox", market.mailboxCount()), PANEL_WIDTH - PADDING - 110, FOOTER_Y, 110,
+		pager(LEFT, PAGER_Y, page, market.pageCount(), () -> reload(page - 1), () -> reload(page + 1));
+		button(text(onlyOwn ? "own_listings" : "all_listings"), LEFT + COLUMN - 50, PAGER_Y, 50, () -> {
+			onlyOwn = !onlyOwn;
+			reload(0);
+		});
+		button(text("mailbox", market.mailboxCount()), RIGHT + 76, TOP + 158, 74,
 				() -> ClientState.request(ClientPayloads.Simple.CLAIM_MAILBOX)).active = market.mailboxCount() > 0;
+		opened.ifPresent(this::addAction);
+	}
+
+	private void addAction(ServerPayloads.MarketEntry entry) {
+		ServerPayloads.Profile profile = ClientState.profile();
+		boolean affordable = entry.own() || !entry.wanted().isEmpty() || profile == null || profile.balance() >= entry.price();
+		String action = entry.own() ? "cancel" : entry.wanted().isEmpty() ? "buy" : "trade";
+		button(text(!affordable ? "missing_coins" : confirming == entry.id() ? "confirm" : action), RIGHT, ACTION_Y, COLUMN, () -> act(entry)).active = affordable;
+	}
+
+	@Override
+	protected void paint(Painting page, GameConfig config) {
+		paintHeading(page, title, LEFT);
+		paintHeading(page, text("listing"), RIGHT);
+		PageArt.rule(page, RIGHT, TOP + 131, COLUMN);
+
+		for (int i = 0; i < entries().size(); i++) {
+			paintRowLine(page, rowY(i));
+		}
+
+		if (opened().isPresent()) {
+			paintFrame(page);
+		}
 	}
 
 	@Override
 	protected void draw(GuiGraphicsExtractor graphics, GameConfig config, int mouseX, int mouseY) {
+		ServerPayloads.Profile profile = ClientState.profile();
+
+		if (profile != null) {
+			write(graphics, text("your_coins"), RIGHT, TOP + 139, Ink.SEPIA);
+			writePrice(graphics, profile.balance(), RIGHT + COLUMN, TOP + 139);
+		}
+
 		ServerPayloads.MarketPage market = ClientState.market();
 
 		if (market == null) {
-			write(graphics, text("loading"), PADDING, ROWS_TOP + 4, GRAY);
+			write(graphics, text("loading"), LEFT, ROWS_TOP + 4, Ink.SEPIA);
 			return;
 		}
 
-		graphics.centeredText(font, text("page", market.page() + 1, Math.max(1, market.pageCount())), left + PADDING + 45, top + FOOTER_Y + 4, GRAY);
+		writePager(graphics, LEFT, PAGER_Y, market.page(), market.pageCount());
+		List<ServerPayloads.MarketEntry> entries = entries();
 
-		if (nothingMatches || market.entries().isEmpty()) {
-			write(graphics, text("no_listings"), PADDING, ROWS_TOP + 6, GRAY);
-			return;
+		if (entries.isEmpty()) {
+			write(graphics, text("no_listings"), LEFT, ROWS_TOP + 6, Ink.SEPIA);
+			writeParagraph(graphics, text("listing_none"), RIGHT, TOP + 28, COLUMN, Ink.SEPIA);
 		}
 
-		for (int i = 0; i < market.entries().size(); i++) {
-			drawEntry(graphics, market.entries().get(i), rowY(i), mouseX, mouseY);
+		for (int i = 0; i < entries.size(); i++) {
+			drawEntry(graphics, entries.get(i), rowY(i), mouseX, mouseY);
 		}
+
+		opened().ifPresent(entry -> drawOpened(graphics, entry, mouseX, mouseY));
 	}
 
 	private void drawEntry(GuiGraphicsExtractor graphics, ServerPayloads.MarketEntry entry, int y, int mouseX, int mouseY) {
-		drawItem(graphics, entry.item(), PADDING, y, mouseX, mouseY);
-		writeFitted(graphics, entry.item().getHoverName().getString(), PADDING + 20, y, 118, WHITE);
-		writeFitted(graphics, text("listing_details", entry.seller(), timeLeft(entry.secondsLeft())).getString(), PADDING + 20, y + 9, 118, GRAY);
+		Component details = text("listing_details", entry.seller(), timeLeft(entry.secondsLeft()));
+		int priceWidth = entry.wanted().isEmpty() ? font.width(number(entry.price())) + 12 : 20;
+		drawRow(graphics, entry.item(), entry.item().getHoverName().getString(), details, y, COLUMN - 24 - priceWidth, mouseX, mouseY);
 
 		if (entry.wanted().isEmpty()) {
-			writeRight(graphics, money(entry.price()), 250, y + 4, GOLD);
+			writePrice(graphics, entry.price(), LEFT + COLUMN, y + 5);
 		} else {
-			write(graphics, text("wants"), 180, y + 4, GRAY);
-			drawItem(graphics, entry.wanted(), 232, y, mouseX, mouseY);
+			drawItem(graphics, entry.wanted(), LEFT + COLUMN - 17, y + 1, 1, mouseX, mouseY);
 		}
 	}
 
-	private void drawItem(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int mouseX, int mouseY) {
-		graphics.item(stack, left + x, top + y);
-		graphics.itemDecorations(font, stack, left + x, top + y);
+	private void drawOpened(GuiGraphicsExtractor graphics, ServerPayloads.MarketEntry entry, int mouseX, int mouseY) {
+		drawFramed(graphics, entry.item(), entry.item().getCount(), entry.seller(), entry.secondsLeft(), mouseX, mouseY);
 
-		if (mouseX >= left + x && mouseX < left + x + 16 && mouseY >= top + y && mouseY < top + y + 16) {
-			graphics.setTooltipForNextFrame(font, stack, mouseX, mouseY);
+		if (entry.wanted().isEmpty()) {
+			write(graphics, text("listing_price"), RIGHT, PRICE_Y, Ink.SEPIA);
+			writePrice(graphics, entry.price(), RIGHT + COLUMN, PRICE_Y);
+		} else {
+			write(graphics, text("listing_wants"), RIGHT, PRICE_Y, Ink.SEPIA);
+			int labelWidth = font.width(text("listing_wants")) + 4;
+			String wanted = text("item_count", entry.wanted().getCount(), entry.wanted().getHoverName()).getString();
+			int wantedWidth = Math.min(font.width(wanted), COLUMN - labelWidth);
+			writeFitted(graphics, wanted, RIGHT + COLUMN - wantedWidth, PRICE_Y, COLUMN - labelWidth, Ink.BRONZE);
 		}
-	}
-
-	private void addAction(ServerPayloads.MarketEntry entry, int row) {
-		String action = entry.own() ? "cancel" : entry.wanted().isEmpty() ? "buy" : "trade";
-		Button button = button(text(confirming == entry.id() ? "confirm" : action), 256, rowY(row), 56, () -> act(entry));
-		ServerPayloads.Profile profile = ClientState.profile();
-		button.active = entry.own() || !entry.wanted().isEmpty() || profile == null || profile.balance() >= entry.price();
 	}
 
 	private void act(ServerPayloads.MarketEntry entry) {
-		if (confirming != entry.id()) {
-			confirming = entry.id();
-			rebuildWidgets();
-			return;
+		if (confirm(entry.id())) {
+			ClientState.send(entry.own() ? new ClientPayloads.MarketCancel(entry.id()) : new ClientPayloads.MarketBuy(entry.id()));
 		}
 
-		confirming = 0;
-		ClientState.send(entry.own() ? new ClientPayloads.MarketCancel(entry.id()) : new ClientPayloads.MarketBuy(entry.id()));
 		rebuildWidgets();
 	}
 

@@ -4,9 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.graphics.GraphicsPreset;
 import dev.servidorsurvival.client.screen.ClanScreen;
 import dev.servidorsurvival.client.screen.ClassScreen;
 import dev.servidorsurvival.client.screen.ContractsScreen;
+import dev.servidorsurvival.client.screen.GraphicsScreen;
 import dev.servidorsurvival.client.screen.MarketScreen;
 import dev.servidorsurvival.client.screen.ProfileScreen;
 import dev.servidorsurvival.client.screen.QuestsScreen;
@@ -25,6 +27,7 @@ import dev.servidorsurvival.season.WardenDepths;
 import java.sql.Statement;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -35,6 +38,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -78,6 +82,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 			server.runOnServer(running -> player(running).setGameMode(GameType.SURVIVAL));
 
 			opensWithTheKey();
+			graphicsPresetsThroughTheScreen();
 			storyQuestCountsBlocksAndPaysOnce();
 			killsCountForQuests();
 			sellingBelowTheLevelReturnsTheItem();
@@ -95,10 +100,28 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 	}
 
 	private void opensWithTheKey() {
-		context.getInput().pressKey(InputConstants.KEY_G);
+		context.getInput().pressKey(InputConstants.KEY_R);
 		context.waitForScreen(ProfileScreen.class);
+		context.setScreen(ProfileScreen::new);
 		waitForProfile(profile -> profile.balance() == 100 && profile.level() == 1);
 		screenshot("perfil");
+	}
+
+	private void graphicsPresetsThroughTheScreen() {
+		int before = renderDistance();
+		open(GraphicsScreen::new);
+		click("Leve");
+		check(context.computeOnClient(client -> GraphicsPreset.current().equals(Optional.of(GraphicsPreset.LOW))), "O nível leve deveria estar ativo");
+		int light = renderDistance();
+		click("+");
+		check(renderDistance() == light + 1, "O botão deveria aumentar os chunks carregados");
+		check(context.computeOnClient(client -> GraphicsPreset.current().isEmpty()), "Mudar os chunks deveria deixar o nível personalizado");
+		screenshot("graficos");
+		context.runOnClient(client -> client.options.renderDistance().set(before));
+	}
+
+	private int renderDistance() {
+		return context.computeOnClient(client -> client.options.renderDistance().get());
 	}
 
 	private void storyQuestCountsBlocksAndPaysOnce() {
@@ -161,6 +184,7 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		context.waitFor(client -> ClientState.market() != null && ClientState.market().entries().size() == 2);
 		screenshot("mercado");
 
+		click("Apple");
 		click("Trocar");
 		click("Confirmar?");
 		context.waitFor(client -> ClientState.market().entries().size() == 1);
@@ -243,18 +267,28 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 		open(SkillsScreen::new);
 		context.waitTicks(5);
-		click("Golpe firme");
+		screenshot("arvore_antes");
+		dragFromSkill("golpe_firme");
+		clickSkill("maos_rapidas");
+		check(context.computeOnClient(client -> ClientState.profile().skills().isEmpty()), "Arrastar ou clicar em habilidade trancada não deveria aprender nada");
+		clickSkill("golpe_firme");
 		waitForProfile(profile -> profile.skills().contains("golpe_firme"));
 
 		open(ClassScreen::new);
 		context.waitTicks(5);
 		screenshot("classe");
 		clickFirst(button -> button.getMessage().getString().equals("Escolher"));
-		click("Confirmar?");
+		click("Confirmar? Não tem volta");
 		waitForProfile(profile -> profile.classId().equals("guerreiro"));
 		open(SkillsScreen::new);
 		context.waitTicks(5);
 		screenshot("arvore");
+		hoverSkill("alcance", 7);
+		screenshot("arvore_de_perto");
+		open(SkillsScreen::new);
+		context.waitTicks(5);
+		hoverSkill("senhor_da_guerra", 0);
+		screenshot("arvore_mestre");
 		check(server.computeOnServer(running -> player(running).getAttributeValue(Attributes.ARMOR)) == 1, "A classe guerreiro deveria dar 1 de armadura");
 
 		float before = maxHealth();
@@ -399,9 +433,10 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 
 	private void sellDiamonds(int count, String price) {
 		int slot = server.computeOnServer(running -> player(running).getInventory().findSlotMatchingItem(new ItemStack(Items.DIAMOND)));
-		int row = slot < 9 ? 3 : slot / 9 - 1;
-		context.runOnClient(client -> clickAt(client.gui.screen(), (client.gui.screen().width - 320) / 2 + 8 + slot % 9 * 18 + 8,
-				(client.gui.screen().height - 216) / 2 + 42 + row * 18 + 8));
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SellScreen) client.gui.screen()).positionOf(slot);
+			clickAt(client.gui.screen(), position.x(), position.y());
+		});
 		type(0, String.valueOf(count));
 		type(1, price);
 		context.waitTicks(2);
@@ -422,6 +457,37 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 		clickFirst(button -> button.getMessage().getString().equals(label));
 	}
 
+	private void clickSkill(String skill) {
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SkillsScreen) client.gui.screen()).positionOf(skill).orElseThrow();
+			clickAt(client.gui.screen(), position.x(), position.y());
+			client.gui.screen().mouseReleased(click(position.x(), position.y()));
+		});
+		context.waitTicks(5);
+	}
+
+	private void hoverSkill(String skill, int zoom) {
+		ScreenPosition position = context.computeOnClient(client -> {
+			SkillsScreen screen = (SkillsScreen) client.gui.screen();
+			ScreenPosition before = screen.positionOf(skill).orElseThrow();
+			screen.mouseScrolled(before.x(), before.y(), 0, zoom);
+			return screen.positionOf(skill).orElseThrow();
+		});
+		double scale = context.computeOnClient(client -> (double) client.getWindow().getGuiScale());
+		context.getInput().setCursorPos(position.x() * scale, position.y() * scale);
+		context.waitTicks(2);
+	}
+
+	private void dragFromSkill(String skill) {
+		context.runOnClient(client -> {
+			ScreenPosition position = ((SkillsScreen) client.gui.screen()).positionOf(skill).orElseThrow();
+			clickAt(client.gui.screen(), position.x(), position.y());
+			client.gui.screen().mouseDragged(click(position.x() + 6, position.y() + 6), 6, 6);
+			client.gui.screen().mouseReleased(click(position.x() + 6, position.y() + 6));
+		});
+		context.waitTicks(5);
+	}
+
 	private void clickFirst(Predicate<Button> matches) {
 		context.waitFor(client -> client.gui.screen() != null && find(client.gui.screen(), matches) != null);
 		context.runOnClient(client -> {
@@ -437,7 +503,11 @@ public final class SystemsClientGameTest implements FabricClientGameTest {
 	}
 
 	private static void clickAt(Screen screen, double x, double y) {
-		screen.mouseClicked(new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0)), false);
+		screen.mouseClicked(click(x, y), false);
+	}
+
+	private static MouseButtonEvent click(double x, double y) {
+		return new MouseButtonEvent(x, y, new MouseButtonInfo(0, 0));
 	}
 
 	private void screenshot(String name) {

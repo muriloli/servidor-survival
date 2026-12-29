@@ -1,33 +1,56 @@
 package dev.servidorsurvival.client.screen;
 
 import dev.servidorsurvival.client.ClientState;
+import dev.servidorsurvival.client.book.Ink;
+import dev.servidorsurvival.client.book.OpenBook;
+import dev.servidorsurvival.client.book.PageArt;
+import dev.servidorsurvival.client.book.Painting;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.config.QuestDefinition;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.ServerPayloads;
+import dev.servidorsurvival.quest.TargetNames;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 
-public final class QuestsScreen extends ModScreen {
-	private static final int PAGE_SIZE = 5;
-	private static final int ROW_HEIGHT = 30;
-	private static final int FOOTER_Y = PANEL_HEIGHT - 32;
+public final class QuestsScreen extends BookScreen {
+	private static final int PAGE_SIZE = 7;
+	private static final int LEFT_ROWS = 3;
+	private static final int BAR_WIDTH = 100;
+	private static final int FOOTER_Y = TOP + 184;
+	private static final int SEAL_MILLIS = 170;
 
 	private static final DateTimeFormatter DAY_AND_MONTH = DateTimeFormatter.ofPattern("dd/MM");
 
+	/** Hora em que cada quest foi feita com esta página aberta, para o lacre cair nela. */
+	private final Map<String, Long> sealedAt = new HashMap<>();
+	private List<ServerPayloads.QuestEntry> known = List.of();
 	private int page;
 
 	public QuestsScreen() {
-		super(Tab.QUESTS);
+		super(Chapter.QUESTS);
 	}
 
 	@Override
 	protected void requestData() {
 		ClientState.request(ClientPayloads.Simple.QUESTS);
+	}
+
+	@Override
+	public void dataChanged() {
+		List<ServerPayloads.QuestEntry> now = entries();
+		known.stream().filter(entry -> !entry.completed())
+				.filter(entry -> now.stream().anyMatch(other -> other.completed() && key(other).equals(key(entry))))
+				.forEach(entry -> sealedAt.put(key(entry), Util.getMillis()));
+		known = now;
+		super.dataChanged();
 	}
 
 	@Override
@@ -39,38 +62,75 @@ public final class QuestsScreen extends ModScreen {
 		for (int i = 0; i < visible.size(); i++) {
 			ServerPayloads.QuestEntry entry = visible.get(i);
 
-			if (!entry.completed() && config.quest(entry.questId()).filter(quest -> quest.objective() == QuestDefinition.Objective.DELIVER).isPresent()) {
-				button(text("deliver"), PANEL_WIDTH - PADDING - 56, rowY(i) + 12, 56,
-						() -> ClientState.send(new ClientPayloads.DeliverQuest(entry.questId(), entry.period())));
+			if (isDelivery(config, entry)) {
+				button(text("deliver"), rowX(i), rowY(i) + 28, 64, () -> ClientState.send(new ClientPayloads.DeliverQuest(entry.questId(), entry.period())));
 			}
 		}
 
-		button(Component.literal("<"), PADDING, FOOTER_Y, 16, () -> turn(-1)).active = page > 0;
-		button(Component.literal(">"), PADDING + 74, FOOTER_Y, 16, () -> turn(1)).active = page + 1 < pageCount(entries);
-		button(text("contracts"), PANEL_WIDTH - PADDING - 80, FOOTER_Y, 80, () -> minecraft.gui.setScreen(new ContractsScreen()));
+		if (pageCount(entries) > 1) {
+			pager(RIGHT, FOOTER_Y, page, pageCount(entries), () -> turn(-1), () -> turn(1));
+		}
+
+		button(text("contracts"), RIGHT + 76, FOOTER_Y, 66, () -> turnTo(new ContractsScreen(), true));
+	}
+
+	@Override
+	protected void paint(Painting page, GameConfig config) {
+		paintHeading(page, title, LEFT);
+		PageArt.joust(page, LEFT + 12, TOP + 169);
+		List<ServerPayloads.QuestEntry> visible = visible(entries());
+
+		for (int i = 0; i < visible.size(); i++) {
+			ServerPayloads.QuestEntry entry = visible.get(i);
+			int x = rowX(i);
+			int y = rowY(i) + 30;
+
+			if (!isDelivery(config, entry)) {
+				config.quest(entry.questId()).ifPresent(quest -> PageArt.bar(page, x, y, BAR_WIDTH, entry.completed() ? 1 : (double) entry.progress() / quest.count(),
+						entry.completed() ? Ink.GOLD : Ink.GREEN));
+			}
+		}
 	}
 
 	@Override
 	protected void draw(GuiGraphicsExtractor graphics, GameConfig config, int mouseX, int mouseY) {
 		List<ServerPayloads.QuestEntry> entries = entries();
 		List<ServerPayloads.QuestEntry> visible = visible(entries);
-		graphics.centeredText(font, text("page", page + 1, Math.max(1, pageCount(entries))), left + PADDING + 45, top + FOOTER_Y + 4, GRAY);
+
+		if (pageCount(entries) > 1) {
+			writePager(graphics, RIGHT, FOOTER_Y, page, pageCount(entries));
+		}
 
 		if (visible.isEmpty()) {
-			write(graphics, text("no_quests"), PADDING, CONTENT_TOP, GRAY);
+			write(graphics, text("no_quests"), LEFT, TOP + 27, Ink.SEPIA);
 		}
 
 		for (int i = 0; i < visible.size(); i++) {
 			ServerPayloads.QuestEntry entry = visible.get(i);
+			int x = rowX(i);
 			int y = rowY(i);
-			config.quest(entry.questId()).ifPresent(quest -> {
-				writeFitted(graphics, text("quest_title", kind(quest, entry.period()), quest.name()).getString(), PADDING, y, 180, WHITE);
-				writeRight(graphics, text("quest_reward", quest.xp(), number(quest.money())), PANEL_WIDTH - PADDING, y, GOLD);
-				writeFitted(graphics, objective(quest).getString(), PADDING, y + 10, 236, GRAY);
-				bar(graphics, PADDING, y + 20, 180, (double) entry.progress() / quest.count(), entry.completed() ? GOLD : GREEN);
-				write(graphics, entry.completed() ? text("done") : Component.literal(entry.progress() + "/" + quest.count()), PADDING + 186, y + 19, GRAY);
-			});
+			config.quest(entry.questId()).ifPresent(quest -> drawQuest(graphics, entry, quest, x, y, isDelivery(config, entry)));
 		}
+	}
+
+	private void drawQuest(GuiGraphicsExtractor graphics, ServerPayloads.QuestEntry entry, QuestDefinition quest, int x, int y, boolean delivery) {
+		write(graphics, kind(quest, entry.period()), x, y, Ink.RED);
+		writeRight(graphics, text("quest_xp", quest.xp()), x + COLUMN, y, Ink.GREEN);
+		writeFitted(graphics, quest.name(), x, y + 9, COLUMN - font.width(number(quest.money())) - 12, Ink.BLACK);
+		writePrice(graphics, quest.money(), x + COLUMN, y + 9);
+		writeFitted(graphics, objective(quest).getString(), x, y + 18, COLUMN, Ink.SEPIA);
+
+		if (entry.completed()) {
+			long sealed = sealedAt.getOrDefault(key(entry), 0L);
+			OpenBook.drawSeal(graphics, left + x + COLUMN - 12, top + y + 30, Math.min(1, (Util.getMillis() - sealed) / (float) SEAL_MILLIS));
+		} else if (!delivery) {
+			writeRight(graphics, text("progress", entry.progress(), quest.count()), x + COLUMN, y + 28, Ink.SEPIA);
+		}
+	}
+
+	/** Quest que ainda espera o jogador entregar os itens. */
+	private static boolean isDelivery(GameConfig config, ServerPayloads.QuestEntry entry) {
+		return !entry.completed() && config.quest(entry.questId()).filter(quest -> quest.objective() == QuestDefinition.Objective.DELIVER).isPresent();
 	}
 
 	/** A mesma diária pode sair em dias diferentes, então a data diferencia uma da outra. */
@@ -89,6 +149,10 @@ public final class QuestsScreen extends ModScreen {
 		rebuildWidgets();
 	}
 
+	private static String key(ServerPayloads.QuestEntry entry) {
+		return entry.questId() + "@" + entry.period();
+	}
+
 	private List<ServerPayloads.QuestEntry> visible(List<ServerPayloads.QuestEntry> entries) {
 		return entries.stream().skip((long) page * PAGE_SIZE).limit(PAGE_SIZE).toList();
 	}
@@ -102,7 +166,11 @@ public final class QuestsScreen extends ModScreen {
 		return quests == null ? List.of() : quests.entries();
 	}
 
+	private static int rowX(int index) {
+		return index < LEFT_ROWS ? LEFT : RIGHT;
+	}
+
 	private static int rowY(int index) {
-		return CONTENT_TOP + index * ROW_HEIGHT;
+		return index < LEFT_ROWS ? TOP + 26 + index * 48 : TOP - 3 + (index - LEFT_ROWS) * 47;
 	}
 }
