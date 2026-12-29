@@ -2,6 +2,7 @@ package dev.servidorsurvival.market;
 
 import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.ServidorSurvival;
+import dev.servidorsurvival.bag.Bag;
 import dev.servidorsurvival.config.Economy;
 import dev.servidorsurvival.config.Effect;
 import dev.servidorsurvival.config.GameConfig;
@@ -251,13 +252,13 @@ public final class MarketService {
 	}
 
 	public static int countPlain(Inventory inventory, ItemStack wanted) {
-		return inventory.getNonEquipmentItems().stream().filter(matches(wanted)).mapToInt(ItemStack::getCount).sum();
+		return Bag.allItems(inventory).stream().filter(matches(wanted)).mapToInt(ItemStack::getCount).sum();
 	}
 
 	public static void removePlain(Inventory inventory, ItemStack wanted, int count) {
 		int missing = count;
 
-		for (ItemStack stack : inventory.getNonEquipmentItems()) {
+		for (ItemStack stack : Bag.allItems(inventory)) {
 			if (missing > 0 && matches(wanted).test(stack)) {
 				int taken = Math.min(missing, stack.getCount());
 				stack.shrink(taken);

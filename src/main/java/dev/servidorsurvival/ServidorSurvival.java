@@ -1,6 +1,7 @@
 package dev.servidorsurvival;
 
 import dev.servidorsurvival.admin.AdminCommands;
+import dev.servidorsurvival.bag.BagSorter;
 import dev.servidorsurvival.clan.ClanService;
 import dev.servidorsurvival.clan.HeartService;
 import dev.servidorsurvival.compat.ClaimsCompat;
@@ -83,6 +84,7 @@ public final class ServidorSurvival implements ModInitializer {
 				case CLAIM_MAILBOX -> MarketService.claimMailbox(player);
 				case RESET_SKILLS -> ProgressService.resetSkills(player);
 				case MAP -> MapService.send(player);
+				case SORT_BAG -> BagSorter.sort(player);
 			}
 		});
 	}

@@ -5,7 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 6;
+	public static final int PROTOCOL_VERSION = 7;
 
 	private ModPayloads() {
 	}

@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 6 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 7 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -17,7 +17,7 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 ### Cliente para servidor (`ClientPayloads`)
 | Mensagem | Campos | Uso |
 |---|---|---|
-| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades e mapa |
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades, mapa e organizar a mochila |
 | `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
 | `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
 | `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |

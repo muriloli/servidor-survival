@@ -17,7 +17,7 @@ public final class ClientPayloads {
 
 	/** Pedidos sem campos, porque o dono é sempre quem enviou. */
 	public enum Simple {
-		PROFILE, QUESTS, CLAN, CLAIM_MAILBOX, RESET_SKILLS, MAP
+		PROFILE, QUESTS, CLAN, CLAIM_MAILBOX, RESET_SKILLS, MAP, SORT_BAG
 	}
 
 	public record SimpleRequest(Simple request) implements CustomPacketPayload {

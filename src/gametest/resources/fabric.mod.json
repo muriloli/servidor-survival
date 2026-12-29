@@ -11,7 +11,8 @@
 			"dev.servidorsurvival.gametest.MapNetherClientGameTest",
 			"dev.servidorsurvival.gametest.ForgeClientGameTest",
 			"dev.servidorsurvival.gametest.ForgeTrailClientGameTest",
-			"dev.servidorsurvival.gametest.ForgeRpgClientGameTest"
+			"dev.servidorsurvival.gametest.ForgeRpgClientGameTest",
+			"dev.servidorsurvival.gametest.BagClientGameTest"
 		]
 	},
 	"depends": {
