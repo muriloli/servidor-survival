@@ -25,7 +25,7 @@ import xaero.pac.common.server.parties.system.api.v2.IPlayerPartySystemAPI;
  * Só funciona com {@code primaryPartySystem = "servidorsurvival"} na configuração dele.
  */
 public final class ClaimsCompat {
-	private static final String CLAIMS_MOD = "openpartiesandclaims";
+	static final String CLAIMS_MOD = "openpartiesandclaims";
 
 	private ClaimsCompat() {
 	}

@@ -17,6 +17,7 @@ Um cliente com o modpack de teste também abriu e entrou no servidor, sem conta 
 | Better Combat | 3.2.2 | Carrega no servidor e no cliente, falta testar em combate |
 | Simple Voice Chat | 2.6.28 (beta) | Jogador conecta à voz, falta testar o áudio |
 | EasyAuth | 3.5.3 | Aceita nome sem conta, exige conta para nome original, `/login` funciona |
+| Create Fly | 6.0.9-3 (beta) | Máquinas funcionam no servidor e aparecem certas no cliente |
 | LuckPerms | 5.5.85 | Responde aos comandos |
 | Open Parties and Claims | 0.34.1 (beta) | Terreno reivindicado e liberado por comando |
 | BlueMap | 5.30 | Desenha o mapa das três dimensões. Quem entrega é o nosso mod, com login |
@@ -150,7 +151,7 @@ Níveis da aba Vídeo na mesma floresta, com um jogo aberto e sem bichos. Os nú
 - Distant Horizons no servidor: não está instalado. Sem ele, cada jogador só vê ao longe o que já visitou. Para o servidor enviar o terreno, seria preciso liberar `distant_horizons:msg` antes do login no EasyAuth.
 
 ## Modpack dos jogadores
-`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 43 mods e dois pacotes de recursos por link oficial, mais o nosso jar, os jars de `mods-adaptados` e as configurações de `config-modpack` e `config-cliente`. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais, o Sounds e o Particle Rain só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
+`.\scripts\gerar-modpack.ps1` cria o `.mrpack` com 44 mods e dois pacotes de recursos por link oficial, mais o nosso jar, os jars de `mods-adaptados` e as configurações de `config-modpack` e `config-cliente`. O campo `lado` de `config-servidor/mods.json` define onde cada um entra: EasyAuth, LuckPerms e BlueMap ficam só no servidor, e os mods visuais, o Sounds e o Particle Rain só no cliente. Ele substitui o modpack de teste 0.1.0, que não tem o nosso mod e não entra mais no servidor.
 
 1. Ligar o servidor com `.\iniciar-servidor.ps1`.
 2. No Modrinth App, importar o arquivo `.mrpack` e abrir a instância.
@@ -166,6 +167,9 @@ Testado em 28/12/2026 com os 42 mods do perfil do cliente, e também sem Distant
 O Twilight Forest não pode ser incluído por link, porque o formato não aceita o CurseForge. Ele precisa ser colocado à mão na pasta `mods` do cliente e do servidor.
 
 ## Atenção
+- O Create Fly é o Create para Fabric na 26.2. O Create Aeronautics não tem versão para a 26.2: o oficial só existe na 1.21.1 com NeoForge.
+- O Open Parties and Claims 0.34.1 traz desligada a proteção contra o Create. Quem protege os terrenos é o nosso mod (`compat/MachineClaims`), então não use o Create com uma versão do nosso mod sem essa proteção. Ao atualizar o Create, confira se o jogo abre: se um ponto da proteção não encaixar, ele para na abertura em vez de ficar desprotegido.
+- O Create só no cliente derrubava o jogador perto de criaturas do Twilight Forest, com "Failed to decode packet set_entity_data". O nosso mod conserta isso no cliente (`FabricEntityDataRegistryMixin`). Quando o Create for para o servidor, cliente e servidor precisam da mesma versão do nosso mod.
 - Com a voz liberada antes do login, quem ainda não digitou a senha já se conecta ao chat de voz.
 - Quem não tem conta precisa usar um nome que não pertença a uma conta original. Se pertencer, o jogo só mostra "Disconnected" ou sessão inválida.
 - O EasyAuth grava se o nome é original na primeira entrada. O ajuste acima precisa estar ativo antes de abrir o servidor.

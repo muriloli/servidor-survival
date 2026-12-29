@@ -16,6 +16,7 @@
 	},
 	"mixins": [
 		"servidorsurvival.mixins.json",
+		"servidorsurvival.create.mixins.json",
 		{ "config": "servidorsurvival.client.mixins.json", "environment": "client" },
 		{ "config": "servidorsurvival.compat.mixins.json", "environment": "client" },
 		{ "config": "servidorsurvival.vfx.mixins.json", "environment": "client" }
