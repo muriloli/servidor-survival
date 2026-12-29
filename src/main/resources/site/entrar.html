@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Entrar no Servidor Survival</title>
+	<link rel="icon" href="/site/icone.svg">
+	<link rel="stylesheet" href="/site/estilo.css">
+</head>
+<body class="porta">
+	<main class="cartao">
+		<img src="/site/icone.svg" alt="" width="48" height="48">
+		<h1>Servidor Survival</h1>
+		<p>Use o mesmo nome e a mesma senha do jogo.</p>
+		<form method="post" action="/entrar">
+			<label>Nome no jogo
+				<input name="nome" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" required autofocus>
+			</label>
+			<label>Senha
+				<input name="senha" type="password" autocomplete="current-password" maxlength="200" required>
+			</label>
+			<p class="aviso" role="alert"><!-- aviso --></p>
+			<button>Entrar</button>
+		</form>
+		<p class="miudo">Entra com conta original e não tem senha? Digite <kbd>/mapa</kbd> no chat do servidor e clique no link.</p>
+	</main>
+</body>
+</html>

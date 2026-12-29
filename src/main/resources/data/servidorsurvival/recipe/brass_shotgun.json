@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"CCC",
+		"IIF",
+		" PP"
+	],
+	"key": {
+		"C": "minecraft:copper_ingot",
+		"I": "minecraft:iron_ingot",
+		"F": "minecraft:flint_and_steel",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "servidorsurvival:brass_shotgun"
+	}
+}

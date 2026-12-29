@@ -2,10 +2,13 @@ package dev.servidorsurvival.contract;
 
 import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.config.ContractRules;
+import dev.servidorsurvival.config.Effect;
+import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.economy.Wallet;
 import dev.servidorsurvival.market.Mailbox;
 import dev.servidorsurvival.market.MarketStore;
 import dev.servidorsurvival.market.StoredItem;
+import dev.servidorsurvival.player.PlayerProfile;
 import dev.servidorsurvival.player.PlayerRepository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -56,8 +59,8 @@ public final class ContractStore {
 	}
 
 	/** {@code items} já saíram do inventário de quem cumpre; se falhar, quem chama devolve. */
-	public static Contract fulfill(Connection connection, ContractRules rules, UUID worker, long id, List<StoredItem> items, Instant now) throws SQLException {
-		requireLevel(connection, rules, worker);
+	public static Contract fulfill(Connection connection, GameConfig config, UUID worker, long id, List<StoredItem> items, Instant now) throws SQLException {
+		PlayerProfile profile = requireLevel(connection, config.contracts(), worker);
 		Contract contract = active(connection, id, now);
 
 		if (contract.author().equals(worker)) {
@@ -74,7 +77,7 @@ public final class ContractStore {
 			Mailbox.add(connection, contract.author(), item, "contract", now);
 		}
 
-		Wallet.credit(connection, worker, MarketStore.afterFee(contract.reward(), rules.feePercent() * 100), "contract_done:" + id, now);
+		Wallet.credit(connection, worker, MarketStore.afterFee(contract.reward(), feeBasisPoints(config, profile)), "contract_done:" + id, now);
 		return contract;
 	}
 
@@ -109,15 +112,27 @@ public final class ContractStore {
 		return new Page(find(connection, where + " ORDER BY c.id DESC LIMIT " + PAGE_SIZE + " OFFSET " + validPage * PAGE_SIZE, filter), validPage, pageCount);
 	}
 
+	public static List<Contract> newest(Connection connection, int limit, Instant now) throws SQLException {
+		return find(connection, "WHERE c.status = 'ACTIVE' AND c.expires_at > ? ORDER BY c.id DESC LIMIT ?", now.toEpochMilli(), limit);
+	}
+
 	public static Contract active(Connection connection, long id, Instant now) throws SQLException {
 		return find(connection, "WHERE c.id = ? AND c.status = 'ACTIVE' AND c.expires_at > ?", id, now.toEpochMilli()).stream()
 				.findFirst().orElseThrow(() -> new Refusal("contract_gone"));
 	}
 
-	private static void requireLevel(Connection connection, ContractRules rules, UUID player) throws SQLException {
-		if (PlayerRepository.get(connection, player).level() < rules.minLevel()) {
+	private static int feeBasisPoints(GameConfig config, PlayerProfile worker) {
+		return (int) Math.max(0, Math.round((config.contracts().feePercent() - worker.perk(config, Effect.PERK_CONTRACT_FEE)) * 100));
+	}
+
+	private static PlayerProfile requireLevel(Connection connection, ContractRules rules, UUID player) throws SQLException {
+		PlayerProfile profile = PlayerRepository.get(connection, player);
+
+		if (profile.level() < rules.minLevel()) {
 			throw new Refusal("level_required", rules.minLevel());
 		}
+
+		return profile;
 	}
 
 	private static void refund(Connection connection, Contract contract, String status, Instant now) throws SQLException {

@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 3 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 7 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -17,18 +17,23 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 ### Cliente para servidor (`ClientPayloads`)
 | Mensagem | Campos | Uso |
 |---|---|---|
-| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas e redistribuir habilidades |
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades e mapa |
 | `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
 | `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
 | `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |
 | `MarketBuy`, `MarketCancel` | `listingId` | Comprar ou cancelar um anúncio |
 | `BuyStatus` | `statusId` | Comprar um nível de status |
 | `UnlockSkill` | `skillId` | Liberar uma habilidade |
-| `ChooseClass` | `classId` | Escolher a classe |
+| `ChooseClass` | `classId`, `weapon` | Escolher a classe. `weapon` é uma das armas de `startingWeapons` ou vazio nas classes sem essa escolha |
+| `ForgeWeapon` | `slot`, `item`, `level`, `power` | Forjar a arma da barra para o nível seguinte com o poder escolhido |
+| `ForgeMotion` | `slot`, `item`, `motion` | Trocar qual poder dá o movimento da aura |
+| `FirearmTrigger` | `held` | O gatilho da arma na mão foi apertado ou solto. O servidor decide se atira ou recarrega |
 | `DeliverQuest` | `questId`, `period` | Entregar os itens que a quest pede |
 | `ContractSearch` | `onlyOwn`, `page` | Página de contratos |
 | `ContractCreate` | `item`, `count`, `reward` | Publicar um contrato |
 | `ContractFulfill`, `ContractCancel` | `contractId` | Entregar os itens ou cancelar |
+
+Em `ForgeWeapon`, `level` é o nível que a tela mostrou: se a arma já mudou, o servidor recusa em vez de cobrar de novo.
 
 O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente manda só o número do anúncio.
 
@@ -43,11 +48,14 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `Quests` | `entries` | Quests e progresso |
 | `ClanInfo` | `clan`, `invites` | Clã do jogador e convites |
 | `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
+| `MapInfo` | `dimension`, `bed`, `heart`, `members`, `ownLand`, `clanLand` | O que é do jogador ou do clã na dimensão em que ele está. O terreno explorado não passa pelo servidor |
+| `FirearmUse` | `shooterId`, `action`, `ticks` | Um jogador por perto atirou, começou a recarregar, girou os canos ou parou. O cliente faz a animação, o clarão no cano e o coice |
 
-Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado.
+Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado. Só o `FirearmTrigger` fica fora: perder o aviso de que o botão foi solto deixaria a gatling atirando sozinha.
 
 ## Para as telas
-- `ClientState` guarda a última cópia de cada mensagem. Estender `ModScreen` para ter as abas e os avisos.
+- `ClientState` guarda a última cópia de cada mensagem. Uma página do livro estende `BookScreen`, e um sistema que ocupa a tela inteira estende `WideScreen`. As duas já têm os avisos.
+- Uma página do livro separa a arte do conteúdo: `paint` pinta o papel só quando os dados mudam, e `draw` escreve textos e itens a cada quadro.
 - Pedir os dados ao abrir a tela, não ao entrar no mundo: o EasyAuth descarta mensagens de mods enviadas antes do `/login`.
 
 ## Para criar uma mensagem

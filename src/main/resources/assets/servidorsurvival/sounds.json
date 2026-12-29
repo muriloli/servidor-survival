@@ -1,0 +1,81 @@
+{
+	"firearm.hand_cannon_fire": {
+		"subtitle": "subtitles.servidorsurvival.fire",
+		"sounds": [
+			"servidorsurvival:firearm/hand_cannon_fire_0"
+		]
+	},
+	"firearm.hand_cannon_reload": {
+		"subtitle": "subtitles.servidorsurvival.reload",
+		"sounds": [
+			"servidorsurvival:firearm/hand_cannon_reload_0"
+		]
+	},
+	"firearm.long_flintlock_fire": {
+		"subtitle": "subtitles.servidorsurvival.fire",
+		"sounds": [
+			"servidorsurvival:firearm/long_flintlock_fire_0",
+			"servidorsurvival:firearm/long_flintlock_fire_1",
+			"servidorsurvival:firearm/long_flintlock_fire_2"
+		]
+	},
+	"firearm.long_flintlock_reload": {
+		"subtitle": "subtitles.servidorsurvival.reload",
+		"sounds": [
+			"servidorsurvival:firearm/long_flintlock_reload_0"
+		]
+	},
+	"firearm.long_flintlock_ready": {
+		"subtitle": "subtitles.servidorsurvival.ready",
+		"sounds": [
+			"servidorsurvival:firearm/long_flintlock_ready_0"
+		]
+	},
+	"firearm.brass_shotgun_fire": {
+		"subtitle": "subtitles.servidorsurvival.fire",
+		"sounds": [
+			"servidorsurvival:firearm/brass_shotgun_fire_0",
+			"servidorsurvival:firearm/brass_shotgun_fire_1"
+		]
+	},
+	"firearm.brass_shotgun_open": {
+		"subtitle": "subtitles.servidorsurvival.open",
+		"sounds": [
+			"servidorsurvival:firearm/brass_shotgun_open_0"
+		]
+	},
+	"firearm.brass_shotgun_reload": {
+		"subtitle": "subtitles.servidorsurvival.reload",
+		"sounds": [
+			"servidorsurvival:firearm/brass_shotgun_reload_0"
+		]
+	},
+	"firearm.brass_shotgun_ready": {
+		"subtitle": "subtitles.servidorsurvival.ready",
+		"sounds": [
+			"servidorsurvival:firearm/brass_shotgun_ready_0"
+		]
+	},
+	"firearm.iron_gatling_fire": {
+		"subtitle": "subtitles.servidorsurvival.fire",
+		"sounds": [
+			"servidorsurvival:firearm/iron_gatling_fire_0",
+			"servidorsurvival:firearm/iron_gatling_fire_1",
+			"servidorsurvival:firearm/iron_gatling_fire_2",
+			"servidorsurvival:firearm/iron_gatling_fire_3",
+			"servidorsurvival:firearm/iron_gatling_fire_4"
+		]
+	},
+	"firearm.iron_gatling_open": {
+		"subtitle": "subtitles.servidorsurvival.open",
+		"sounds": [
+			"servidorsurvival:firearm/iron_gatling_open_0"
+		]
+	},
+	"firearm.iron_gatling_ready": {
+		"subtitle": "subtitles.servidorsurvival.ready",
+		"sounds": [
+			"servidorsurvival:firearm/iron_gatling_ready_0"
+		]
+	}
+}

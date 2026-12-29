@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:smithing_transform",
+	"template": "minecraft:netherite_upgrade_smithing_template",
+	"base": "servidorsurvival:hunter_armor_feet",
+	"addition": "#minecraft:netherite_tool_materials",
+	"result": {
+		"id": "servidorsurvival:brass_armor_feet"
+	}
+}

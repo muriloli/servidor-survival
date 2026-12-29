@@ -1,0 +1,9 @@
+{
+	"type": "minecraft:smithing_transform",
+	"template": "minecraft:netherite_upgrade_smithing_template",
+	"base": "servidorsurvival:brass_armor_chest",
+	"addition": "minecraft:nether_star",
+	"result": {
+		"id": "servidorsurvival:exo_armor_chest"
+	}
+}

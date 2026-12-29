@@ -1,0 +1,35 @@
+{
+	"school": "spell_power:arcane",
+	"type": "PASSIVE",
+	"passive": {
+		"triggers": [
+			{
+				"type": "SPELL_CAST",
+				"chance": 1,
+				"spell": {
+					"type": "ACTIVE"
+				}
+			}
+		]
+	},
+	"target": {
+		"type": "CASTER"
+	},
+	"deliver": {
+		"type": "DIRECT"
+	},
+	"impacts": [
+		{
+			"action": {
+				"type": "STATUS_EFFECT",
+				"apply_to_caster": true,
+				"status_effect": {
+					"effect_id": "minecraft:resistance",
+					"duration": 3,
+					"amplifier": 0,
+					"apply_mode": "SET"
+				}
+			}
+		}
+	]
+}

@@ -6,6 +6,16 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"dev.servidorsurvival.gametest.SystemsClientGameTest",
+			"dev.servidorsurvival.gametest.BookClientGameTest",
+			"dev.servidorsurvival.gametest.MapClientGameTest",
+			"dev.servidorsurvival.gametest.MapNetherClientGameTest",
+			"dev.servidorsurvival.gametest.ForgeClientGameTest",
+			"dev.servidorsurvival.gametest.ForgeTrailClientGameTest",
+			"dev.servidorsurvival.gametest.ForgeRpgClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmForgeClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmPoseClientGameTest",
+			"dev.servidorsurvival.gametest.FirearmArmorClientGameTest",
 			"dev.servidorsurvival.gametest.CloudsClientGameTest",
 			"dev.servidorsurvival.gametest.RainClientGameTest"
 		]

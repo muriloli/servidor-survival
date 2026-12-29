@@ -8,6 +8,10 @@ import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.firearm.Firearms;
+import dev.servidorsurvival.forge.ForgeService;
+import dev.servidorsurvival.map.MapService;
+import dev.servidorsurvival.site.SiteService;
 import dev.servidorsurvival.market.MarketService;
 import dev.servidorsurvival.network.ClientPayloads;
 import dev.servidorsurvival.network.Handshake;
@@ -48,6 +52,7 @@ public final class ServidorSurvival implements ModInitializer {
 		Requests.register();
 		ServerTasks.register();
 		ClaimsCompat.register();
+		Firearms.register();
 
 		// A abertura do banco e da configuração vem antes, porque os serviços abaixo já os usam ao ligar.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
@@ -69,6 +74,8 @@ public final class ServidorSurvival implements ModInitializer {
 		ClanService.register();
 		SeasonService.register();
 		ContractService.register();
+		ForgeService.register();
+		SiteService.register();
 		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
 			switch (payload.request()) {
@@ -77,6 +84,7 @@ public final class ServidorSurvival implements ModInitializer {
 				case CLAN -> ClanService.send(player);
 				case CLAIM_MAILBOX -> MarketService.claimMailbox(player);
 				case RESET_SKILLS -> ProgressService.resetSkills(player);
+				case MAP -> MapService.send(player);
 			}
 		});
 	}

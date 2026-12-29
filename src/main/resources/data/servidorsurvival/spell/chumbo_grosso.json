@@ -1,0 +1,119 @@
+{
+	"school": "spell_power:physical_ranged",
+	"range": 12.0,
+	"tier": 3,
+	"active": {},
+	"release": {
+		"animation": {
+			"id": "spell_engine:one_handed_projectile_release"
+		},
+		"sound": {
+			"id": "servidorsurvival:firearm.brass_shotgun_fire",
+			"pitch": 0.85,
+			"volume": 1.0
+		},
+		"visuals": {
+			"particles": [
+				{
+					"id": "smoke",
+					"appearance": {},
+					"batch": {
+						"count": 10,
+						"shape": "CIRCLE",
+						"anchor": "LAUNCH_POINT",
+						"min_speed": 0.05,
+						"max_speed": 0.2,
+						"alignment": "LOOK"
+					}
+				}
+			]
+		}
+	},
+	"target": {
+		"type": "AIM",
+		"aim": {}
+	},
+	"deliver": {
+		"type": "PROJECTILE",
+		"projectile": {
+			"direction_offsets": [
+				{},
+				{
+					"yaw": -3,
+					"pitch": 2
+				},
+				{
+					"yaw": 3,
+					"pitch": 2
+				},
+				{
+					"yaw": -7,
+					"pitch": -2
+				},
+				{
+					"yaw": 7,
+					"pitch": -2
+				},
+				{
+					"yaw": -11,
+					"pitch": 1
+				},
+				{
+					"yaw": 11,
+					"pitch": 1
+				}
+			],
+			"launch_properties": {
+				"velocity": 2.4,
+				"extra_launch_count": 6,
+				"extra_launch_delay": 0
+			},
+			"projectile": {
+				"client_data": {
+					"travel_particles": [
+						{
+							"id": "smoke",
+							"appearance": {},
+							"batch": {
+								"count": 0.5,
+								"shape": "CIRCLE",
+								"anchor": "ENTITY",
+								"min_speed": 0,
+								"max_speed": 0.02,
+								"alignment": "LOOK"
+							}
+						}
+					],
+					"composite_model": {
+						"models": [
+							{
+								"fx": {
+									"model_id": "servidorsurvival:spell_projectile/bullet",
+									"scale": 1.0
+								}
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"impacts": [
+		{
+			"action": {
+				"type": "DAMAGE",
+				"damage": {
+					"spell_power_coefficient": 0.28,
+					"knockback": 0.7,
+					"bypass_iframes": true
+				}
+			}
+		}
+	],
+	"cost": {
+		"exhaust": 0.3,
+		"cooldown": {
+			"duration": 9.0
+		}
+	}
+}

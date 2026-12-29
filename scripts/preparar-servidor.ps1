@@ -31,6 +31,11 @@ foreach ($arquivo in Get-ChildItem $origem -Recurse -File | Where-Object Name -n
     }
 }
 
+# Nomes dos itens em português, para o site. O arquivo é da Mojang, então não vai para o repositório.
+$idioma = Join-Path $Servidor 'config\servidorsurvival'
+New-Item -ItemType Directory -Force $idioma | Out-Null
+Save-Arquivo $Manifesto.idioma.url (Join-Path $idioma $Manifesto.idioma.arquivo) $Manifesto.idioma.sha512
+
 $extras = Get-ChildItem $mods -Filter '*.jar' | Where-Object { $_.Name -notin $modsDoServidor.arquivo -and $_.Name -ne $jar.Name }
 if ($extras) { Write-Warning "Mods fora do manifesto: $($extras.Name -join ', ')" }
 

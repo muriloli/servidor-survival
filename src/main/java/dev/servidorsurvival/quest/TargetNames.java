@@ -1,4 +1,4 @@
-package dev.servidorsurvival.client.screen;
+package dev.servidorsurvival.quest;
 
 import dev.servidorsurvival.config.QuestDefinition;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,11 +7,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Nome traduzido do alvo de uma quest. */
-final class TargetNames {
+public final class TargetNames {
 	private TargetNames() {
 	}
 
-	static Component of(QuestDefinition quest) {
+	public static Component of(QuestDefinition quest) {
 		String target = quest.target();
 
 		if (target.startsWith("#")) {

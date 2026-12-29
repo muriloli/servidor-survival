@@ -36,10 +36,21 @@ class ContractStoreTest extends DatabaseFixture {
 	}
 
 	@Test
+	void skillsLowerTheFeeOfTheWorker() {
+		sql("INSERT INTO player_skills (player, skill_id) SELECT uuid, 'contrato_justo' FROM players");
+		fulfill(BIA, create(ANA, 400), DELIVERY);
+		assertEquals(1384, profile(BIA).balance());
+
+		sql("INSERT INTO player_skills (player, skill_id) SELECT uuid, 'mecenas' FROM players");
+		fulfill(CAIO, create(ANA, 400), DELIVERY);
+		assertEquals(1392, profile(CAIO).balance());
+	}
+
+	@Test
 	void onlyOneOfTwoSimultaneousWorkersIsPaid() {
 		long id = create(ANA, 400);
 		List<CompletableFuture<Contract>> deliveries = Stream.of(BIA, CAIO).map(worker -> database.transaction(connection ->
-				ContractStore.fulfill(connection, config.contracts(), worker, id, DELIVERY, NOW))).toList();
+				ContractStore.fulfill(connection, config, worker, id, DELIVERY, NOW))).toList();
 
 		assertEquals(1, deliveries.stream().filter(delivery -> delivery.handle((contract, error) -> error == null).join()).count());
 		assertEquals(2380, profile(BIA).balance() + profile(CAIO).balance());
@@ -55,7 +66,7 @@ class ContractStoreTest extends DatabaseFixture {
 
 		long expired = create(ANA, 300);
 		Instant later = NOW.plus(Duration.ofHours(config.contracts().hours()));
-		assertRefused("contract_gone", connection -> ContractStore.fulfill(connection, config.contracts(), BIA, expired, DELIVERY, later));
+		assertRefused("contract_gone", connection -> ContractStore.fulfill(connection, config, BIA, expired, DELIVERY, later));
 		assertEquals(List.of(ANA), run(connection -> ContractStore.expire(connection, later)));
 		assertEquals(List.of(), run(connection -> ContractStore.expire(connection, later)));
 		assertEquals(1000, profile(ANA).balance());
@@ -64,12 +75,12 @@ class ContractStoreTest extends DatabaseFixture {
 	@Test
 	void refusedRequestsChangeNothing() {
 		long id = create(ANA, 400);
-		assertRefused("own_contract", connection -> ContractStore.fulfill(connection, config.contracts(), ANA, id, DELIVERY, NOW));
-		assertRefused("contract_gone", connection -> ContractStore.fulfill(connection, config.contracts(), BIA, id, DELIVERY.subList(0, 1), NOW));
+		assertRefused("own_contract", connection -> ContractStore.fulfill(connection, config, ANA, id, DELIVERY, NOW));
+		assertRefused("contract_gone", connection -> ContractStore.fulfill(connection, config, BIA, id, DELIVERY.subList(0, 1), NOW));
 		assertRefused("not_your_contract", connection -> ContractStore.cancel(connection, BIA, id, NOW));
 		assertRefused("insufficient_funds", connection -> ContractStore.create(connection, config.contracts(), BIA, IRON, 1, 1001, NOW));
 		sql("UPDATE players SET level = 4");
-		assertRefused("level_required", connection -> ContractStore.fulfill(connection, config.contracts(), BIA, id, DELIVERY, NOW));
+		assertRefused("level_required", connection -> ContractStore.fulfill(connection, config, BIA, id, DELIVERY, NOW));
 
 		assertEquals(1000, profile(BIA).balance());
 		assertEquals(1, run(connection -> ContractStore.search(connection, null, 5, NOW)).contracts().size());
@@ -81,6 +92,6 @@ class ContractStoreTest extends DatabaseFixture {
 	}
 
 	private void fulfill(UUID worker, long id, List<StoredItem> items) {
-		run(connection -> ContractStore.fulfill(connection, config.contracts(), worker, id, items, NOW));
+		run(connection -> ContractStore.fulfill(connection, config, worker, id, items, NOW));
 	}
 }

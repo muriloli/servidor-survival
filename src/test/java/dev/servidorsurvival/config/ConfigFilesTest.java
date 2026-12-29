@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZonedDateTime;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -38,6 +39,15 @@ class ConfigFilesTest {
 	}
 
 	@Test
+	void mapStartsOnlyOnThisComputer() throws IOException {
+		assertEquals("127.0.0.1", ConfigFiles.loadMap(directory).address());
+		assertEquals(8, ConfigFiles.loadMap(directory).surroundingChunks());
+		Path map = directory.resolve("map.json");
+		Files.writeString(map, Files.readString(map).replace("http://127.0.0.1:8100", "mapa.exemplo.com/"));
+		assertTrue(assertThrows(IOException.class, () -> ConfigFiles.loadMap(directory)).getMessage().contains("publicUrl"));
+	}
+
+	@Test
 	void warOnlyOpensOnTheScheduledHours() throws IOException {
 		ClanRules.War war = ConfigFiles.load(directory).clans().war();
 		ZonedDateTime saturday = ZonedDateTime.parse("2027-01-02T19:00:00-03:00");
@@ -45,5 +55,30 @@ class ConfigFilesTest {
 		assertTrue(!war.isOpen(saturday, 2));
 		assertTrue(!war.isOpen(saturday.withHour(22), 3));
 		assertTrue(!war.isOpen(saturday.minusDays(1), 3));
+	}
+
+	@Test
+	void nextWarWaitsForTheFirstWeekThatHasIt() throws IOException {
+		ClanRules.War war = ConfigFiles.load(directory).clans().war();
+		ZonedDateTime saturday = ZonedDateTime.parse("2027-01-02T19:00:00-03:00");
+		assertEquals(saturday, war.nextStart(saturday.minusDays(3), moment -> 3).orElseThrow());
+		assertEquals(saturday.plusDays(1), war.nextStart(saturday, moment -> 3).orElseThrow());
+		assertEquals(saturday.plusDays(7), war.nextStart(saturday, moment -> moment.isBefore(saturday.plusDays(5).toInstant()) ? 2 : 3).orElseThrow());
+		assertTrue(war.nextStart(saturday, moment -> 1).isEmpty());
+	}
+
+	@Test
+	void passwordOnlyTravelsOverHttpsOrInsideThisComputer() throws IOException {
+		assertTrue(ConfigFiles.loadMap(directory).acceptsPassword());
+		Path map = directory.resolve("map.json");
+		String original = Files.readString(map);
+
+		for (String open : List.of("http://mapa.exemplo.com", "http://192.168.0.10:8100", "http://127.0.0.1.exemplo.com")) {
+			Files.writeString(map, original.replace("http://127.0.0.1:8100", open));
+			assertTrue(!ConfigFiles.loadMap(directory).acceptsPassword(), open);
+		}
+
+		Files.writeString(map, original.replace("http://127.0.0.1:8100", "https://mapa.exemplo.com"));
+		assertTrue(ConfigFiles.loadMap(directory).acceptsPassword());
 	}
 }

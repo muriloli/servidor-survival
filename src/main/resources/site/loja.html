@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Loja do Servidor Survival</title>
+	<link rel="icon" href="/site/icone.svg">
+	<link rel="stylesheet" href="/site/estilo.css">
+	<script src="/site/loja.js" type="module"></script>
+</head>
+<body>
+	<header class="topo">
+		<a class="marca" href="/"><img src="/site/icone.svg" alt="" width="24" height="24">Servidor Survival</a>
+		<nav>
+			<a href="/">Painel</a>
+			<a href="/loja" aria-current="page">Loja</a>
+			<a href="/mapa/">Mapa</a>
+		</nav>
+		<form method="post" action="/sair"><button class="discreto">Sair</button></form>
+	</header>
+
+	<main id="loja" class="pagina" hidden>
+		<div class="lado">
+			<h1>Loja</h1>
+			<p id="saldo"></p>
+		</div>
+		<section class="cartao">
+			<div class="cabeca">
+				<div class="abas" id="abas-loja">
+					<button data-aba="market" aria-pressed="true">À venda</button>
+					<button data-aba="contracts" aria-pressed="false">Contratos</button>
+					<button data-aba="prices" aria-pressed="false">Preço médio</button>
+				</div>
+				<input id="busca" type="search" placeholder="Procurar item ou jogador" aria-label="Procurar item ou jogador">
+			</div>
+			<div class="cabeca" id="filtros">
+				<div class="abas" id="categorias">
+					<button data-aba="TUDO" aria-pressed="true">Tudo</button>
+					<button data-aba="GEAR" aria-pressed="false">Armas</button>
+					<button data-aba="ARMOR" aria-pressed="false">Armaduras</button>
+					<button data-aba="MAGIC" aria-pressed="false">Magia</button>
+					<button data-aba="FOOD" aria-pressed="false">Comida</button>
+					<button data-aba="BLOCKS" aria-pressed="false">Blocos</button>
+					<button data-aba="MATERIALS" aria-pressed="false">Materiais</button>
+				</div>
+				<select id="ordem" aria-label="Ordem">
+					<option value="novos">Mais novos</option>
+					<option value="baratos">Mais barato por unidade</option>
+					<option value="caros">Mais caros</option>
+					<option value="vencendo">Vencendo antes</option>
+				</select>
+				<label class="marcar"><input id="posso" type="checkbox">Só o que posso pagar</label>
+			</div>
+			<div id="vitrine" class="vitrine"></div>
+			<p id="vazio"></p>
+			<p class="miudo" id="dica"></p>
+		</section>
+	</main>
+
+	<dialog id="detalhe" class="cartao" aria-label="Detalhes do item">
+		<div id="detalhe-item" class="detalhe"></div>
+		<h3>Como conseguir</h3>
+		<ol id="detalhe-passos" class="passos"></ol>
+		<form method="dialog"><button>Fechar</button></form>
+	</dialog>
+	<p id="estado" class="estado" role="status">Carregando a loja…</p>
+</body>
+</html>

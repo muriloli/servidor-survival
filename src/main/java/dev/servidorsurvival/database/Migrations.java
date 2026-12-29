@@ -19,7 +19,8 @@ final class Migrations {
 			"004_quests.sql",
 			"005_clans.sql",
 			"006_season.sql",
-			"007_contracts.sql"
+			"007_contracts.sql",
+			"008_skill_paths.sql"
 	);
 
 	private Migrations() {

@@ -95,7 +95,7 @@ public final class ContractService {
 		List<ItemStack> stacks = Deliveries.split(item, contract.itemCount());
 		List<StoredItem> stored = stacks.stream().map(stack -> ItemStorage.store(stack, player.registryAccess())).toList();
 
-		Requests.execute(player, connection -> ContractStore.fulfill(connection, ServidorSurvival.config().contracts(), player.getUUID(), contract.id(),
+		Requests.execute(player, connection -> ContractStore.fulfill(connection, ServidorSurvival.config(), player.getUUID(), contract.id(),
 				stored, Instant.now()), done -> {
 			Deliveries.save(player);
 			Requests.succeed(player, "contract_done");

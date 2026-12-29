@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import dev.servidorsurvival.DatabaseFixture;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class ProgressStoreTest extends DatabaseFixture {
@@ -66,7 +67,18 @@ class ProgressStoreTest extends DatabaseFixture {
 		run(connection -> ProgressStore.chooseClass(connection, config, ANA, "mago"));
 		run(connection -> unlock(connection, "estudo_arcano"));
 		assertRefused("class_already_chosen", connection -> ProgressStore.chooseClass(connection, config, ANA, "ladino"));
-		assertEquals(5, profile(ANA).availablePoints(config));
+		assertEquals(6, profile(ANA).availablePoints(config));
+	}
+
+	@Test
+	void oneOfThePathsIsEnough() {
+		setLevel(70);
+		run(connection -> ProgressStore.chooseClass(connection, config, ANA, "mago"));
+		List.of("estudo_arcano", "chama_interior", "geada").forEach(skill -> run(connection -> unlock(connection, skill)));
+		assertRefused("skill_requires_previous", connection -> unlock(connection, "conjuracao"));
+
+		List.of("mente_clara", "conjuracao", "arquimago").forEach(skill -> run(connection -> unlock(connection, skill)));
+		assertEquals(69 - 2 - 2 - 3 - 3 - 5 - 10, profile(ANA).availablePoints(config));
 	}
 
 	@Test

@@ -1,6 +1,6 @@
 # Servidor survival de Minecraft
 
-Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercado, quests, níveis, classes, clãs, coração e temporada funcionam e estão testados.
+Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercado, quests, níveis, classes, forja, clãs, coração e temporada funcionam e estão testados.
 
 ## Leia primeiro
 - `ideias-servidor.md`: pedidos definidos, propostas a validar, mods prontos e ideias futuras.

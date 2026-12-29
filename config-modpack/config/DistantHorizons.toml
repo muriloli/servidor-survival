@@ -1,0 +1,21 @@
+_version = 6
+
+[client.advanced.autoUpdater]
+	enableAutoUpdater = false
+
+[client.advanced.debugging]
+	# Desligado até o jogador escolher na aba Vídeo do nosso menu.
+	rendererMode = "DISABLED"
+
+[client.advanced.graphics]
+	enableSsao = false
+	enableAntiAliasing = false
+
+[client.advanced.graphics.experimental]
+	# Com o motor padrão, o terreno distante não aparece junto dos outros mods.
+	renderingEngine = "OPEN_GL"
+
+[client.advanced.graphics.quality]
+	lodChunkRenderDistanceRadius = 128
+	vanillaFadeMode = "SINGLE_PASS"
+	ditherDhFade = false
