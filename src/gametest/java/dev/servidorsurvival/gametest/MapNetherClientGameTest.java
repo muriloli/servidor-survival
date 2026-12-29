@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 
 /** Em uma dimensão com teto, o mapa mostra as cavernas em volta do jogador e marca os portais que ele viu. */
 public final class MapNetherClientGameTest implements FabricClientGameTest {
@@ -31,6 +32,7 @@ public final class MapNetherClientGameTest implements FabricClientGameTest {
 				context.waitFor(client -> Surveyor.atlas() != null && Surveyor.atlas().isKnown(from + 40, from / 2), 400);
 			}
 
+			context.waitFor(client -> client.level.getChunkSource().getChunk(9, 4, ChunkStatus.FULL, false) != null, 400);
 			server.runCommand("execute in minecraft:the_nether run fill 150 38 78 153 42 78 minecraft:obsidian");
 			server.runCommand("execute in minecraft:the_nether run fill 151 39 78 152 41 78 minecraft:nether_portal");
 			context.waitFor(client -> hasPortal(Surveyor.atlas()), 200);
