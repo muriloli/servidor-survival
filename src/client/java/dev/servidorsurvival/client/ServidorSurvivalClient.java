@@ -8,6 +8,7 @@ import dev.servidorsurvival.client.bag.BagScreen;
 import dev.servidorsurvival.client.book.BookArt;
 import dev.servidorsurvival.client.book.PagePress;
 import dev.servidorsurvival.client.cloud.VolumetricClouds;
+import dev.servidorsurvival.client.dungeon.DungeonClient;
 import dev.servidorsurvival.client.firearm.FirearmMotion;
 import dev.servidorsurvival.client.map.Surveyor;
 import dev.servidorsurvival.client.rain.Rain;
@@ -67,6 +68,7 @@ public final class ServidorSurvivalClient implements ClientModInitializer {
 		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.open", InputConstants.KEY_R, category));
 		mapKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.servidorsurvival.map", InputConstants.KEY_M, category));
 		ClientLifecycleEvents.CLIENT_STARTED.register(ServidorSurvivalClient::freeMapKey);
+		DungeonClient.register(category);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openKey.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {

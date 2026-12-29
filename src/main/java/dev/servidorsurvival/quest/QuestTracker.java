@@ -90,6 +90,11 @@ public final class QuestTracker {
 		Requests.on(ClientPayloads.DeliverQuest.TYPE, QuestTracker::deliver);
 	}
 
+	/** Uma masmorra vencida conta para o tipo dela, para a raridade ou para qualquer uma. */
+	public static void dungeon(ServerPlayer player, String type, String rarity) {
+		count(player, QuestDefinition.Objective.DUNGEON, target -> target.equals(QuestDefinition.ANY_DUNGEON) || target.equals(type) || target.equals("#" + rarity));
+	}
+
 	/** Relê as quests do banco, por exemplo ao subir de nível, trocar de clã ou virar o dia. */
 	public static void refresh(ServerPlayer player) {
 		GameConfig config = ServidorSurvival.config();

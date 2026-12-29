@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portais das masmorras</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="portais">
+<canvas id="tela"></canvas>
+
+<main id="vista">
+	<header>
+		<h1 id="nome"></h1>
+		<p id="frase"></p>
+	</header>
+	<footer>
+		<section>
+			<nav id="modelos" aria-label="Portal desta raridade"></nav>
+			<nav id="raridades" aria-label="Raridade do portal"></nav>
+		</section>
+		<div>
+			<button id="masmorras">Masmorras</button>
+			<button id="hora">Dia</button>
+			<button id="estado">Adormecer</button>
+			<button id="andar" class="forte">Andar até ele</button>
+		</div>
+	</footer>
+</main>
+
+<div id="passeio" hidden>
+	<div id="mira"></div>
+	<p id="ajuda"></p>
+	<div id="escuro"></div>
+</div>
+<div id="cortina" hidden><section id="janela" class="estreita" role="dialog" aria-modal="true"></section></div>
+<div id="gerando" hidden>Erguendo o portal</div>
+
+<script src="js/core.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/mobs.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/types-surface.js"></script>
+<script src="js/types-deep.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/portal-kit.js"></script>
+<script src="js/vast.js"></script>
+<script src="js/vast-lands.js"></script>
+<script src="js/types-vast.js"></script>
+<script src="js/giants.js"></script>
+<script src="js/portals.js"></script>
+<script src="js/palette.js"></script>
+<script src="local/jogo.js" onerror="this.remove()"></script>
+<script src="js/mesh.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/portal-view.js"></script>
+</body>
+</html>

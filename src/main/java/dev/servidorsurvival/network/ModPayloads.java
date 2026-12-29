@@ -5,7 +5,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 
 public final class ModPayloads {
 	/** Aumentar sempre que uma mensagem mudar de formato, for criada ou for removida. */
-	public static final int PROTOCOL_VERSION = 7;
+	public static final int PROTOCOL_VERSION = 8;
 
 	private ModPayloads() {
 	}
@@ -25,6 +25,20 @@ public final class ModPayloads {
 		toClient.register(ServerPayloads.ContractPage.TYPE, ServerPayloads.ContractPage.CODEC);
 		toClient.register(ServerPayloads.MapInfo.TYPE, ServerPayloads.MapInfo.CODEC);
 		toClient.register(ServerPayloads.FirearmUse.TYPE, ServerPayloads.FirearmUse.CODEC);
+		toClient.register(DungeonPayloads.Enter.TYPE, DungeonPayloads.Enter.CODEC);
+		toClient.register(DungeonPayloads.Leave.TYPE, DungeonPayloads.Leave.CODEC);
+		toClient.register(DungeonPayloads.Status.TYPE, DungeonPayloads.Status.CODEC);
+		toClient.register(DungeonPayloads.Message.TYPE, DungeonPayloads.Message.CODEC);
+		toClient.register(DungeonPayloads.Question.TYPE, DungeonPayloads.Question.CODEC);
+		toClient.register(DungeonPayloads.Found.TYPE, DungeonPayloads.Found.CODEC);
+		toClient.register(DungeonPayloads.MapView.TYPE, DungeonPayloads.MapView.CODEC);
+		toClient.register(DungeonPayloads.Zone.TYPE, DungeonPayloads.Zone.CODEC);
+		toClient.register(DungeonPayloads.ZoneMove.TYPE, DungeonPayloads.ZoneMove.CODEC);
+		toClient.register(DungeonPayloads.ZoneGone.TYPE, DungeonPayloads.ZoneGone.CODEC);
+		toClient.register(DungeonPayloads.Titan.TYPE, DungeonPayloads.Titan.CODEC);
+		toClient.register(DungeonPayloads.Push.TYPE, DungeonPayloads.Push.CODEC);
+		toClient.register(DungeonPayloads.Mood.TYPE, DungeonPayloads.Mood.CODEC);
+		toClient.register(DungeonPayloads.Portals.TYPE, DungeonPayloads.Portals.CODEC);
 
 		PayloadTypeRegistry<RegistryFriendlyByteBuf> toServer = PayloadTypeRegistry.serverboundPlay();
 		toServer.register(ClientPayloads.SimpleRequest.TYPE, ClientPayloads.SimpleRequest.CODEC);
@@ -44,5 +58,6 @@ public final class ModPayloads {
 		toServer.register(ClientPayloads.ForgeWeapon.TYPE, ClientPayloads.ForgeWeapon.CODEC);
 		toServer.register(ClientPayloads.ForgeMotion.TYPE, ClientPayloads.ForgeMotion.CODEC);
 		toServer.register(ClientPayloads.FirearmTrigger.TYPE, ClientPayloads.FirearmTrigger.CODEC);
+		toServer.register(DungeonPayloads.Answer.TYPE, DungeonPayloads.Answer.CODEC);
 	}
 }

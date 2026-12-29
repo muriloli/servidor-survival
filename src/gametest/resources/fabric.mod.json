@@ -19,7 +19,9 @@
 			"dev.servidorsurvival.gametest.CloudsClientGameTest",
 			"dev.servidorsurvival.gametest.RainClientGameTest",
 			"dev.servidorsurvival.gametest.BagClientGameTest",
-			"dev.servidorsurvival.gametest.SpellHotbarClientGameTest"
+			"dev.servidorsurvival.gametest.SpellHotbarClientGameTest",
+			"dev.servidorsurvival.gametest.DungeonClientGameTest",
+			"dev.servidorsurvival.gametest.PortalClientGameTest"
 		]
 	},
 	"depends": {

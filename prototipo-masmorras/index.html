@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masmorras procedurais</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela"></canvas>
+
+<nav id="lista" aria-label="Tipos de masmorra"></nav>
+
+<main id="planta">
+	<header>
+		<h1 id="nome"></h1>
+		<p id="frase"></p>
+	</header>
+	<div id="marcas"></div>
+	<label id="corte" title="Cortar a altura"><input type="range" aria-label="Cortar a altura" min="0" step="1"></label>
+	<footer>
+		<div>
+			<button id="ficha">Ficha</button>
+			<button id="ajustes">Ajustes</button>
+			<button id="salas" aria-pressed="true">Salas</button>
+			<button id="portal">Portal</button>
+		</div>
+		<div>
+			<button id="outra">Outra planta</button>
+			<button id="assistir">Assistir</button>
+			<button id="jogar" class="forte">Jogar</button>
+		</div>
+	</footer>
+	<section id="painel" hidden></section>
+</main>
+
+<div id="jogo" hidden>
+	<div id="mira"></div>
+	<div id="ferida"></div>
+	<div id="alto">
+		<div id="chefe" hidden><span></span><div class="barra"><i></i></div></div>
+		<div id="objetivo" hidden><span></span><div class="barra"><i></i></div></div>
+		<div id="elite" hidden></div>
+	</div>
+	<div id="aviso" aria-live="polite"><b></b><span></span></div>
+	<div id="achados"></div>
+	<div id="usar" hidden><kbd>E</kbd><span></span></div>
+	<div id="medidor" hidden><span></span><div class="barra"><i></i></div><em></em></div>
+	<div id="vida"></div>
+	<div id="bolsa"></div>
+	<div id="assistindo" hidden><button id="parar">Parar de assistir</button></div>
+</div>
+
+<div id="cortina" hidden><section id="janela" role="dialog" aria-modal="true"></section></div>
+<div id="gerando" hidden>Gerando a masmorra</div>
+
+<script src="js/core.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/mobs.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/types-surface.js"></script>
+<script src="js/types-deep.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/world.js"></script>
+<script src="js/mission.js"></script>
+<script src="js/props.js"></script>
+<script src="js/dress.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/portal-kit.js"></script>
+<script src="js/vast.js"></script>
+<script src="js/vast-lands.js"></script>
+<script src="js/types-vast.js"></script>
+<script src="js/giants.js"></script>
+<script src="js/hordes.js"></script>
+<script src="js/game.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/mechanics.js"></script>
+<script src="js/vast-game.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/palette.js"></script>
+<script src="local/jogo.js" onerror="this.remove()"></script>
+<script src="js/mesh.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/boss-models.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/plan-view.js"></script>
+<script src="js/play-view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

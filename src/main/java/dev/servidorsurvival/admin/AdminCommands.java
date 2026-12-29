@@ -9,6 +9,7 @@ import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.clan.ClanDirectory;
 import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.database.SqlWork;
+import dev.servidorsurvival.dungeon.play.DungeonCommands;
 import dev.servidorsurvival.economy.Wallet;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.network.ServerPayloads;
@@ -42,7 +43,8 @@ public final class AdminCommands {
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("recarregar").executes(AdminCommands::reload))
 				.then(withPlayer("moedas", Long.MIN_VALUE, AdminCommands::changeMoney))
-				.then(withPlayer("xp", 1, AdminCommands::grantXp))));
+				.then(withPlayer("xp", 1, AdminCommands::grantXp))
+				.then(DungeonCommands.tree())));
 	}
 
 	/** Valor negativo retira, e é recusado se o jogador não tiver tudo. */

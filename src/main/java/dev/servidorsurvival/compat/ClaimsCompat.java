@@ -8,9 +8,11 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import org.jspecify.annotations.Nullable;
 import xaero.pac.common.claims.player.api.IPlayerChunkClaimAPI;
@@ -49,6 +51,10 @@ public final class ClaimsCompat {
 	/** Terreno do próprio servidor não conta como de outro jogador. Só na thread do servidor. */
 	public static boolean belongsToOthers(MinecraftServer server, String dimension, ChunkPos chunk, Set<UUID> group) {
 		return FabricLoader.getInstance().isModLoaded(CLAIMS_MOD) && Claims.belongsToOthers(server, dimension, chunk, group);
+	}
+
+	public static boolean isClaimed(ServerLevel level, BlockPos at) {
+		return FabricLoader.getInstance().isModLoaded(CLAIMS_MOD) && ClaimLimits.isClaimed(level, at);
 	}
 
 	// Classe separada para a API do outro mod só ser carregada quando ele existe.

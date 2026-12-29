@@ -10,6 +10,9 @@ import dev.servidorsurvival.config.ConfigFiles;
 import dev.servidorsurvival.config.GameConfig;
 import dev.servidorsurvival.contract.ContractService;
 import dev.servidorsurvival.database.Database;
+import dev.servidorsurvival.dungeon.play.Runs;
+import dev.servidorsurvival.dungeon.portal.Portals;
+import dev.servidorsurvival.dungeon.world.DungeonDimension;
 import dev.servidorsurvival.firearm.Firearms;
 import dev.servidorsurvival.forge.ForgeService;
 import dev.servidorsurvival.map.MapService;
@@ -79,6 +82,9 @@ public final class ServidorSurvival implements ModInitializer {
 		ContractService.register();
 		ForgeService.register();
 		SiteService.register();
+		DungeonDimension.register();
+		Runs.register();
+		Portals.register();
 		AdminCommands.register();
 		Requests.on(ClientPayloads.SimpleRequest.TYPE, (player, payload) -> {
 			switch (payload.request()) {
@@ -89,6 +95,7 @@ public final class ServidorSurvival implements ModInitializer {
 				case RESET_SKILLS -> ProgressService.resetSkills(player);
 				case MAP -> MapService.send(player);
 				case SORT_BAG -> BagSorter.sort(player);
+				case DRINK_FLASK -> Runs.drink(player);
 			}
 		});
 	}

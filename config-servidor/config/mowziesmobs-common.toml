@@ -1,0 +1,28 @@
+[mobs.ferrous_wroughtnaut.generation_config]
+generation_distance = -1
+generation_separation = -1
+[mobs.umvuthi.generation_config]
+generation_distance = -1
+generation_separation = -1
+[mobs.frostmaw]
+stealable_ice_crystal = false
+[mobs.frostmaw.generation_config]
+generation_distance = -1
+generation_separation = -1
+[mobs.sculptor.generation_config]
+generation_distance = -1
+generation_separation = -1
+[mobs.foliaath.spawn_config]
+spawn_rate = 0
+[mobs.umvuthana.spawn_config]
+spawn_rate = 0
+[mobs.naga.spawn_config]
+spawn_rate = 0
+[mobs.lantern.spawn_config]
+spawn_rate = 0
+[mobs.grottol.spawn_config]
+spawn_rate = 0
+[mobs.bluff.spawn_config]
+spawn_rate = 0
+[mobs.Elokosa.spawn_config]
+spawn_rate = 0

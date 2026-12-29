@@ -5,8 +5,10 @@ import dev.servidorsurvival.clan.ClanDirectory;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.Nullable;
 import xaero.pac.common.server.api.OpenPACServerAPI;
@@ -38,6 +40,10 @@ final class ClaimLimits {
 				players.forEach(player -> changed(running, player));
 			}
 		});
+	}
+
+	static boolean isClaimed(ServerLevel level, BlockPos at) {
+		return OpenPACServerAPI.get(level.getServer()).getServerClaimsManager().get(level.dimension().identifier(), at) != null;
 	}
 
 	private static void changed(MinecraftServer running, UUID uuid) {

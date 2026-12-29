@@ -260,6 +260,16 @@
 			"sha512": "45a690fc58028368ca74d82ad63799492948a52debb11fc96061d521784114abd67e0737b42cecb6501769d9b9bd8a571b6fdb651c086be1e77efb1f52b27ec3"
 		},
 		{
+			"nome": "geckolib",
+			"versao": "5.5.8",
+			"lado": "ambos",
+			"arquivo": "geckolib-fabric-26.2-5.5.8.jar",
+			"tamanho": 1185008,
+			"url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/615kmd6B/geckolib-fabric-26.2-5.5.8.jar",
+			"sha1": "fdd9b7b8657a67c7799011a7e5558bf4f99e261b",
+			"sha512": "bc1e164e01711d4560e2d4125e7758b614180a867b0d19a01a5b239fa2f8c14f9c2565043aea7ebb87d58b3fdba42c45ef5c5913886050566836b7e40b942b6d"
+		},
+		{
 			"nome": "grassier-grass",
 			"versao": "1.4.5",
 			"lado": "cliente",
@@ -368,6 +378,16 @@
 			"url": "https://cdn.modrinth.com/data/1oUDhxuy/versions/p0LK7R0q/MoogsStructureLib-fabric-26.2-4.1.1.jar",
 			"sha1": "c71390f2cd5c5f8149bed909b21de50422e06390",
 			"sha512": "721b654928bf9067bc481d794971bda5b927bb0511a4b8e59457d90cc99a6b7d2174826c934e9ee4a88d0fe60fae32c8542232c4e7726243cb279d41ba12822f"
+		},
+		{
+			"nome": "mowziesmobs",
+			"versao": "1.9.0-26.2-fabric",
+			"lado": "ambos",
+			"arquivo": "mowziesmobs-fabric-26.2-1.9.0.jar",
+			"tamanho": 36151637,
+			"url": "https://github.com/roggy666/MowziesMobs-26.3/releases/download/26.2-Fabric/mowziesmobs-fabric-26.2-1.9.0.jar",
+			"sha1": "155e3f0450f9089849b42f6685c4d89358016f2c",
+			"sha512": "3bc92a601aff1337d701a51354b911f45c7e457b8eb5fc38ee2eb7e62d8f06f6abb0275ef46561f6e4274b3ff63f321de2d139c0f0d49b0a4f030ab1e94b1e1c"
 		},
 		{
 			"nome": "mru",

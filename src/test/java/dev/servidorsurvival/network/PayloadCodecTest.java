@@ -15,6 +15,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
@@ -56,6 +57,22 @@ class PayloadCodecTest {
 		assertRoundTrip(ClientPayloads.ForgeMotion.CODEC, new ClientPayloads.ForgeMotion(4, DIAMOND, 5));
 		assertRoundTrip(ServerPayloads.ContractPage.CODEC, new ServerPayloads.ContractPage(
 				List.of(new ServerPayloads.ContractEntry(9, "Ana", true, DIAMOND, 128, 900, 60)), 0, 1));
+	}
+
+	@Test
+	void dungeonPayloadsSurviveTheRoundTrip() {
+		Component text = Component.translatable("servidorsurvival.dungeon.meter.cold");
+		DungeonPayloads.Meter meter = new DungeonPayloads.Meter(text, 0.4F, -1, -1000, true);
+		assertRoundTrip(DungeonPayloads.Enter.CODEC, new DungeonPayloads.Enter("Cripta", "Rara", 0x4a94e8, 20, 1, List.of("Tirânica"), new DungeonPayloads.Look(1, 2, 3, 4, 5, 6, true, false, true)));
+		assertRoundTrip(DungeonPayloads.Leave.CODEC, new DungeonPayloads.Leave(true, "ouro", 300, 40, 1, 55, List.of()));
+		assertRoundTrip(DungeonPayloads.Status.CODEC, new DungeonPayloads.Status(Optional.empty(), Optional.of(meter), Optional.of(text), new DungeonPayloads.Pouch(1, 2, 3, List.of("ouro"), true, 1, 3, 90, 480)));
+		assertRoundTrip(DungeonPayloads.Message.CODEC, new DungeonPayloads.Message(text, Component.empty()));
+		assertRoundTrip(DungeonPayloads.Question.CODEC, new DungeonPayloads.Question(-4, text, text, List.of(new DungeonPayloads.Option(text, text, "bow")), true));
+		assertRoundTrip(DungeonPayloads.MapView.CODEC, new DungeonPayloads.MapView(List.of(new DungeonPayloads.RoomView(1, "horda", 40, 50, 6, 7, 2)), List.of(new DungeonPayloads.PathView("ouro", List.of(1, 2, 3, 4)))));
+		assertRoundTrip(DungeonPayloads.Zone.CODEC, new DungeonPayloads.Zone(7, 3, 1, 2, 3, 4, 5, 6, 0.5F, 1.2F, 0, 24, 40, 0xff8a3c, "breath"));
+		assertRoundTrip(DungeonPayloads.Titan.CODEC, new DungeonPayloads.Titan("abissal", 1, 2, 3, 1, 0.5F, 0, 1, 0, 0.3F, true, false, Optional.of(new DungeonPayloads.Arm(4, 5, 6, 0.2F, 0.7F))));
+		assertRoundTrip(DungeonPayloads.Portals.CODEC, new DungeonPayloads.Portals(List.of(new DungeonPayloads.PortalView(3, "epica", new BlockPos(10, -20, 30), 2, 0xb04ae8))));
+		assertRoundTrip(DungeonPayloads.Answer.CODEC, new DungeonPayloads.Answer(-4, 1));
 	}
 
 	@Test

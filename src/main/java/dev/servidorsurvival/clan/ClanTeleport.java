@@ -3,6 +3,7 @@ package dev.servidorsurvival.clan;
 import dev.servidorsurvival.Refusal;
 import dev.servidorsurvival.ServidorSurvival;
 import dev.servidorsurvival.config.TeleportRules;
+import dev.servidorsurvival.dungeon.world.DungeonDimension;
 import dev.servidorsurvival.network.Requests;
 import dev.servidorsurvival.season.SeasonService;
 import java.util.HashMap;
@@ -108,6 +109,10 @@ public final class ClanTeleport {
 
 		if (clan == null || clan.member(target.getUUID()).isEmpty()) {
 			return new Refusal("teleport_not_clan");
+		}
+
+		if (DungeonDimension.is(player.level()) || DungeonDimension.is(target.level())) {
+			return new Refusal("teleport_dungeon");
 		}
 
 		if (SeasonService.isWarOpen()) {

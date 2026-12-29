@@ -80,6 +80,10 @@ Versionadas em `config-servidor` e aplicadas por `.\scripts\preparar-servidor.ps
 | `config/bluemap/maps/world_twilight_forest.conf` e `config/bluemap/packs/twilight-cores` | Mapa da dimensão e cor das plantas | Sem as cores, as folhas aparecem cinzas |
 | `config/bluemap/webserver.conf` | `enabled: false` | Ele mostra o mundo inteiro sem login. O nosso mod usa a mesma porta |
 | `config/bluemap/core.conf` | `accept-download: true` | Baixa os recursos do jogo para desenhar o mapa |
+| `config/mowziesmobs-common.toml` | Nascimento, construções e roubo do cristal desligados | Do Mowzie's Mobs, só os chefes |
+| `world/datapacks/so-os-chefes-do-mowzie` | Tira receitas, conquistas, construções e itens dos chefes | Do Mowzie's Mobs, só os chefes |
+
+`config/rpg_series/loot_equipment_v2.json` é criado pelos mods de RPG e não é versionado. Em um servidor novo, tirar dele as cinco entradas `mowziesmobs:entities/...`, para os chefes não soltarem itens desses mods.
 
 ## Arsenal e Armory
 Instalados em 29/12/2026 no `servidor-local`, no perfil do Modrinth e no `.mrpack`, depois de testar em cópias.

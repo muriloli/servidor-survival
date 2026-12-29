@@ -23,6 +23,7 @@ public final class TargetNames {
 			case KILL -> BuiltInRegistries.ENTITY_TYPE.getOptional(id).<Component>map(type -> type.getDescription()).orElse(Component.literal(target));
 			case MINE -> BuiltInRegistries.BLOCK.getOptional(id).<Component>map(block -> block.getName()).orElse(Component.literal(target));
 			case DELIVER -> BuiltInRegistries.ITEM.getOptional(id).map(item -> new ItemStack(item).getHoverName()).orElse(Component.literal(target));
+			case DUNGEON -> Component.translatableWithFallback("servidorsurvival.target.dungeon." + target, target);
 		};
 	}
 }

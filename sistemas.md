@@ -18,6 +18,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - Terreno: `/oclaims claim` reivindica a área (chunk) onde você está e `/oclaims unclaim` libera. Membros do mesmo clã têm acesso ao terreno um do outro.
 - Site: http://127.0.0.1:8100, com o nome e a senha do jogo. `/mapa` mostra no chat um link que entra sem senha.
 - Temporada: `/temporada` mostra a semana e a dificuldade.
+- Masmorras: portais surgem perto dos jogadores e avisam no chat. Chegar à entrada abre a pergunta. Lá dentro, **clique direito** usa o que está na mira, **H** bebe a poção da masmorra e **M** abre o mapa, com o tempo e as regras.
 - Profundezas do Warden: usar um fragmento de eco na ardósia reforçada de uma cidade ancestral. Dentro da dimensão, tocar na ardósia reforçada leva de volta, sem custo.
 
 ## Regras em vigor
@@ -42,6 +43,7 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 - **Máquinas do Create**: não quebram, não colocam e não puxam blocos em terreno protegido, a não ser que venham de um terreno do mesmo dono. Vale para broca, serra, mão mecânica, colheitadeira, arado, rolo, dispensador móvel, cano, polia de mangueira, canhão de esquemas e estruturas móveis. Na estrutura móvel conta o lugar onde ela foi montada, e o que ela soltaria em terreno alheio cai como item.
 - **Contratos**: o pagamento sai do autor ao publicar e volta se o contrato for cancelado ou vencer em 72 h. A entrega é feita de uma vez, com itens sem encantamento, nome ou desgaste. Quem entrega recebe o valor menos 5%. Exige nível 5.
 - **Teleporte de clã**: mover ou lutar cancela. Não funciona durante a guerra, em dimensão fechada ou com o colega em combate ou no ar. Recarga de 10 minutos, que zera se o servidor reiniciar.
+- **Masmorras**: não dão XP, mas contam como objetivo de quest. Moedas viram dinheiro e os itens ganhos chegam ao inventário na saída, mesmo sem vencer. Quem estiver desconectado recebe pelas entregas do mercado. Cair leva à última fonte e soma 15 segundos. Lá dentro não se quebra, não se constrói e não se usa élitro nem pérola. Quem perde a conexão tem 5 minutos para voltar.
 - **Temporada**: cada semana deixa os monstros mais fortes e abre dimensões. Administradores passam pela trava.
 - **Dragão**: não recebe o bônus da semana. A vida dele é a do Ender Dragon Fight Remastered, 500, e os ataques novos só começam abaixo desse valor.
 - **Warden**: não solta os itens de fim de jogo do Arsenal e do Armory, porque dá para encontrá-lo já na semana 1. Eles vêm do Wither, do dragão e das cidades do End.
@@ -102,9 +104,13 @@ O que já funciona no jogo e como administrar. Os números são as propostas de 
 | `/temporada semana <n>` | Pula para uma semana |
 | `/survival moedas <jogador> <valor>` | Dá moedas. Valor negativo retira |
 | `/survival xp <jogador> <valor>` | Dá XP |
+| `/survival masmorra abrir <tipo> [raridade] [nível] [semente]` | Entra direto em uma masmorra |
+| `/survival masmorra portal <portal> [tipo]` | Abre um portal à sua frente, sem olhar o terreno. O tipo só vale da comum à rara |
+| `/survival masmorra sair` | Sai da masmorra |
+| `/survival masmorra fechar-portais` | Fecha todos os portais |
 | `/survival recarregar` | Relê os arquivos de configuração. Se um deles tiver erro, a configuração anterior continua |
 
-Os comandos de `/survival` funcionam com o jogador desligado e também no console.
+Os comandos de `/survival` funcionam com o jogador desligado e também no console, menos os de masmorra, que valem para quem digita.
 
 ## Configuração
 Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servidorsurvival`. Os padrões ficam em `src/main/resources/defaults`. Mudar o padrão não altera um arquivo que já existe.
@@ -120,6 +126,7 @@ Na primeira partida, o servidor cria os arquivos em `servidor-local/config/servi
 | `forge.json` | Bônus, preço e nível de cada raridade, grupos de armas, poderes e quedas dos núcleos |
 | `teleport.json` | Espera, recarga e tempo de combate do teleporte de clã |
 | `map.json` | Endereço, porta e tempos do site, e distância em volta do terreno (`surroundingChunks`, de 0 a 32) no mapa. Só vale depois de reiniciar |
+| `dungeons.json` | Portais (intervalo, distância, tempo aberto, grupos), partidas ao mesmo tempo, valor da moeda e prêmios por grau |
 | `season.json` | Dimensões e força dos monstros em cada semana |
 
 O tempo da hotbar é de cada jogador: `hotbarSeconds` em `config/servidorsurvival/client.json`, na pasta do jogo dele. Com `0`, ela nunca some. Vale ao abrir o jogo de novo.
@@ -270,7 +277,9 @@ São quatro conjuntos de quatro peças. Os três primeiros têm a mesma defesa d
 - Braço mecânico e funil do Create podem tirar itens de um baú protegido que fique encostado na divisa.
 - Colocar e quebrar o mesmo bloco conta para quests de mineração.
 - Se o processo do servidor for morto à força, os últimos instantes podem se perder. Desligar sempre com `stop`.
+- Os portais são só desenhados: dá para atravessar as paredes deles, e a construção não ocupa blocos do mundo.
+- Se o servidor desligar com alguém dentro de uma masmorra, a partida acaba e a pessoa recebe o que já tinha ganhado. Se o processo for morto à força, isso se perde.
 - Com um só atacante, o coração de nível 1 leva cerca de 5 minutos para cair (100 golpes, um a cada 3 s).
 
 ## Ainda não feito
-Torre de vigia, boss mundial, masmorras, relíquias, recompensa por cabeça, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.
+Torre de vigia, boss mundial, relíquias, recompensa por cabeça, mercador viajante, zonas corrompidas, títulos, projeto coletivo e rebirth. A maioria depende de decisões em `ideias-servidor.md`.

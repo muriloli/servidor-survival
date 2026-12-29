@@ -1,0 +1,31 @@
+{
+	"attributes": {
+		"minecraft:audio/ambient_sounds": {
+			"mood": {
+				"block_search_extent": 8,
+				"offset": 2,
+				"sound": "minecraft:ambient.cave",
+				"tick_delay": 6000
+			}
+		},
+		"minecraft:visual/ambient_light_color": "#1d1e1f",
+		"minecraft:visual/fog_color": "#11161a",
+		"minecraft:visual/fog_end_distance": 62,
+		"minecraft:visual/fog_start_distance": 7,
+		"minecraft:visual/sky_color": "#11161a",
+		"minecraft:visual/water_fog_color": "#11161a"
+	},
+	"carvers": [],
+	"downfall": 0.5,
+	"effects": {
+		"dry_foliage_color": "#619961",
+		"foliage_color": "#619961",
+		"grass_color": "#86b783",
+		"water_color": "#3f76e4"
+	},
+	"features": [],
+	"has_precipitation": false,
+	"spawn_costs": {},
+	"spawners": {},
+	"temperature": 0.5
+}

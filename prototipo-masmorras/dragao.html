@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Vigia de Ossos</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela"></canvas>
+
+<main id="vista">
+	<header class="placa">
+		<h1>O Vigia de Ossos</h1>
+		<p id="frase"></p>
+	</header>
+	<footer>
+		<nav id="cenas" aria-label="Animação"></nav>
+		<section class="camera">
+			<nav aria-label="Tempo">
+				<button id="pausa" aria-pressed="false">Pausar</button>
+				<button id="lento" aria-pressed="false">Câmera lenta</button>
+				<button id="girar" aria-pressed="false">Girar</button>
+				<button id="hora">Noite</button>
+			</nav>
+			<nav id="angulos" aria-label="Ângulo"></nav>
+		</section>
+	</footer>
+</main>
+<div id="gerando">Montando o dragão</div>
+
+<script src="js/core.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/mobs.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/portal-kit.js"></script>
+<script src="js/giants.js"></script>
+<script src="js/palette.js"></script>
+<script src="local/jogo.js" onerror="this.remove()"></script>
+<script src="js/mesh.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/dragon-view.js"></script>
+</body>
+</html>

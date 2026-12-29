@@ -1,6 +1,6 @@
 # Contrato de mensagens entre cliente e servidor
 
-O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 7 (`ModPayloads.PROTOCOL_VERSION`).
+O código fica em `src/main/java/dev/servidorsurvival/network`. Versão atual do contrato: 8 (`ModPayloads.PROTOCOL_VERSION`).
 
 ## Regras
 1. O cliente envia só a intenção. Preço, saldo, dono e XP nunca vêm do cliente.
@@ -17,7 +17,7 @@ Antes de entrar, o servidor pergunta a versão do contrato (`HelloPayload`) e o 
 ### Cliente para servidor (`ClientPayloads`)
 | Mensagem | Campos | Uso |
 |---|---|---|
-| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades, mapa e organizar a mochila |
+| `SimpleRequest` | `request` | Pedidos sem campos: perfil, quests, clã, buscar entregas, redistribuir habilidades, mapa, organizar a mochila e beber a poção da masmorra |
 | `MarketSearch` | `items`, `onlyOwn`, `sort`, `page` | Página do mercado. O cliente traduz o nome digitado em ids |
 | `MarketSell` | `slot`, `item`, `count`, `price` | Vender por moedas |
 | `MarketOffer` | `slot`, `item`, `count`, `wantedItem`, `wantedCount` | Trocar por outro item |
@@ -50,6 +50,20 @@ O `price` de `MarketSell` é o valor que o vendedor pede. Na compra, o cliente m
 | `ContractPage` | `entries`, `page`, `pageCount` | Contratos abertos |
 | `MapInfo` | `dimension`, `bed`, `heart`, `members`, `ownLand`, `clanLand` | O que é do jogador ou do clã na dimensão em que ele está. O terreno explorado não passa pelo servidor |
 | `FirearmUse` | `shooterId`, `action`, `ticks` | Um jogador por perto atirou, começou a recarregar, girou os canos ou parou. O cliente faz a animação, o clarão no cano e o coice |
+
+### Masmorras (`DungeonPayloads`)
+| Mensagem | Direção | Uso |
+|---|---|---|
+| `Answer` | cliente para servidor | Resposta a uma `Question`: número dela e opção. Número negativo é pergunta de portal |
+| `Enter`, `Leave` | servidor para cliente | Entrada com nome, nível, regras e cores; saída com o resumo |
+| `Status` | servidor para cliente | Objetivo, medidor, texto do que está na mira e bolsa. Só vai quando muda |
+| `Message`, `Found`, `Question` | servidor para cliente | Aviso no meio da tela, itens ganhos e pergunta com até quatro opções |
+| `MapView` | servidor para cliente | Só as salas e os caminhos já vistos |
+| `Zone`, `ZoneMove`, `ZoneGone` | servidor para cliente | Áreas de perigo. O dano é calculado no servidor |
+| `Titan`, `Mood`, `Push` | servidor para cliente | Pose da criatura gigante, nevasca e empurrão no jogador |
+| `Portals` | servidor para cliente | Portais por perto, para desenhar |
+
+O cliente não informa onde está nem o que usou: o servidor confere a mira, a distância e a sala.
 
 Todos os pedidos dividem o mesmo limite: 15 por segundo por jogador. O excesso é ignorado. Só o `FirearmTrigger` fica fora: perder o aviso de que o botão foi solto deixaria a gatling atirando sozinha.
 

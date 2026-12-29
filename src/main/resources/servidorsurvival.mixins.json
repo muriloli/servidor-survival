@@ -10,6 +10,10 @@
 		"KeepsakeCasketMixin",
 		"PlayerListAccessor",
 		"ServerPlaceRecipeMixin",
+		"LevelMixin",
+		"ProjectileMixin",
+		"ServerExplosionMixin",
+		"ServerLevelMixin",
 		"ServerPlayerMixin"
 	],
 	"injectors": {

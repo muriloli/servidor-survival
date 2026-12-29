@@ -1,6 +1,6 @@
 # Servidor survival de Minecraft
 
-Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercado, quests, níveis, classes, forja, clãs, coração e temporada funcionam e estão testados.
+Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercado, quests, níveis, classes, forja, clãs, coração e temporada funcionam e estão testados. As masmorras estão no mod e faltam ser jogadas por gente.
 
 ## Leia primeiro
 - `ideias-servidor.md`: pedidos definidos, propostas a validar, mods prontos e ideias futuras.
@@ -8,6 +8,7 @@ Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercad
 - `sistemas.md`: o que já funciona, comandos de administração, configuração, backup e limites conhecidos.
 - `contrato-mensagens.md`: regras de rede e de banco. Ler antes de criar mensagem, tela ou tabela.
 - `teste-mods.md`: mods testados juntos, versões e configurações.
+- `masmorras.md`: plano das masmorras e como ficaram no mod. O protótipo em `prototipo-masmorras` é a origem dos tipos, biomas e modelos exportados.
 
 ## Decisões técnicas
 - Minecraft 26.2 com Fabric, no servidor e no cliente. O Paper foi descartado.
@@ -40,6 +41,7 @@ Servidor survival para amigos, com economia, classes, clãs e temporadas. Mercad
 - Não copiar código nem recursos de mods sem conferir a licença.
 
 ## Próximos passos
-1. Jogar com os amigos e ajustar os números nos arquivos de configuração.
-2. Decidir se o coração pode ficar cercado de blocos dentro de um terreno protegido.
-3. Escolher o próximo sistema entre as ideias de `ideias-servidor.md`.
+1. Jogar as masmorras e ajustar a dificuldade, os prêmios e a frequência dos portais.
+2. Jogar com os amigos e ajustar os números nos arquivos de configuração.
+3. Decidir se o coração pode ficar cercado de blocos dentro de um terreno protegido.
+4. Escolher o próximo sistema entre as ideias de `ideias-servidor.md`.
